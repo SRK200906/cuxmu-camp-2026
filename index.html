@@ -303,20 +303,6 @@
       border-color: var(--accent);
     }
 
-    .inline-other {
-      width: 240px;
-      border: none;
-      border-bottom: 1.5px solid var(--border-dark);
-      padding: 2px 6px;
-      font-family: 'Sarabun', sans-serif;
-      font-size: 14px;
-      outline: none;
-    }
-
-    .inline-other:focus {
-      border-bottom-color: var(--accent);
-    }
-
     /* Evaluation Tables */
     table.eval-table {
       width: 100%;
@@ -574,10 +560,10 @@
 
       <!-- Admin Navigation -->
       <nav id="admin-nav">
-        <button class="nav-tab active" data-view="form" onclick="switchView('form')">แบบประเมิน (หน้าผู้ตอบ)</button>
-        <button class="nav-tab" data-view="dashboard" onclick="switchView('dashboard')">แดชบอร์ดสรุปผล &amp; ส่งออกรายงาน</button>
-        <button class="nav-tab" data-view="responses" onclick="switchView('responses')">ฐานข้อมูลรายบุคคล (<span id="nav-count">0</span>)</button>
-        <button class="nav-tab" data-view="share" onclick="switchView('share')">ลิงก์แชร์ &amp; QR Code ผู้ประเมิน</button>
+        <button type="button" class="nav-tab active" data-view="form" onclick="switchView('form')">แบบประเมิน (หน้าผู้ตอบ)</button>
+        <button type="button" class="nav-tab" data-view="dashboard" onclick="switchView('dashboard')">แดชบอร์ดสรุปผล &amp; ส่งออกรายงาน</button>
+        <button type="button" class="nav-tab" data-view="responses" onclick="switchView('responses')">ฐานข้อมูลรายบุคคล (<span id="nav-count">0</span>)</button>
+        <button type="button" class="nav-tab" data-view="share" onclick="switchView('share')">ลิงก์แชร์ &amp; QR Code ผู้ประเมิน</button>
       </nav>
 
       <!-- VIEW 1: EVALUATION FORM -->
@@ -787,16 +773,16 @@
               <div style="font-weight:700; font-size:14px;">1. รายงานสรุปผลฉบับเล่มโครงการ (PDF Style)</div>
               <p style="font-size:12.5px; color:var(--ink-secondary); margin:4px 0 10px 0;">เฉพาะหัวข้อหลักตามเล่มโครงการ (ข้อมูลทั่วไป, ส่วนที่ 2 K1–At4, ส่วนที่ 3.5 Act1–O1, ข้อเสนอแนะ)</p>
               <div style="display:flex; gap:8px;">
-                <button class="btn btn-accent" onclick="exportExcel('pdf_report')">ดาวน์โหลด Excel (.xlsx)</button>
-                <button class="btn" onclick="exportCSV('pdf_report')">CSV</button>
+                <button type="button" class="btn btn-accent" onclick="exportExcel('pdf_report')">ดาวน์โหลด Excel (.xlsx)</button>
+                <button type="button" class="btn" onclick="exportCSV('pdf_report')">CSV</button>
               </div>
             </div>
             <div style="background:#ffffff; border:1px solid var(--border-dark); padding:14px;">
               <div style="font-weight:700; font-size:14px;">2. รายงานข้อมูลฉบับเต็มทั้งหมด (Full Dataset)</div>
               <p style="font-size:12.5px; color:var(--ink-secondary); margin:4px 0 10px 0;">รวมทุกข้อคำถาม (ส่วนที่ 1–6, การเดินทาง 3.1, อาหาร 3.2, สถานที่ 3.3, เวลา 3.4, ภาพรวม 3.5, ทักษะ 18/11 ข้อ)</p>
               <div style="display:flex; gap:8px;">
-                <button class="btn btn-dark" onclick="exportExcel('full_report')">ดาวน์โหลด Excel (.xlsx)</button>
-                <button class="btn" onclick="exportCSV('full_report')">CSV</button>
+                <button type="button" class="btn btn-dark" onclick="exportExcel('full_report')">ดาวน์โหลด Excel (.xlsx)</button>
+                <button type="button" class="btn" onclick="exportCSV('full_report')">CSV</button>
               </div>
             </div>
           </div>
@@ -879,7 +865,7 @@
     <div class="modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1.5px solid var(--border-dark); padding-bottom:10px; margin-bottom:14px;">
         <h3 style="font-size:17px; font-weight:700;" id="modal-title">รายละเอียดคำตอบ</h3>
-        <button class="btn" onclick="closeModal()">ปิดหน้าต่าง</button>
+        <button type="button" class="btn" onclick="closeModal()">ปิดหน้าต่าง</button>
       </div>
       <div id="modal-body" style="font-size:13.5px;"></div>
     </div>
@@ -904,106 +890,20 @@
     const QUEUE_STORAGE_KEY = "cuxmu2026_offline_queue";
     const DRAFT_STORAGE_KEY = "cuxmu2026_form_draft";
 
-    // Question Definitions (Exact structure from user's PDF and specs)
-    const SEC2_ITEMS = [
-      { id: "K1", text: "ความเข้าใจถึงผลกระทบต่อสิ่งแวดล้อมจากกระบวนการสังเคราะห์ยาทางเคมีกับการสกัดตัวยาจากสมุนไพร", hasBefore: true },
-      { id: "K2", text: "ความเข้าใจเกี่ยวกับ Carbon Footprint ของผลิตภัณฑ์ยา และความแตกต่างจากรูปแบบยาที่ต่างกัน", hasBefore: true },
-      { id: "K3", text: "ความเข้าใจเกี่ยวกับระบบบำบัดน้ำเสียรวมถึงการกำจัดผงยาตกค้างก่อนล้างเครื่องจักรเพื่อลดการปนเปื้อนสู่แหล่งน้ำ", hasBefore: true },
-      { id: "K4", text: "ความเข้าใจเกี่ยวกับผลกระทบสิ่งแวดล้อมจากการจัดเก็บ/ขนส่งยา และการเลือกใช้วัสดุบรรจุภัณฑ์ยา", hasBefore: true },
-      { id: "K5", text: "ความเข้าใจเกี่ยวกับการกำจัดยาเหลือใช้หรือยาหมดอายุ", hasBefore: true },
-      { id: "K6", text: "ความเข้าใจกลไกการเกิดเชื้อดื้อยาต้านจุลชีพจากการปนเปื้อนของยาในแหล่งน้ำ เกษตรกรรมและปศุสัตว์", hasBefore: true },
-      { id: "K7", text: "ความเข้าใจเกี่ยวกับผลกระทบของสารตกค้างทางเภสัชกรรมที่ทำให้สัตว์น้ำกลายพันธุ์หรือระบบสืบพันธุ์ผิดปกติ", hasBefore: true },
-      { id: "Aw1", text: "ฉันตระหนักว่าความไม่ร่วมมือในการใช้ยาและการสั่งยาเกินความจำเป็นเป็นหนึ่งในสาเหตุของมลพิษต่อสิ่งแวดล้อม", hasBefore: true },
-      { id: "Aw2", text: "ฉันตระหนักว่าปัญหายาเหลือใช้ในผู้ป่วยโรคเรื้อรัง ทำให้เกิดความสูญเสียทางเศรษฐกิจของประเทศ", hasBefore: true },
-      { id: "Aw3", text: "ฉันตระหนักถึงอันตรายร้ายแรงที่อาจเกิดกับเด็กเล็กหรือสัตว์เลี้ยงจากการเก็บรักษายาไม่ถูกวิธี", hasBefore: true },
-      { id: "Aw4", text: "ฉันตระหนักถึงความเสี่ยงและอันตรายจากการนำยาของตนเองไปแบ่งปันหรือแจกจ่ายให้ผู้อื่นใช้", hasBefore: true },
-      { id: "At1", text: "เภสัชกรมีความรับผิดชอบโดยตรงต่อสุขภาวะของชุมชนและสิ่งแวดล้อม", hasBefore: true },
-      { id: "At2", text: "การใช้ยาเกินความจำเป็น กักตุนยา และแบ่งปันยาอันตรายให้แก่ผู้อื่น ไม่ส่งผลดีต่อชุมชนและสิ่งแวดล้อม", hasBefore: true },
-      { id: "At3", text: "ถ้าฉันหรือคนใกล้ชิดมียาเหลือใช้ ฉันจะแนะนำให้คัดแยกยาส่งคืนสู่จุดรับคืนยา ไม่ทิ้งลงถังขยะทั่วไปหรือท่อน้ำทิ้ง", hasBefore: true },
-      { id: "At4", text: "ฉันจะนำองค์ความรู้ที่ได้ในวันนี้ไปประยุกต์ใช้ในการเรียนและการประกอบวิชาชีพเภสัชกรรมในอนาคต เพื่อลดผลกระทบต่อสิ่งแวดล้อมและลดความสูญเสียทางเศรษฐกิจ", hasBefore: false }
-    ];
-
-    const SEC3_1_ITEMS = [
-      { id: "T1", text: "ความสะอาดของยานพาหนะ" },
-      { id: "T2", text: "สิ่งอำนวยความสะดวก" },
-      { id: "T3", text: "ความพึงพอใจโดยรวมต่อการเดินทาง" }
-    ];
-
-    const SEC3_2_ITEMS = [
-      { id: "F1", text: "ความสะอาดของอาหาร และเครื่องดื่ม" },
-      { id: "F2", text: "รสชาติของอาหาร และเครื่องดื่ม" },
-      { id: "F3", text: "ปริมาณของอาหาร และเครื่องดื่ม" },
-      { id: "F4", text: "ความพึงพอใจโดยรวมต่ออาหาร และเครื่องดื่ม" }
-    ];
-
-    const SEC3_3_ITEMS = [
-      { id: "P1", text: "ความสะอาดของสถานที่" },
-      { id: "P2", text: "ความพร้อมของแสง และเสียงในการทำกิจกรรม" },
-      { id: "P3", text: "ขนาดและความเหมาะสมของสถานที่จัดกิจกรรม" },
-      { id: "P4", text: "จำนวนห้องน้ำเพียงพอต่อผู้เข้าร่วมกิจกรรม" },
-      { id: "P5", text: "ความพึงพอใจโดยรวมต่อสถานที่จัดกิจกรรม" }
-    ];
-
-    const SEC3_4_ITEMS = [
-      { id: "D1", text: "พิธีเปิด" },
-      { id: "D2", text: "กิจกรรมฐาน" },
-      { id: "D3", text: "กิจกรรมสัมพันธ์ชาวค่าย" },
-      { id: "D4", text: "รับประทานอาหาร" },
-      { id: "D5", text: "พิธีปิด" }
-    ];
-
-    const SEC3_5_ITEMS = [
-      { id: "Act1", text: "รูปแบบการจัดกิจกรรมส่งเสริมการคิดวิเคราะห์ และเปิดโอกาสให้ได้ทำความรู้จักและสร้างมิตรภาพที่ดีระหว่างนิสิตจุฬาฯ และนักศึกษามหิดล" },
-      { id: "Act2", text: "เนื้อหากิจกรรมการบรรยายในวันแรก และการศึกษาดูงานศูนย์ฝึกปฏิบัติเพื่อความเป็นเลิศด้านผลิตภัณฑ์ยาและสมุนไพร ม.มหิดล" },
-      { id: "Act3", text: "เนื้อหากิจกรรมฐานย่อย 6 ฐาน" },
-      { id: "Act4", text: "ความเหมาะสมของระยะเวลาที่ใช้ในแต่ละฐาน และกำหนดการโดยรวม" },
-      { id: "Env1", text: "ความพร้อมของสถานที่ โสตทัศนูปกรณ์ และสื่อประกอบการเรียน" },
-      { id: "Env2", text: "การดูแลอำนวยความสะดวก และการให้คำแนะนำของทีมงาน" },
-      { id: "Env3", text: "ความเหมาะสมของอาหารและเครื่องดื่ม" },
-      { id: "O1", text: "ความพึงพอใจต่อโครงการนี้ ในภาพรวม" }
-    ];
-
-    const STAFF_SKILLS = [
-      { id: "ST1", text: "ฉันสามารถสรุปประเด็นสำคัญจากการประชุมยาวๆ ให้เหลือใจความสั้นๆ ที่เข้าใจง่ายได้" },
-      { id: "ST2", text: "เมื่อต้องพูดในที่สาธารณะหรือนำเสนองาน ฉันสามารถดึงดูดความสนใจผู้ฟังได้ตลอดการนำเสนอ" },
-      { id: "ST3", text: "ฉันสามารถอธิบายกฎกติกาหรือขั้นตอนที่ซับซ้อนให้คนที่ไม่เคยทำมาก่อนเข้าใจและทำตามได้ทันที" },
-      { id: "ST4", text: "ฉันกล้าที่จะสอบถามทวนความเข้าใจ (Re-check) เมื่อได้รับมอบหมายงานที่ไม่ชัดเจน เพื่อป้องกันความผิดพลาด" },
-      { id: "ST5", text: "เมื่อเพื่อนร่วมทีมเข้าใจผิด ฉันสามารถอธิบายชี้แจงด้วยเหตุผลโดยไม่ใส่อารมณ์" },
-      { id: "ST6", text: "ฉันสามารถเจรจาต่อรองกับบุคคลภายนอก (เช่น สปอนเซอร์, ร้านค้า) ให้ได้ผลลัพธ์ที่น่าพอใจโดยรักษาความสัมพันธ์ที่ดีไว้ได้" },
-      { id: "ST7", text: "ฉันแบ่งงานให้เพื่อนร่วมทีมได้เหมาะสมกับความถนัดและภาระงานของแต่ละคน (Delegation)" },
-      { id: "ST8", text: "เมื่อทีมเจอปัญหาหรือทางตัน ฉันสามารถชี้นำแนวทางหรือเสนอทางออกให้ทีมเดินหน้าต่อได้" },
-      { id: "ST9", text: "ฉันชอบเสนอไอเดียที่ "แปลกใหม่" หรือแตกต่างจากปีก่อนๆ ในที่ประชุม" },
-      { id: "ST10", text: "ฉันกล้าทดลองทำสิ่งใหม่ๆ แม้จะมีความเสี่ยงที่จะล้มเหลว (Risk Taking)" },
-      { id: "ST11", text: "ฉันสามารถแยกแยะ "ข้อเท็จจริง" (Fact) ออกจาก "ความรู้สึก" (Feeling) ในการทำงานได้" },
-      { id: "ST12", text: "ฉันสามารถเปรียบเทียบข้อดี-ข้อเสีย (Pros & Cons) ของแต่ละทางเลือกได้อย่างเป็นระบบก่อนตัดสินใจ" },
-      { id: "ST13", text: "ฉันจัดลำดับความสำคัญของงาน (Prioritize) ได้ว่าอะไรด่วน อะไรสำคัญ อะไรทำทีหลังได้" },
-      { id: "ST14", text: "ฉันส่งมอบงานได้ตรงตามกำหนดเวลา (Deadline) อย่างสม่ำเสมอ" },
-      { id: "ST15", text: "เมื่อเกิดปัญหา ฉันตั้งสติได้เร็ว ไม่ตื่นตระหนกจนทำอะไรไม่ถูก" },
-      { id: "ST16", text: "ฉันพยายามหาสาเหตุที่แท้จริง (Root Cause) ของปัญหา มากกว่าแค่แก้ผ้าเอาหน้ารอด" },
-      { id: "ST17", text: "ฉันพยายามลดขยะหรือใช้ทรัพยากรอย่างรู้คุณค่าในการจัดกิจกรรม (Sustainability)" },
-      { id: "ST18", text: "ฉันสอดแทรกความรู้หรือสิ่งที่เป็นประโยชน์ต่อสังคมเข้าไปในกิจกรรมเสมอ" }
-    ];
-
-    const PARTICIPANT_SKILLS = [
-      { id: "PT1", text: "ฉันกล้าที่จะสอบถามทวนความเข้าใจ (Re-check) เมื่อได้รับมอบหมายงานที่ไม่ชัดเจน เพื่อป้องกันความผิดพลาด" },
-      { id: "PT2", text: "เมื่อเพื่อนร่วมทีมเข้าใจผิด ฉันสามารถอธิบายชี้แจงด้วยเหตุผลโดยไม่ใส่อารมณ์" },
-      { id: "PT3", text: "ฉันจัดลำดับความสำคัญของงาน (Prioritize) ได้ว่าอะไรด่วน อะไรสำคัญ อะไรทำทีหลังได้" },
-      { id: "PT4", text: "ฉันจัดสรรทรัพยากรบุคคล (Manpower) ในช่วงเวลาพีคๆ ของงานได้อย่างมีประสิทธิภาพ" },
-      { id: "PT5", text: "ฉันพยายามหาสาเหตุที่แท้จริง (Root Cause) ของปัญหา มากกว่าแค่แก้ผ้าเอาหน้ารอด" },
-      { id: "PT6", text: "ฉันประเมินผลกระทบหลังแก้ปัญหาว่าส่งผลเสียต่อใครหรือไม่" },
-      { id: "PT7", text: "ฉันเปิดใจรับฟังข้อมูลใหม่ๆ ที่อาจขัดแย้งกับความเชื่อเดิมของฉัน และพร้อมเปลี่ยนความคิดหากมีเหตุผลเพียงพอ" },
-      { id: "PT8", text: "ฉันสอดแทรกความรู้หรือสิ่งที่เป็นประโยชน์ต่อสังคมเข้าไปในกิจกรรมเสมอ" },
-      { id: "PT9", text: "ฉันตระหนักถึงบทบาทของนิสิตเภสัชฯ ในการเป็นแบบอย่างที่ดีด้านสุขภาพ" },
-      { id: "PT10", text: "ฉันมักจะตั้งคำถามว่า "ทำไม" (Why) เพื่อหาเหตุผลเบื้องลึกของการกระทำหรือปัญหาต่างๆ" },
-      { id: "PT11", text: "ฉันพยายามลดขยะหรือใช้ทรัพยากรอย่างรู้คุณค่าในการจัดกิจกรรม (Sustainability)" }
-    ];
+    const SEC2_ITEMS = [{"id": "K1", "text": "ความเข้าใจถึงผลกระทบต่อสิ่งแวดล้อมจากกระบวนการสังเคราะห์ยาทางเคมีกับการสกัดตัวยาจากสมุนไพร", "hasBefore": true}, {"id": "K2", "text": "ความเข้าใจเกี่ยวกับ Carbon Footprint ของผลิตภัณฑ์ยา และความแตกต่างจากรูปแบบยาที่ต่างกัน", "hasBefore": true}, {"id": "K3", "text": "ความเข้าใจเกี่ยวกับระบบบำบัดน้ำเสียรวมถึงการกำจัดผงยาตกค้างก่อนล้างเครื่องจักรเพื่อลดการปนเปื้อนสู่แหล่งน้ำ", "hasBefore": true}, {"id": "K4", "text": "ความเข้าใจเกี่ยวกับผลกระทบสิ่งแวดล้อมจากการจัดเก็บ/ขนส่งยา และการเลือกใช้วัสดุบรรจุภัณฑ์ยา", "hasBefore": true}, {"id": "K5", "text": "ความเข้าใจเกี่ยวกับการกำจัดยาเหลือใช้หรือยาหมดอายุ", "hasBefore": true}, {"id": "K6", "text": "ความเข้าใจกลไกการเกิดเชื้อดื้อยาต้านจุลชีพจากการปนเปื้อนของยาในแหล่งน้ำ เกษตรกรรมและปศุสัตว์", "hasBefore": true}, {"id": "K7", "text": "ความเข้าใจเกี่ยวกับผลกระทบของสารตกค้างทางเภสัชกรรมที่ทำให้สัตว์น้ำกลายพันธุ์หรือระบบสืบพันธุ์ผิดปกติ", "hasBefore": true}, {"id": "Aw1", "text": "ฉันตระหนักว่าความไม่ร่วมมือในการใช้ยาและการสั่งยาเกินความจำเป็นเป็นหนึ่งในสาเหตุของมลพิษต่อสิ่งแวดล้อม", "hasBefore": true}, {"id": "Aw2", "text": "ฉันตระหนักว่าปัญหายาเหลือใช้ในผู้ป่วยโรคเรื้อรัง ทำให้เกิดความสูญเสียทางเศรษฐกิจของประเทศ", "hasBefore": true}, {"id": "Aw3", "text": "ฉันตระหนักถึงอันตรายร้ายแรงที่อาจเกิดกับเด็กเล็กหรือสัตว์เลี้ยงจากการเก็บรักษายาไม่ถูกวิธี", "hasBefore": true}, {"id": "Aw4", "text": "ฉันตระหนักถึงความเสี่ยงและอันตรายจากการนำยาของตนเองไปแบ่งปันหรือแจกจ่ายให้ผู้อื่นใช้", "hasBefore": true}, {"id": "At1", "text": "เภสัชกรมีความรับผิดชอบโดยตรงต่อสุขภาวะของชุมชนและสิ่งแวดล้อม", "hasBefore": true}, {"id": "At2", "text": "การใช้ยาเกินความจำเป็น กักตุนยา และแบ่งปันยาอันตรายให้แก่ผู้อื่น ไม่ส่งผลดีต่อชุมชนและสิ่งแวดล้อม", "hasBefore": true}, {"id": "At3", "text": "ถ้าฉันหรือคนใกล้ชิดมียาเหลือใช้ ฉันจะแนะนำให้คัดแยกยาส่งคืนสู่จุดรับคืนยา ไม่ทิ้งลงถังขยะทั่วไปหรือท่อน้ำทิ้ง", "hasBefore": true}, {"id": "At4", "text": "ฉันจะนำองค์ความรู้ที่ได้ในวันนี้ไปประยุกต์ใช้ในการเรียนและการประกอบวิชาชีพเภสัชกรรมในอนาคต เพื่อลดผลกระทบต่อสิ่งแวดล้อมและลดความสูญเสียทางเศรษฐกิจ", "hasBefore": false}];
+    const SEC3_1_ITEMS = [{"id": "T1", "text": "ความสะอาดของยานพาหนะ"}, {"id": "T2", "text": "สิ่งอำนวยความสะดวก"}, {"id": "T3", "text": "ความพึงพอใจโดยรวมต่อการเดินทาง"}];
+    const SEC3_2_ITEMS = [{"id": "F1", "text": "ความสะอาดของอาหาร และเครื่องดื่ม"}, {"id": "F2", "text": "รสชาติของอาหาร และเครื่องดื่ม"}, {"id": "F3", "text": "ปริมาณของอาหาร และเครื่องดื่ม"}, {"id": "F4", "text": "ความพึงพอใจโดยรวมต่ออาหาร และเครื่องดื่ม"}];
+    const SEC3_3_ITEMS = [{"id": "P1", "text": "ความสะอาดของสถานที่"}, {"id": "P2", "text": "ความพร้อมของแสง และเสียงในการทำกิจกรรม"}, {"id": "P3", "text": "ขนาดและความเหมาะสมของสถานที่จัดกิจกรรม"}, {"id": "P4", "text": "จำนวนห้องน้ำเพียงพอต่อผู้เข้าร่วมกิจกรรม"}, {"id": "P5", "text": "ความพึงพอใจโดยรวมต่อสถานที่จัดกิจกรรม"}];
+    const SEC3_4_ITEMS = [{"id": "D1", "text": "พิธีเปิด"}, {"id": "D2", "text": "กิจกรรมฐาน"}, {"id": "D3", "text": "กิจกรรมสัมพันธ์ชาวค่าย"}, {"id": "D4", "text": "รับประทานอาหาร"}, {"id": "D5", "text": "พิธีปิด"}];
+    const SEC3_5_ITEMS = [{"id": "Act1", "text": "รูปแบบการจัดกิจกรรมส่งเสริมการคิดวิเคราะห์ และเปิดโอกาสให้ได้ทำความรู้จักและสร้างมิตรภาพที่ดีระหว่างนิสิตจุฬาฯ และนักศึกษามหิดล"}, {"id": "Act2", "text": "เนื้อหากิจกรรมการบรรยายในวันแรก และการศึกษาดูงานศูนย์ฝึกปฏิบัติเพื่อความเป็นเลิศด้านผลิตภัณฑ์ยาและสมุนไพร ม.มหิดล"}, {"id": "Act3", "text": "เนื้อหากิจกรรมฐานย่อย 6 ฐาน"}, {"id": "Act4", "text": "ความเหมาะสมของระยะเวลาที่ใช้ในแต่ละฐาน และกำหนดการโดยรวม"}, {"id": "Env1", "text": "ความพร้อมของสถานที่ โสตทัศนูปกรณ์ และสื่อประกอบการเรียน"}, {"id": "Env2", "text": "การดูแลอำนวยความสะดวก และการให้คำแนะนำของทีมงาน"}, {"id": "Env3", "text": "ความเหมาะสมของอาหารและเครื่องดื่ม"}, {"id": "O1", "text": "ความพึงพอใจต่อโครงการนี้ ในภาพรวม"}];
+    const STAFF_SKILLS = [{"id": "ST1", "text": "ฉันสามารถสรุปประเด็นสำคัญจากการประชุมยาวๆ ให้เหลือใจความสั้นๆ ที่เข้าใจง่ายได้"}, {"id": "ST2", "text": "เมื่อต้องพูดในที่สาธารณะหรือนำเสนองาน ฉันสามารถดึงดูดความสนใจผู้ฟังได้ตลอดการนำเสนอ"}, {"id": "ST3", "text": "ฉันสามารถอธิบายกฎกติกาหรือขั้นตอนที่ซับซ้อนให้คนที่ไม่เคยทำมาก่อนเข้าใจและทำตามได้ทันที"}, {"id": "ST4", "text": "ฉันกล้าที่จะสอบถามทวนความเข้าใจ (Re-check) เมื่อได้รับมอบหมายงานที่ไม่ชัดเจน เพื่อป้องกันความผิดพลาด"}, {"id": "ST5", "text": "เมื่อเพื่อนร่วมทีมเข้าใจผิด ฉันสามารถอธิบายชี้แจงด้วยเหตุผลโดยไม่ใส่อารมณ์"}, {"id": "ST6", "text": "ฉันสามารถเจรจาต่อรองกับบุคคลภายนอก (เช่น สปอนเซอร์, ร้านค้า) ให้ได้ผลลัพธ์ที่น่าพอใจโดยรักษาความสัมพันธ์ที่ดีไว้ได้"}, {"id": "ST7", "text": "ฉันแบ่งงานให้เพื่อนร่วมทีมได้เหมาะสมกับความถนัดและภาระงานของแต่ละคน (Delegation)"}, {"id": "ST8", "text": "เมื่อทีมเจอปัญหาหรือทางตัน ฉันสามารถชี้นำแนวทางหรือเสนอทางออกให้ทีมเดินหน้าต่อได้"}, {"id": "ST9", "text": "ฉันชอบเสนอไอเดียที่ \"แปลกใหม่\" หรือแตกต่างจากปีก่อนๆ ในที่ประชุม"}, {"id": "ST10", "text": "ฉันกล้าทดลองทำสิ่งใหม่ๆ แม้จะมีความเสี่ยงที่จะล้มเหลว (Risk Taking)"}, {"id": "ST11", "text": "ฉันสามารถแยกแยะ \"ข้อเท็จจริง\" (Fact) ออกจาก \"ความรู้สึก\" (Feeling) ในการทำงานได้"}, {"id": "ST12", "text": "ฉันสามารถเปรียบเทียบข้อดี-ข้อเสีย (Pros & Cons) ของแต่ละทางเลือกได้อย่างเป็นระบบก่อนตัดสินใจ"}, {"id": "ST13", "text": "ฉันจัดลำดับความสำคัญของงาน (Prioritize) ได้ว่าอะไรด่วน อะไรสำคัญ อะไรทำทีหลังได้"}, {"id": "ST14", "text": "ฉันส่งมอบงานได้ตรงตามกำหนดเวลา (Deadline) อย่างสม่ำเสมอ"}, {"id": "ST15", "text": "เมื่อเกิดปัญหา ฉันตั้งสติได้เร็ว ไม่ตื่นตระหนกจนทำอะไรไม่ถูก"}, {"id": "ST16", "text": "ฉันพยายามหาสาเหตุที่แท้จริง (Root Cause) ของปัญหา มากกว่าแค่แก้ผ้าเอาหน้ารอด"}, {"id": "ST17", "text": "ฉันพยายามลดขยะหรือใช้ทรัพยากรอย่างรู้คุณค่าในการจัดกิจกรรม (Sustainability)"}, {"id": "ST18", "text": "ฉันสอดแทรกความรู้หรือสิ่งที่เป็นประโยชน์ต่อสังคมเข้าไปในกิจกรรมเสมอ"}];
+    const PARTICIPANT_SKILLS = [{"id": "PT1", "text": "ฉันกล้าที่จะสอบถามทวนความเข้าใจ (Re-check) เมื่อได้รับมอบหมายงานที่ไม่ชัดเจน เพื่อป้องกันความผิดพลาด"}, {"id": "PT2", "text": "เมื่อเพื่อนร่วมทีมเข้าใจผิด ฉันสามารถอธิบายชี้แจงด้วยเหตุผลโดยไม่ใส่อารมณ์"}, {"id": "PT3", "text": "ฉันจัดลำดับความสำคัญของงาน (Prioritize) ได้ว่าอะไรด่วน อะไรสำคัญ อะไรทำทีหลังได้"}, {"id": "PT4", "text": "ฉันจัดสรรทรัพยากรบุคคล (Manpower) ในช่วงเวลาพีคๆ ของงานได้อย่างมีประสิทธิภาพ"}, {"id": "PT5", "text": "ฉันพยายามหาสาเหตุที่แท้จริง (Root Cause) ของปัญหา มากกว่าแค่แก้ผ้าเอาหน้ารอด"}, {"id": "PT6", "text": "ฉันประเมินผลกระทบหลังแก้ปัญหาว่าส่งผลเสียต่อใครหรือไม่"}, {"id": "PT7", "text": "ฉันเปิดใจรับฟังข้อมูลใหม่ๆ ที่อาจขัดแย้งกับความเชื่อเดิมของฉัน และพร้อมเปลี่ยนความคิดหากมีเหตุผลเพียงพอ"}, {"id": "PT8", "text": "ฉันสอดแทรกความรู้หรือสิ่งที่เป็นประโยชน์ต่อสังคมเข้าไปในกิจกรรมเสมอ"}, {"id": "PT9", "text": "ฉันตระหนักถึงบทบาทของนิสิตเภสัชฯ ในการเป็นแบบอย่างที่ดีด้านสุขภาพ"}, {"id": "PT10", "text": "ฉันมักจะตั้งคำถามว่า \"ทำไม\" (Why) เพื่อหาเหตุผลเบื้องลึกของการกระทำหรือปัญหาต่างๆ"}, {"id": "PT11", "text": "ฉันพยายามลดขยะหรือใช้ทรัพยากรอย่างรู้คุณค่าในการจัดกิจกรรม (Sustainability)"}];
 
     let allResponses = [];
     let selectedScores = {};
     let db = null;
     let isOnline = false;
 
-    // Auto-scale 980px desktop layout to fit any mobile/tablet screen cleanly
     function applyViewportScale() {
       const wrapper = document.getElementById("app-wrapper");
       const viewport = document.getElementById("scale-viewport");
@@ -1012,7 +912,6 @@
       if (screenW < baseW) {
         const scale = screenW / baseW;
         wrapper.style.transform = `scale(${scale})`;
-        // Adjust container height so there is no blank scroll space below scaled wrapper
         requestAnimationFrame(() => {
           const rect = wrapper.getBoundingClientRect();
           viewport.style.height = `${rect.height}px`;
@@ -1025,7 +924,6 @@
 
     window.addEventListener("resize", applyViewportScale);
 
-    // Render Section 2 Table (Before: 14 items, After: 15 items; scale 1->5)
     function renderSec2Table() {
       const container = document.getElementById("sec2-container");
       let html = `
@@ -1091,7 +989,6 @@
       container.innerHTML = html;
     }
 
-    // Generic 1->5 Likert Table Renderer (Header shows only numbers 1..5 as requested)
     function renderLikertTable(containerId, items) {
       const container = document.getElementById(containerId);
       let html = `
@@ -1199,7 +1096,6 @@
       navigator.clipboard.writeText(url).then(() => alert("คัดลอกลิงก์ CUDSON เรียบร้อยแล้ว"));
     };
 
-    // Draft Persistence
     function saveDraft() {
       const form = document.getElementById("eval-form");
       const fd = new FormData(form);
@@ -1225,7 +1121,7 @@
             else el.value = v;
           });
         }
-      } catch (e) { /* ignore */ }
+      } catch (e) {}
     }
 
     window.clearDraftConfirm = function () {
@@ -1248,7 +1144,6 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
-    // Validate & Submit Form
     window.handleFormSubmit = async function (e) {
       e.preventDefault();
       const form = e.target;
@@ -1256,7 +1151,6 @@
       const role = fd.get("role");
       const uni = fd.get("university");
 
-      // Check required score items
       for (const item of SEC2_ITEMS) {
         if (item.hasBefore && !selectedScores[`${item.id}_before`]) {
           alert(`กรุณาประเมินคะแนน "ก่อนเข้าร่วม" ในส่วนที่ 2 ข้อ: ${item.text}`);
@@ -1329,7 +1223,6 @@
       }
     };
 
-    // Offline Queue Handling
     function getOfflineQueue() {
       try {
         return JSON.parse(localStorage.getItem(QUEUE_STORAGE_KEY) || "[]");
@@ -1383,7 +1276,6 @@
       }
     };
 
-    // View Switching & Mode Detection
     window.switchView = function (viewName) {
       ["form", "dashboard", "responses", "share"].forEach(v => {
         document.getElementById(`view-${v}`).classList.add("hidden");
@@ -1413,7 +1305,6 @@
       navigator.clipboard.writeText(inp.value).then(() => alert("คัดลอกลิงก์แบบประเมินเรียบร้อยแล้ว"));
     };
 
-    // Dashboard Analytics & Dual Exports
     function getFilteredResponses() {
       const roleFilter = document.getElementById("filter-role")?.value || "ALL";
       const uniFilter = document.getElementById("filter-uni")?.value || "ALL";
@@ -1433,7 +1324,6 @@
       document.getElementById("kpi-total").textContent = total;
       document.getElementById("kpi-split").textContent = `จุฬาฯ ${cuCount} | มหิดล ${muCount}`;
 
-      // Sec 2 averages
       let bSum = 0, bCnt = 0, aSum = 0, aCnt = 0;
       list.forEach(r => {
         const sc = r.scores || {};
@@ -1447,7 +1337,6 @@
       document.getElementById("kpi-sec2").textContent = `${bAvg.toFixed(2)} → ${aAvg.toFixed(2)}`;
       document.getElementById("kpi-sec2-diff").textContent = `เพิ่มขึ้น +${(aAvg - bAvg).toFixed(2)} คะแนน`;
 
-      // Sec 3 averages
       const sec3All = [...SEC3_1_ITEMS, ...SEC3_2_ITEMS, ...SEC3_3_ITEMS, ...SEC3_4_ITEMS, ...SEC3_5_ITEMS];
       let s3Sum = 0, s3Cnt = 0;
       list.forEach(r => {
@@ -1458,7 +1347,6 @@
       });
       document.getElementById("kpi-sec3").textContent = (s3Cnt ? (s3Sum / s3Cnt) : 0).toFixed(2);
 
-      // Sec 4 averages
       const allSkillIds = [...STAFF_SKILLS, ...PARTICIPANT_SKILLS].map(s => s.id);
       let s4Sum = 0, s4Cnt = 0;
       list.forEach(r => {
@@ -1469,7 +1357,6 @@
       });
       document.getElementById("kpi-sec4").textContent = (s4Cnt ? (s4Sum / s4Cnt) : 0).toFixed(2);
 
-      // Detailed tables
       let html = `<div class="sub-heading">สรุปผลส่วนที่ 2: ผลการเรียนรู้ เจตคติ และความตระหนักรู้ (เปรียบเทียบก่อน - หลัง)</div>`;
       html += `<table class="eval-table"><thead><tr><th style="width:65px;">รหัส</th><th class="col-question">ประเด็นการประเมิน</th><th style="width:90px;">ก่อนเฉลี่ย</th><th style="width:90px;">หลังเฉลี่ย</th><th style="width:180px;">กราฟเปรียบเทียบ</th></tr></thead><tbody>`;
       SEC2_ITEMS.forEach(it => {
@@ -1541,7 +1428,6 @@
           "ประสบการณ์ก่อนเข้าร่วม": r.experience || ""
         };
 
-        // Section 2
         SEC2_ITEMS.forEach(it => {
           if (it.hasBefore) base[`${it.id}_ก่อน (${it.text})`] = sc[`${it.id}_before`] || "";
           base[`${it.id}_หลัง (${it.text})`] = sc[`${it.id}_after`] || "";
@@ -1588,7 +1474,6 @@
         alert("ยังไม่มีข้อมูลสำหรับส่งออก");
         return;
       }
-      // Reuse Excel row builder and output UTF-8 BOM CSV
       const ws = XLSX.utils.json_to_sheet(list.map((r, i) => ({
         "ลำดับ": i + 1,
         "รหัสอ้างอิง": r.refCode || "",
@@ -1600,7 +1485,7 @@
         "ข้อเสนอแนะ2": r.open2 || "",
         "ข้อเสนอแนะ3": r.open3 || ""
       })));
-      const csv = "﻿" + XLSX.utils.sheet_to_csv(ws);
+      const csv = "\uFEFF" + XLSX.utils.sheet_to_csv(ws);
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const link = document.createElement("a");
       link.href = URL.createObjectURL(blob);
@@ -1622,7 +1507,7 @@
           <td>${r.role || "-"}</td>
           <td>${(r.university || "").includes("จุฬา") ? "จุฬาฯ" : "มหิดล"}</td>
           <td style="text-align:center;">${r.year || "-"}</td>
-          <td style="text-align:center;"><button class="btn" style="padding:4px 10px; font-size:12.5px;" onclick="openDetailModal(${idx})">ดูรายละเอียด</button></td>
+          <td style="text-align:center;"><button type="button" class="btn" style="padding:4px 10px; font-size:12.5px;" onclick="openDetailModal(${idx})">ดูรายละเอียด</button></td>
         </tr>
       `).join("");
     }
@@ -1659,9 +1544,7 @@
       renderSkillsSection();
     }
 
-    // Initialization
     function initApp() {
-      // Check ?mode=form to hide header & admin navigation for respondents
       const params = new URLSearchParams(window.location.search);
       if (params.get("mode") === "form") {
         document.body.classList.add("form-only-mode");
@@ -1673,10 +1556,8 @@
       updateQueueBanner();
       applyViewportScale();
 
-      // Auto-save text inputs
       document.getElementById("eval-form").addEventListener("input", saveDraft);
 
-      // Connect Firebase Firestore
       try {
         const app = initializeApp(firebaseConfig);
         db = getFirestore(app);
@@ -1689,7 +1570,6 @@
           document.getElementById("cloud-status-text").textContent = `เชื่อมต่อ Cloud Real-time แล้ว (${allResponses.length} ชุด)`;
           document.getElementById("nav-count").textContent = allResponses.length;
 
-          // Auto flush offline queue if any
           if (getOfflineQueue().length > 0) {
             flushOfflineQueue();
           }
