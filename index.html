@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=980" />
   <title>แบบประเมินผลโครงการค่ายสองเม็ดสัมพันธ์ ปีการศึกษา 2569 (CUxMU Camp 2026)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -907,19 +907,8 @@
     function applyViewportScale() {
       const wrapper = document.getElementById("app-wrapper");
       const viewport = document.getElementById("scale-viewport");
-      const screenW = window.innerWidth;
-      const baseW = 980;
-      if (screenW < baseW) {
-        const scale = screenW / baseW;
-        wrapper.style.transform = `scale(${scale})`;
-        requestAnimationFrame(() => {
-          const rect = wrapper.getBoundingClientRect();
-          viewport.style.height = `${rect.height}px`;
-        });
-      } else {
-        wrapper.style.transform = "none";
-        viewport.style.height = "auto";
-      }
+      wrapper.style.transform = "none";
+      viewport.style.height = "auto";
     }
 
     window.addEventListener("resize", applyViewportScale);
