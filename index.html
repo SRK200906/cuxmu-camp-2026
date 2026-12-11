@@ -7,16 +7,29 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- SheetJS for real .xlsx Excel export -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
     <style>
+        /* ===================================================================== */
+        /* 60 / 30 / 10 DESIGN SYSTEM                                            */
+        /* 60% White/Off-white (#ffffff / #f8fafc)                               */
+        /* 30% Charcoal/Black (#111827 / #1f2937)                                */
+        /* 10% Deep Teal/Emerald Accent (#0f766e)                                */
+        /* ===================================================================== */
         :root {
-            --bg: #f8f9fa;
+            --bg: #f8fafc;
             --surface: #ffffff;
-            --ink: #111111;
+            --ink: #111827;
+            --ink-charcoal: #1f2937;
             --ink-soft: #374151;
             --ink-muted: #6b7280;
             --line: #d1d5db;
-            --line-dark: #111111;
-            --fill-subtle: #f3f4f6;
+            --line-dark: #1f2937;
+            --fill-subtle: #f1f5f9;
+            --accent: #0f766e;
+            --accent-hover: #115e59;
+            --accent-soft: #f0fdfa;
+            --accent-border: #99f6e4;
         }
 
         * {
@@ -45,6 +58,21 @@
         }
 
         /* ===================================================================== */
+        /* HIDE TOP BAR COMPLETELY IN RESPONDENT FORM-ONLY MODE (?mode=form)     */
+        /* ===================================================================== */
+        body.form-only-mode header.topbar,
+        body.form-only-mode #admin-top-actions,
+        body.form-only-mode #admin-tabs,
+        body.form-only-mode #form-demo-controls,
+        body.form-only-mode #btn-view-dash-after-submit {
+            display: none !important;
+        }
+
+        body.form-only-mode #app-scale-frame {
+            padding-top: 16px;
+        }
+
+        /* ===================================================================== */
         /* LOCKED 980px DESKTOP VIEWPORT WRAPPER WITH AUTO-SCALE                  */
         /* ===================================================================== */
         #viewport-outer {
@@ -60,11 +88,11 @@
             padding-bottom: 48px;
         }
 
-        /* Top Navigation Bar */
+        /* Top Navigation Bar (Admin Mode) */
         .topbar {
             background: var(--surface);
             border: 1.5px solid var(--line-dark);
-            border-top: none;
+            border-top: 4px solid var(--accent);
             margin-bottom: 16px;
         }
 
@@ -98,7 +126,7 @@
             gap: 8px;
         }
 
-        /* Minimalist Buttons */
+        /* Buttons (60/30/10) */
         .btn {
             display: inline-flex;
             align-items: center;
@@ -113,7 +141,7 @@
             background: var(--surface);
             color: var(--ink);
             cursor: pointer;
-            transition: background 0.14s, color 0.14s;
+            transition: background 0.14s, color 0.14s, border-color 0.14s;
             text-decoration: none;
             white-space: nowrap;
         }
@@ -127,14 +155,27 @@
             cursor: not-allowed;
         }
 
-        .btn-black {
-            background: var(--ink);
+        /* Primary Accent Button (10% Teal) */
+        .btn-accent, .btn-black {
+            background: var(--accent);
             color: #ffffff;
-            border-color: var(--ink);
+            border-color: var(--accent);
+            font-weight: 600;
         }
 
-        .btn-black:hover:not(:disabled) {
-            background: #27272a;
+        .btn-accent:hover:not(:disabled), .btn-black:hover:not(:disabled) {
+            background: var(--accent-hover);
+            border-color: var(--accent-hover);
+        }
+
+        .btn-charcoal {
+            background: var(--ink-charcoal);
+            color: #ffffff;
+            border-color: var(--ink-charcoal);
+        }
+
+        .btn-charcoal:hover:not(:disabled) {
+            background: #374151;
         }
 
         .btn-ghost {
@@ -175,7 +216,7 @@
         }
 
         .tab-btn.active {
-            background: var(--ink);
+            background: var(--accent);
             color: #ffffff;
             font-weight: 600;
         }
@@ -192,13 +233,14 @@
 
         .tab-btn.active .tab-count {
             background: #ffffff;
-            color: var(--ink);
+            color: var(--accent);
         }
 
-        /* Paper Sheet & Panels */
+        /* Paper Sheet & Panels (60% White Surface) */
         .paper-sheet {
             background: var(--surface);
             border: 1.5px solid var(--line-dark);
+            border-top: 4px solid var(--accent);
             padding: 28px 32px 36px;
         }
 
@@ -218,14 +260,15 @@
         }
 
         .doc-header h2 {
-            font-size: 1.28rem;
+            font-size: 1.3rem;
             font-weight: 700;
             color: var(--ink);
         }
 
         .doc-header .doc-sub {
             font-size: 1.05rem;
-            font-weight: 600;
+            font-weight: 700;
+            color: var(--accent);
             margin-top: 2px;
         }
 
@@ -235,10 +278,11 @@
             margin-top: 6px;
         }
 
-        /* SOLID BLACK SECTION BAR */
+        /* 30% CHARCOAL SECTION BAR WITH ACCENT LEFT EDGE */
         .black-section-bar {
-            background: var(--ink);
+            background: var(--ink-charcoal);
             color: #ffffff;
+            border-left: 5px solid var(--accent);
             padding: 9px 15px;
             margin: 26px 0 12px;
             font-family: 'IBM Plex Sans Thai', sans-serif;
@@ -258,12 +302,12 @@
             font-size: 0.87rem;
             color: var(--ink-soft);
             margin-bottom: 14px;
-            padding: 8px 12px;
+            padding: 9px 13px;
             background: var(--fill-subtle);
-            border-left: 3px solid var(--ink);
+            border-left: 3.5px solid var(--accent);
         }
 
-        /* Question Blocks & Compact Single-Row Horizontal Checkboxes */
+        /* Question Blocks & Checkboxes */
         .q-block {
             margin-bottom: 18px;
         }
@@ -276,7 +320,7 @@
         }
 
         .req {
-            color: var(--ink);
+            color: var(--accent);
             font-weight: 700;
         }
 
@@ -302,7 +346,13 @@
             user-select: none;
             font-size: 0.93rem;
             color: var(--ink);
-            padding: 2px 4px;
+            padding: 3px 6px;
+            border-radius: 3px;
+            transition: background 0.12s;
+        }
+
+        .sq-choice:hover {
+            background: var(--accent-soft);
         }
 
         .sq-choice input[type="radio"],
@@ -311,7 +361,7 @@
             -webkit-appearance: none;
             width: 17px;
             height: 17px;
-            border: 1.5px solid var(--ink);
+            border: 1.5px solid var(--line-dark);
             border-radius: 2px;
             background: #ffffff;
             margin-top: 3px;
@@ -322,13 +372,9 @@
             cursor: pointer;
         }
 
-        .sq-choice:hover input {
-            background: var(--fill-subtle);
-        }
-
         .sq-choice input:checked {
-            background: var(--ink);
-            border-color: var(--ink);
+            background: var(--accent);
+            border-color: var(--accent);
         }
 
         .sq-choice input:checked::after {
@@ -341,6 +387,7 @@
 
         .sq-choice:has(input:checked) span {
             font-weight: 600;
+            color: var(--accent);
         }
 
         /* Classic Academic Table */
@@ -352,14 +399,14 @@
         table.doc-table {
             width: 100%;
             border-collapse: collapse;
-            border: 1.5px solid var(--ink);
+            border: 1.5px solid var(--line-dark);
             font-size: 0.9rem;
             background: #ffffff;
         }
 
         table.doc-table th,
         table.doc-table td {
-            border: 1px solid var(--ink);
+            border: 1px solid var(--line-dark);
             padding: 7px 8px;
             vertical-align: middle;
         }
@@ -390,7 +437,7 @@
             text-align: center;
             font-size: 0.84rem;
             font-weight: 600;
-            background: #fafafa;
+            background: #f8fafc;
             white-space: nowrap;
         }
 
@@ -407,15 +454,16 @@
             width: 34px;
             height: 30px;
             border: 1px solid transparent;
-            border-radius: 2px;
+            border-radius: 3px;
             cursor: pointer;
             position: relative;
             user-select: none;
+            transition: background 0.12s, border-color 0.12s;
         }
 
         .num-box-label:hover {
-            border-color: var(--ink);
-            background: var(--fill-subtle);
+            border-color: var(--accent);
+            background: var(--accent-soft);
         }
 
         .num-box-label input[type="radio"] {
@@ -438,8 +486,8 @@
         }
 
         .num-box-label:has(input:checked) {
-            background: var(--ink);
-            border-color: var(--ink);
+            background: var(--accent);
+            border-color: var(--accent);
         }
 
         .num-box-label:has(input:checked)::after {
@@ -463,25 +511,26 @@
             gap: 5px;
             padding: 4px 8px;
             border: 1px solid var(--line);
-            border-radius: 2px;
+            border-radius: 3px;
             font-size: 0.8rem;
             cursor: pointer;
             white-space: nowrap;
         }
 
         .dur-label:hover {
-            border-color: var(--ink);
+            border-color: var(--accent);
+            background: var(--accent-soft);
         }
 
         .dur-label input {
-            accent-color: var(--ink);
+            accent-color: var(--accent);
             cursor: pointer;
         }
 
         .dur-label:has(input:checked) {
-            background: var(--ink);
+            background: var(--accent);
             color: #ffffff;
-            border-color: var(--ink);
+            border-color: var(--accent);
             font-weight: 600;
         }
 
@@ -492,7 +541,7 @@
             width: 100%;
             padding: 8px 11px;
             border: 1px solid var(--line-dark);
-            border-radius: 2px;
+            border-radius: 3px;
             font-family: 'Sarabun', sans-serif;
             font-size: 0.93rem;
             color: var(--ink);
@@ -502,14 +551,14 @@
         .minimal-textarea:focus,
         .minimal-input:focus,
         .minimal-select:focus {
-            outline: 2px solid var(--ink);
+            outline: 2px solid var(--accent);
             outline-offset: -1px;
         }
 
-        /* CUDSON Minimal Box */
+        /* CUDSON Box */
         .cudson-minimal-box {
-            border: 1.5px solid var(--ink);
-            background: var(--fill-subtle);
+            border: 1.5px solid var(--accent);
+            background: var(--accent-soft);
             padding: 15px;
             margin-bottom: 14px;
         }
@@ -518,7 +567,8 @@
             display: block;
             font-family: monospace;
             font-size: 0.85rem;
-            color: var(--ink);
+            color: var(--accent);
+            font-weight: 600;
             word-break: break-all;
             margin: 5px 0 11px;
             text-decoration: underline;
@@ -539,7 +589,8 @@
         }
 
         .kpi-box {
-            border: 1.5px solid var(--ink);
+            border: 1.5px solid var(--line-dark);
+            border-top: 3.5px solid var(--accent);
             background: #ffffff;
             padding: 13px 15px;
         }
@@ -574,20 +625,20 @@
 
         .mono-bar-fill {
             height: 100%;
-            background: var(--ink);
+            background: var(--accent);
         }
 
         .dist-strip {
             display: flex;
             width: 110px;
             height: 11px;
-            border: 1px solid var(--ink);
+            border: 1px solid var(--line-dark);
             margin: 0 auto;
             overflow: hidden;
         }
 
-        .ds-5 { background: #111111; }
-        .ds-4 { background: #4b5563; }
+        .ds-5 { background: #0f766e; }
+        .ds-4 { background: #14b8a6; }
         .ds-3 { background: #9ca3af; }
         .ds-2 { background: #d1d5db; }
         .ds-1 { background: #f3f4f6; }
@@ -597,19 +648,20 @@
             padding: 1px 7px;
             font-size: 0.74rem;
             font-weight: 600;
-            border: 1px solid var(--ink);
+            border: 1px solid var(--line-dark);
             background: #ffffff;
             color: var(--ink);
         }
 
         .tag-mono.filled {
-            background: var(--ink);
+            background: var(--accent);
+            border-color: var(--accent);
             color: #ffffff;
         }
 
         .year-pill-btn {
             padding: 4px 10px;
-            border: 1px solid var(--ink);
+            border: 1px solid var(--line-dark);
             background: #ffffff;
             color: var(--ink);
             font-size: 0.8rem;
@@ -617,14 +669,15 @@
         }
 
         .year-pill-btn.active {
-            background: var(--ink);
+            background: var(--accent);
+            border-color: var(--accent);
             color: #ffffff;
             font-weight: 600;
         }
 
         .subtab-btn {
             padding: 7px 13px;
-            border: 1px solid var(--ink);
+            border: 1px solid var(--line-dark);
             background: #ffffff;
             color: var(--ink);
             font-family: 'IBM Plex Sans Thai', sans-serif;
@@ -633,7 +686,8 @@
         }
 
         .subtab-btn.active {
-            background: var(--ink);
+            background: var(--accent);
+            border-color: var(--accent);
             color: #ffffff;
             font-weight: 600;
         }
@@ -660,9 +714,10 @@
             gap: 6px;
             padding: 4px 10px;
             font-size: 0.78rem;
-            border: 1px solid var(--ink);
-            background: var(--fill-subtle);
-            color: var(--ink);
+            border: 1px solid var(--accent);
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-weight: 600;
             font-family: 'IBM Plex Sans Thai', sans-serif;
         }
 
@@ -670,7 +725,7 @@
             width: 8px;
             height: 8px;
             border-radius: 50%;
-            background: var(--ink);
+            background: var(--accent);
             display: inline-block;
         }
 
@@ -690,7 +745,7 @@
         .report-mode-btn {
             text-align: left;
             padding: 11px 14px;
-            border: 1.5px solid var(--ink);
+            border: 1.5px solid var(--line-dark);
             background: #ffffff;
             color: var(--ink);
             cursor: pointer;
@@ -698,14 +753,15 @@
         }
 
         .report-mode-btn.active {
-            background: var(--ink);
+            background: var(--accent);
+            border-color: var(--accent);
             color: #ffffff;
         }
 
         .report-mode-btn .rm-sub {
             font-family: 'Sarabun', sans-serif;
             font-size: 0.8rem;
-            opacity: 0.82;
+            opacity: 0.88;
             margin-top: 2px;
         }
 
@@ -728,7 +784,7 @@
         .modal-bg {
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.65);
+            background: rgba(17, 24, 39, 0.65);
             z-index: 60;
             display: flex;
             align-items: center;
@@ -738,7 +794,7 @@
 
         .modal-card {
             background: #ffffff;
-            border: 2px solid var(--ink);
+            border: 2px solid var(--line-dark);
             width: 100%;
             max-width: 900px;
             max-height: 92vh;
@@ -747,7 +803,8 @@
         }
 
         .modal-top {
-            background: var(--ink);
+            background: var(--ink-charcoal);
+            border-bottom: 3px solid var(--accent);
             color: #ffffff;
             padding: 13px 18px;
             display: flex;
@@ -764,7 +821,7 @@
 
         .modal-bottom {
             padding: 11px 18px;
-            border-top: 1px solid var(--ink);
+            border-top: 1px solid var(--line-dark);
             display: flex;
             justify-content: space-between;
             background: #fafafa;
@@ -801,11 +858,11 @@
         }
 
         .toast-item {
-            background: var(--ink);
+            background: var(--ink-charcoal);
+            border-left: 4px solid var(--accent);
             color: #ffffff;
             padding: 10px 16px;
             font-size: 0.86rem;
-            border: 1px solid #ffffff;
         }
 
         .table-scroll-x {
@@ -822,7 +879,7 @@
     <div id="viewport-outer">
         <div id="app-scale-frame">
 
-            <!-- TOP BAR -->
+            <!-- TOP BAR (HIDDEN IN ?mode=form) -->
             <header class="topbar">
                 <div class="topbar-inner">
                     <div class="topbar-row">
@@ -836,7 +893,7 @@
                                 <span id="cloud-status-text">กำลังเชื่อมต่อ Cloud...</span>
                             </span>
                             <div id="admin-top-actions" class="action-row">
-                                <button type="button" class="btn btn-black btn-sm" onclick="copyParticipantLink()">คัดลอกลิงก์ฟอร์มส่งผู้ตอบ (?mode=form)</button>
+                                <button type="button" class="btn btn-accent btn-sm" onclick="copyParticipantLink()">คัดลอกลิงก์ฟอร์มส่งผู้ตอบ (?mode=form)</button>
                                 <button type="button" class="btn btn-sm" onclick="setParticipantMode(true)">เปิดหน้าฟอร์มล้วน</button>
                             </div>
                         </div>
@@ -870,20 +927,20 @@
                 </div>
 
                 <!-- Pending Queue Banner (if offline submissions exist) -->
-                <div id="pending-queue-banner" class="hidden" style="border:1.5px solid var(--ink); background:var(--fill-subtle); padding:10px 14px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <div id="pending-queue-banner" class="hidden" style="border:1.5px solid var(--accent); background:var(--accent-soft); padding:10px 14px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
                     <span style="font-size:0.86rem;">มีข้อมูลรอส่งขึ้น Cloud ค้างอยู่ในเครื่อง <strong id="pending-queue-count">0</strong> ชุด (ระบบจะส่งให้อัตโนมัติเมื่อเชื่อมต่อสำเร็จ)</span>
-                    <button type="button" class="btn btn-black btn-sm" onclick="flushPendingQueue()">ส่งข้อมูลที่ค้างอยู่ขึ้น Cloud ทันที</button>
+                    <button type="button" class="btn btn-accent btn-sm" onclick="flushPendingQueue()">ส่งข้อมูลที่ค้างอยู่ขึ้น Cloud ทันที</button>
                 </div>
 
                 <!-- Submission Confirmation Box -->
-                <div id="submit-success-box" class="hidden" style="border: 1.5px solid var(--ink); background: var(--fill-subtle); padding: 14px 16px; margin-bottom: 18px;">
+                <div id="submit-success-box" class="hidden" style="border: 1.5px solid var(--accent); background: var(--accent-soft); padding: 14px 16px; margin-bottom: 18px;">
                     <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
                         <div>
-                            <strong>บันทึกแบบประเมินขึ้นฐานข้อมูล Cloud เรียบร้อยแล้ว ขอบคุณที่ร่วมเป็นส่วนหนึ่งของโครงการค่ายสองเม็ดสัมพันธ์ 2569</strong>
+                            <strong style="color:var(--accent);">บันทึกแบบประเมินเรียบร้อยแล้ว ขอบคุณที่ร่วมเป็นส่วนหนึ่งของโครงการค่ายสองเม็ดสัมพันธ์ 2569</strong>
                             <div id="submit-success-meta" style="font-size:0.84rem; color:var(--ink-soft);">รหัสการบันทึก: -</div>
                         </div>
                         <div style="display:flex; gap:8px;">
-                            <button type="button" class="btn btn-black btn-sm" onclick="startNextResponse()">ทำแบบประเมินชุดถัดไป</button>
+                            <button type="button" class="btn btn-accent btn-sm" onclick="startNextResponse()">ทำแบบประเมินชุดถัดไป</button>
                             <button type="button" id="btn-view-dash-after-submit" class="btn btn-sm" onclick="switchTab('dashboard')">ดูผลสรุปในแดชบอร์ด</button>
                         </div>
                     </div>
@@ -963,14 +1020,14 @@
                     </div>
 
                     <!-- ========================================================= -->
-                    <!-- PART 2: ผลการเรียนรู้ เจตคติ และความตระหนักรู้ (Pre/Post)    -->
+                    <!-- PART 2: ผลการเรียนรู้ เจตคติ และความตระหนักรู้ (1 -> 5)    -->
                     <!-- ========================================================= -->
                     <div class="black-section-bar">
                         <span>ส่วนที่ 2 ผลการเรียนรู้ เจตคติ และความตระหนักรู้ตามวัตถุประสงค์โครงการ</span>
                     </div>
                     <div class="instruction-note">
                         <strong>คำชี้แจง:</strong> โปรดประเมินระดับความรู้ความเข้าใจ เจตคติ และความตระหนักรู้ของท่านในแต่ละประเด็น โดยเปรียบเทียบระหว่าง "ก่อนเข้าร่วมกิจกรรม" และ "หลังเข้าร่วมกิจกรรม" โดยทำเครื่องหมาย ✓ ลงในช่องตัวเลขที่ตรงกับระดับการรับรู้ของท่านมากที่สุด<br>
-                        <strong>เกณฑ์การให้คะแนน:</strong> 5 = มากที่สุด/เห็นด้วยอย่างยิ่ง &nbsp;|&nbsp; 4 = มาก/เห็นด้วย &nbsp;|&nbsp; 3 = ปานกลาง/ไม่แน่ใจ &nbsp;|&nbsp; 2 = น้อย/ไม่เห็นด้วย &nbsp;|&nbsp; 1 = น้อยที่สุด/ไม่เห็นด้วยอย่างยิ่ง
+                        <strong>เกณฑ์การให้คะแนน (เรียงจาก 1 ไป 5):</strong> 1 = น้อยที่สุด/ไม่เห็นด้วยอย่างยิ่ง &nbsp;|&nbsp; 2 = น้อย/ไม่เห็นด้วย &nbsp;|&nbsp; 3 = ปานกลาง/ไม่แน่ใจ &nbsp;|&nbsp; 4 = มาก/เห็นด้วย &nbsp;|&nbsp; 5 = มากที่สุด/เห็นด้วยอย่างยิ่ง
                     </div>
 
                     <div class="table-wrap">
@@ -990,24 +1047,24 @@
                     </div>
 
                     <!-- ========================================================= -->
-                    <!-- PART 3: กิจกรรมการจัดงาน และความพึงพอใจ                   -->
+                    <!-- PART 3: กิจกรรมการจัดงาน และความพึงพอใจ (1 -> 5 ทุกตาราง) -->
                     <!-- ========================================================= -->
                     <div class="black-section-bar">
                         <span>ส่วนที่ 3 กิจกรรมการจัดงาน และความพึงพอใจ</span>
+                    </div>
+                    <div class="instruction-note">
+                        <strong>เกณฑ์การให้คะแนนส่วนที่ 3.1 – 3.4 (เรียงจาก 1 ไป 5):</strong> 1 = น้อยที่สุด &nbsp;|&nbsp; 2 = น้อย &nbsp;|&nbsp; 3 = ปานกลาง &nbsp;|&nbsp; 4 = มาก &nbsp;|&nbsp; 5 = มากที่สุด
                     </div>
 
                     <!-- 3.1 กิจกรรมการจัดงานตามแบบประเมินหลัก (PDF) -->
                     <div class="q-block">
                         <div class="q-title">3.1 ความพึงพอใจต่อกิจกรรมการจัดงานโครงการ <span class="req">*</span></div>
-                        <div class="instruction-note">
-                            <strong>เกณฑ์การให้คะแนน:</strong> 5 = มากที่สุด &nbsp;|&nbsp; 4 = มาก &nbsp;|&nbsp; 3 = ปานกลาง &nbsp;|&nbsp; 2 = น้อย &nbsp;|&nbsp; 1 = น้อยที่สุด
-                        </div>
                         <div class="table-wrap">
                             <table class="doc-table">
                                 <thead>
                                     <tr>
                                         <th rowspan="2" class="left">ข้อคำถาม</th>
-                                        <th colspan="5">ระดับความพึงพอใจ</th>
+                                        <th colspan="5">ระดับความพึงพอใจ (1 = น้อยที่สุด → 5 = มากที่สุด)</th>
                                     </tr>
                                     <tr>
                                         <th class="num-cell">1</th>
@@ -1022,15 +1079,18 @@
                         </div>
                     </div>
 
-                    <!-- 3.2 ด้านความสัมพันธ์อันดีและเครือข่าย -->
+                    <!-- 3.2 ด้านความสัมพันธ์อันดีและเครือข่าย (1 -> 5) -->
                     <div class="q-block">
                         <div class="q-title">3.2 ด้านความสัมพันธ์อันดีและเครือข่ายระหว่างสถาบัน <span class="req">*</span></div>
                         <div class="table-wrap">
                             <table class="doc-table">
                                 <thead>
                                     <tr>
-                                        <th class="left">รายการประเมินด้านความสัมพันธ์และเครือข่าย</th>
-                                        <th class="num-cell">5</th><th class="num-cell">4</th><th class="num-cell">3</th><th class="num-cell">2</th><th class="num-cell">1</th>
+                                        <th rowspan="2" class="left">รายการประเมินด้านความสัมพันธ์และเครือข่าย</th>
+                                        <th colspan="5">ระดับความพึงพอใจ (1 = น้อยที่สุด → 5 = มากที่สุด)</th>
+                                    </tr>
+                                    <tr>
+                                        <th class="num-cell">1</th><th class="num-cell">2</th><th class="num-cell">3</th><th class="num-cell">4</th><th class="num-cell">5</th>
                                     </tr>
                                 </thead>
                                 <tbody id="tbody-network"></tbody>
@@ -1038,18 +1098,18 @@
                         </div>
                     </div>
 
-                    <!-- 3.3 ด้านทักษะและสมรรถนะ (Branching by Role) -->
+                    <!-- 3.3 ด้านทักษะและสมรรถนะ (Branching by Role, 1 -> 5) -->
                     <div class="q-block">
                         <div class="q-title" id="sec3-skill-title">3.3 ด้านการพัฒนาทักษะและสมรรถนะ (ผู้เข้าร่วมงาน) <span class="req">*</span></div>
-                        <div class="instruction-note">
-                            การเข้าร่วมโครงการค่ายสองเม็ดสัมพันธ์ ปีการศึกษา 2569 ช่วยให้ท่านพัฒนาทักษะในด้านต่าง ๆ ต่อไปนี้ในระดับใด (5 = มากที่สุด, 4 = มาก, 3 = ปานกลาง, 2 = น้อย, 1 = น้อยที่สุด)
-                        </div>
                         <div class="table-wrap">
                             <table class="doc-table">
                                 <thead>
                                     <tr>
-                                        <th class="left">รายการทักษะและสมรรถนะ</th>
-                                        <th class="num-cell">5</th><th class="num-cell">4</th><th class="num-cell">3</th><th class="num-cell">2</th><th class="num-cell">1</th>
+                                        <th rowspan="2" class="left">รายการทักษะและสมรรถนะ</th>
+                                        <th colspan="5">ระดับการพัฒนาทักษะ</th>
+                                    </tr>
+                                    <tr>
+                                        <th class="num-cell">1</th><th class="num-cell">2</th><th class="num-cell">3</th><th class="num-cell">4</th><th class="num-cell">5</th>
                                     </tr>
                                 </thead>
                                 <tbody id="tbody-skills"></tbody>
@@ -1057,15 +1117,18 @@
                         </div>
                     </div>
 
-                    <!-- 3.4 ด้านความเหมาะสมในการจัดงานเพิ่มเติม -->
+                    <!-- 3.4 ด้านความเหมาะสมในการจัดงานเพิ่มเติม (1 -> 5) -->
                     <div class="q-block">
                         <div class="q-title">3.4 ด้านความเหมาะสมของการเดินทาง อาหาร สถานที่ และสิ่งอำนวยความสะดวก <span class="req">*</span></div>
                         <div class="table-wrap">
                             <table class="doc-table">
                                 <thead>
                                     <tr>
-                                        <th class="left">รายการประเมินความเหมาะสม</th>
-                                        <th class="num-cell">5</th><th class="num-cell">4</th><th class="num-cell">3</th><th class="num-cell">2</th><th class="num-cell">1</th>
+                                        <th rowspan="2" class="left">รายการประเมินความเหมาะสม</th>
+                                        <th colspan="5">ระดับความเหมาะสม (1 = น้อยที่สุด → 5 = มากที่สุด)</th>
+                                    </tr>
+                                    <tr>
+                                        <th class="num-cell">1</th><th class="num-cell">2</th><th class="num-cell">3</th><th class="num-cell">4</th><th class="num-cell">5</th>
                                     </tr>
                                 </thead>
                                 <tbody id="tbody-logistics"></tbody>
@@ -1114,7 +1177,7 @@
                     </div>
 
                     <!-- ========================================================= -->
-                    <!-- PART 5: การประเมินสมรรถนะ CUDSON Competency (เฉพาะจุฬาฯ) -->
+                    <!-- PART 5: การประเมินสมรรถนะ CUDSON Competency (1 -> 5)       -->
                     <!-- ========================================================= -->
                     <div id="sec5-cudson-wrapper" class="hidden">
                         <div class="black-section-bar">
@@ -1130,7 +1193,7 @@
                                 https://cudson.chula.ac.th/#/activity/survey/3457?role=applicant
                             </a>
                             <div style="display:flex; gap:8px;">
-                                <a id="cudson-btn-open" href="https://cudson.chula.ac.th/#/activity/survey/3457?role=applicant" target="_blank" rel="noopener noreferrer" class="btn btn-black btn-sm">เปิดลิงก์ทำแบบประเมิน CUDSON</a>
+                                <a id="cudson-btn-open" href="https://cudson.chula.ac.th/#/activity/survey/3457?role=applicant" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">เปิดลิงก์ทำแบบประเมิน CUDSON</a>
                                 <button type="button" class="btn btn-sm" onclick="copyCudsonLink()">คัดลอกลิงก์</button>
                             </div>
                         </div>
@@ -1141,8 +1204,11 @@
                                 <table class="doc-table">
                                     <thead>
                                         <tr>
-                                            <th class="left">สมรรถนะหลัก CUDSON Competency</th>
-                                            <th class="num-cell">5</th><th class="num-cell">4</th><th class="num-cell">3</th><th class="num-cell">2</th><th class="num-cell">1</th>
+                                            <th rowspan="2" class="left">สมรรถนะหลัก CUDSON Competency</th>
+                                            <th colspan="5">ระดับการพัฒนาสมรรถนะ (1 = น้อยที่สุด → 5 = มากที่สุด)</th>
+                                        </tr>
+                                        <tr>
+                                            <th class="num-cell">1</th><th class="num-cell">2</th><th class="num-cell">3</th><th class="num-cell">4</th><th class="num-cell">5</th>
                                         </tr>
                                     </thead>
                                     <tbody id="tbody-cudson-skills"></tbody>
@@ -1162,9 +1228,9 @@
                     </div>
 
                     <!-- Submit Footer -->
-                    <div style="margin-top: 26px; padding-top: 16px; border-top: 1.5px solid var(--ink); display: flex; justify-content: flex-end; gap: 10px;">
+                    <div style="margin-top: 26px; padding-top: 16px; border-top: 1.5px solid var(--line-dark); display: flex; justify-content: flex-end; gap: 10px;">
                         <button type="button" class="btn" onclick="resetForm()">ล้างข้อมูลทั้งหมด</button>
-                        <button type="submit" id="btn-submit-form" class="btn btn-black" style="padding: 10px 26px; font-size: 0.95rem;">ส่งแบบประเมินผลโครงการ</button>
+                        <button type="submit" id="btn-submit-form" class="btn btn-accent" style="padding: 10px 26px; font-size: 0.95rem;">ส่งแบบประเมินผลโครงการ</button>
                     </div>
 
                 </form>
@@ -1192,12 +1258,12 @@
                     </div>
 
                     <!-- Export Action Bar for Selected Report Mode -->
-                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:14px; padding:10px 12px; background:var(--fill-subtle); border:1px solid var(--ink);">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:14px; padding:10px 12px; background:var(--fill-subtle); border:1px solid var(--line-dark);">
                         <div style="font-size:0.85rem;">
                             ชุดรายงานที่กำลังแสดง: <strong id="active-report-label">รายงานชุดที่ 1: ฉบับเล่มแบบประเมินต้นฉบับ (PDF)</strong>
                         </div>
                         <div style="display:flex; gap:6px;">
-                            <button type="button" class="btn btn-black btn-sm" onclick="exportActiveReportExcel()">ส่งออก Excel ชุดรายงานนี้ (.xls)</button>
+                            <button type="button" class="btn btn-accent btn-sm" onclick="exportActiveReportExcel()">ส่งออก Excel ชุดรายงานนี้ (.xlsx)</button>
                             <button type="button" class="btn btn-sm" onclick="exportActiveReportCSV()">ส่งออก CSV ชุดรายงานนี้ (.csv)</button>
                         </div>
                     </div>
@@ -1249,7 +1315,7 @@
                         </div>
                         <div>
                             <small style="font-weight:700; display:block; margin-bottom:3px;">เปรียบเทียบแยกกลุ่ม (Group By)</small>
-                            <select id="f-groupby" class="minimal-select" style="background:var(--fill-subtle); font-weight:600;" onchange="renderDashboard()">
+                            <select id="f-groupby" class="minimal-select" style="background:var(--accent-soft); font-weight:600;" onchange="renderDashboard()">
                                 <option value="NONE">ไม่แยกกลุ่ม (แสดงภาพรวม)</option>
                                 <option value="university">เปรียบเทียบ จุฬาฯ (CU) vs มหิดล (MU)</option>
                                 <option value="role">เปรียบเทียบ ผู้เข้าร่วม vs สตาฟ</option>
@@ -1358,8 +1424,8 @@
                     </div>
                     <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
                         <div style="display:flex; gap:8px;">
-                            <button type="button" class="btn btn-black" onclick="exportReportExcel('pdf')">ส่งออก Excel ชุดที่ 1: ฉบับเล่ม PDF (.xls)</button>
-                            <button type="button" class="btn btn-black" onclick="exportReportExcel('gform')">ส่งออก Excel ชุดที่ 2: ฉบับ Google Form (.xls)</button>
+                            <button type="button" class="btn btn-accent" onclick="exportReportExcel('pdf')">ส่งออก Excel ชุดที่ 1: ฉบับเล่ม PDF (.xlsx)</button>
+                            <button type="button" class="btn btn-charcoal" onclick="exportReportExcel('gform')">ส่งออก Excel ชุดที่ 2: ฉบับ Google Form (.xlsx)</button>
                             <button type="button" class="btn" onclick="exportCSV()">ส่งออก CSV รวมทั้งหมด (.csv)</button>
                         </div>
                         <div style="display:flex; gap:8px;">
@@ -1438,13 +1504,13 @@
                     </p>
 
                     <div style="display:flex; gap:8px; margin-bottom:18px; padding-bottom:14px; border-bottom:1px solid var(--line);">
-                        <button type="button" class="btn btn-black btn-sm" onclick="copyParticipantLink()">คัดลอกลิงก์ฟอร์มส่งผู้ตอบ (?mode=form)</button>
+                        <button type="button" class="btn btn-accent btn-sm" onclick="copyParticipantLink()">คัดลอกลิงก์ฟอร์มส่งผู้ตอบ (?mode=form)</button>
                         <button type="button" class="btn btn-sm" onclick="resetSchemaDefault()">คืนค่าคำถามเริ่มต้นทั้งหมด</button>
                     </div>
 
                     <!-- Add New Question -->
-                    <div style="border:1px solid var(--ink); background:var(--fill-subtle); padding:14px; margin-bottom:18px;">
-                        <div style="font-weight:700; margin-bottom:8px;">+ เพิ่มข้อคำถามใหม่</div>
+                    <div style="border:1px solid var(--accent); background:var(--accent-soft); padding:14px; margin-bottom:18px;">
+                        <div style="font-weight:700; color:var(--accent); margin-bottom:8px;">+ เพิ่มข้อคำถามใหม่</div>
                         <div style="display:grid; grid-template-columns: 260px 1fr 120px; gap:8px;">
                             <select id="add-q-cat" class="minimal-select">
                                 <option value="part2PrePost">ส่วนที่ 2: ผลการเรียนรู้/เจตคติ (ก่อน-หลัง)</option>
@@ -1457,7 +1523,7 @@
                                 <option value="openEndedItems">ส่วนที่ 4: คำถามปลายเปิดเพิ่มเติม</option>
                             </select>
                             <input type="text" id="add-q-text" class="minimal-input" placeholder="พิมพ์ข้อความคำถามใหม่...">
-                            <button type="button" class="btn btn-black" onclick="addQuestionItem()">เพิ่มคำถาม</button>
+                            <button type="button" class="btn btn-accent" onclick="addQuestionItem()">เพิ่มคำถาม</button>
                         </div>
                     </div>
 
@@ -1480,12 +1546,10 @@
                 </div>
             </section>
 
-            <!-- Participant Mode Minimalist Footer -->
+            <!-- Participant Mode Minimalist Footer (No Admin Back-Button) -->
             <footer id="participant-footer" class="hidden" style="text-align:center; padding:20px 16px 32px; font-size:0.82rem; color:var(--ink-muted);">
                 <div>แบบประเมินผลโครงการค่ายสองเม็ดสัมพันธ์ ปีการศึกษา 2569 (CUxMU Camp 2026)</div>
-                <button type="button" onclick="setParticipantMode(false)" style="background:none; border:none; text-decoration:underline; cursor:pointer; color:var(--ink); margin-top:4px; font-family:inherit;">
-                    กลับสู่หน้าผู้ดูแลระบบ (แดชบอร์ด / ฐานข้อมูล)
-                </button>
+                <div style="font-size:0.76rem; margin-top:2px;">คณะเภสัชศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย × คณะเภสัชศาสตร์ มหาวิทยาลัยมหิดล</div>
             </footer>
 
         </div>
@@ -1510,7 +1574,7 @@
             <div id="m-body" class="modal-scroll"></div>
             <div class="modal-bottom">
                 <button type="button" id="m-del" class="btn btn-sm">ลบข้อมูลชุดนี้</button>
-                <button type="button" class="btn btn-black btn-sm" onclick="closeModal()">ปิดหน้าต่าง</button>
+                <button type="button" class="btn btn-accent btn-sm" onclick="closeModal()">ปิดหน้าต่าง</button>
             </div>
         </div>
     </div>
@@ -1538,10 +1602,10 @@
         const COLLECTION_RESPONSES = 'cuxmu_camp_2026_responses';
         const COLLECTION_CONFIG = 'cuxmu_camp_2026_config';
 
-        const KEY_DATA = 'cuxmu2026_cloud_cache_v3';
-        const KEY_SCHEMA = 'cuxmu2026_schema_cache_v3';
-        const KEY_DRAFT = 'cuxmu2026_form_draft_v3';
-        const KEY_QUEUE = 'cuxmu2026_pending_queue_v3';
+        const KEY_DATA = 'cuxmu2026_cloud_cache_v4';
+        const KEY_SCHEMA = 'cuxmu2026_schema_cache_v4';
+        const KEY_DRAFT = 'cuxmu2026_form_draft_v4';
+        const KEY_QUEUE = 'cuxmu2026_pending_queue_v4';
 
         let db = null;
         let isCloudConnected = false;
@@ -1736,7 +1800,7 @@
                 const app = initializeApp(firebaseConfig);
                 db = getFirestore(app);
                 isCloudConnected = true;
-                setCloudPill(true, 'เชื่อมต่อ Cloud Real-time แล้ว (พร้อมรับข้อมูล)');
+                setCloudPill(true, 'ตอบแล้ว (พร้อมรับข้อมูล)');
                 subscribeCloudData();
                 flushPendingQueue();
             } catch (err) {
@@ -1779,7 +1843,7 @@
                 responses = cloudList;
                 saveLocalData();
                 isCloudConnected = true;
-                setCloudPill(true, `เชื่อมต่อ Cloud Real-time แล้ว (${responses.length} ชุด)`);
+                setCloudPill(true, `ตอบแล้ว (${responses.length} ชุด)`);
 
                 if (!document.getElementById('view-dashboard').classList.contains('hidden')) renderDashboard();
                 if (!document.getElementById('view-database').classList.contains('hidden')) renderDatabase();
@@ -1904,15 +1968,11 @@
         }
 
         // =====================================================================
-        // NAVIGATION & PARTICIPANT MODE
+        // NAVIGATION & PARTICIPANT MODE (?mode=form HIDES TOP HEADER)
         // =====================================================================
         function setParticipantMode(on, updateUrl = true) {
-            document.getElementById('admin-top-actions').classList.toggle('hidden', on);
-            document.getElementById('admin-tabs').classList.toggle('hidden', on);
+            document.body.classList.toggle('form-only-mode', on);
             document.getElementById('participant-footer').classList.toggle('hidden', !on);
-            document.getElementById('form-demo-controls').classList.toggle('hidden', on);
-            const dashBtn = document.getElementById('btn-view-dash-after-submit');
-            if (dashBtn) dashBtn.classList.toggle('hidden', on);
             if (on) switchTab('form');
 
             if (updateUrl) {
@@ -1961,10 +2021,10 @@
         }
 
         // =====================================================================
-        // RENDER FORM (NO QUESTION CODES SHOWN TO RESPONDENTS)
+        // RENDER FORM: ALL TABLES STRICTLY 1 -> 2 -> 3 -> 4 -> 5 LEFT TO RIGHT
         // =====================================================================
-        function renderNumCells(name, scales, required = true) {
-            return scales.map(v => `
+        function renderNumCells(name, required = true) {
+            return [1, 2, 3, 4, 5].map(v => `
                 <td class="num-cell">
                     <label class="num-box-label">
                         <input type="radio" name="${name}" value="${v}" ${required ? 'required' : ''} onchange="saveDraft()">
@@ -1974,17 +2034,17 @@
             `).join('');
         }
 
-        function renderSimpleNumTable(tbodyId, items, prefix, scales, required = true) {
+        function renderSimpleNumTable(tbodyId, items, prefix, required = true) {
             document.getElementById(tbodyId).innerHTML = items.map((it, idx) => `
                 <tr>
                     <td class="left">${idx + 1}. ${esc(it.text)}</td>
-                    ${renderNumCells(`${prefix}_${it.id}`, scales, required)}
+                    ${renderNumCells(`${prefix}_${it.id}`, required)}
                 </tr>
             `).join('');
         }
 
         function renderForm() {
-            // Part 2 Pre-Post Table (No internal codes shown)
+            // Part 2 Pre-Post Table (1 -> 5, No internal codes shown)
             document.getElementById('tbody-prepost').innerHTML = schema.part2PrePost.map((q, idx) => {
                 const labelText = `${idx + 1}. ${q.text}`;
                 if (q.hasPre) {
@@ -1992,11 +2052,11 @@
                         <tr>
                             <td rowspan="2" class="left">${esc(labelText)}</td>
                             <td class="period-col">ก่อนเข้าร่วม</td>
-                            ${renderNumCells(`pp_${q.id}_pre`, [1, 2, 3, 4, 5])}
+                            ${renderNumCells(`pp_${q.id}_pre`)}
                         </tr>
                         <tr>
                             <td class="period-col">หลังเข้าร่วม</td>
-                            ${renderNumCells(`pp_${q.id}_post`, [1, 2, 3, 4, 5])}
+                            ${renderNumCells(`pp_${q.id}_post`)}
                         </tr>
                     `;
                 } else {
@@ -2004,23 +2064,23 @@
                         <tr>
                             <td class="left">${esc(labelText)}</td>
                             <td class="period-col">หลังเข้าร่วม</td>
-                            ${renderNumCells(`pp_${q.id}_post`, [1, 2, 3, 4, 5])}
+                            ${renderNumCells(`pp_${q.id}_post`)}
                         </tr>
                     `;
                 }
             }).join('');
 
-            // Part 3.1 Event (PDF main items)
-            renderSimpleNumTable('tbody-event', schema.eventItems, 'evt', [1, 2, 3, 4, 5]);
+            // Part 3.1 Event (1 -> 5)
+            renderSimpleNumTable('tbody-event', schema.eventItems, 'evt');
 
-            // Part 3.2 Network
-            renderSimpleNumTable('tbody-network', schema.networkItems, 'net', [5, 4, 3, 2, 1]);
+            // Part 3.2 Network (1 -> 5)
+            renderSimpleNumTable('tbody-network', schema.networkItems, 'net');
 
-            // Part 3.3 Skills (Branching)
+            // Part 3.3 Skills (Branching, 1 -> 5)
             renderSkillsTable();
 
-            // Part 3.4 Logistics
-            renderSimpleNumTable('tbody-logistics', schema.logisticsItems, 'log', [5, 4, 3, 2, 1]);
+            // Part 3.4 Logistics (1 -> 5)
+            renderSimpleNumTable('tbody-logistics', schema.logisticsItems, 'log');
 
             // Part 3.5 Duration
             const durOpts = ['เหมาะสม', 'เร่งให้เร็วขึ้นได้', 'ยืดให้ช้าลงได้', 'ไม่ได้เข้าร่วมกิจกรรม'];
@@ -2046,8 +2106,8 @@
                 </div>
             `).join('');
 
-            // Part 5 CUDSON Skills (required toggled dynamically when CU selected)
-            renderSimpleNumTable('tbody-cudson-skills', schema.cudsonSkills, 'cud', [5, 4, 3, 2, 1], false);
+            // Part 5 CUDSON Skills (1 -> 5, required toggled dynamically when CU selected)
+            renderSimpleNumTable('tbody-cudson-skills', schema.cudsonSkills, 'cud', false);
 
             document.querySelectorAll('#eval-form input[type="radio"], #eval-form input[type="checkbox"], #eval-form textarea').forEach(el => {
                 el.addEventListener('change', saveDraft);
@@ -2061,7 +2121,7 @@
             const list = isStaff ? schema.skillStaff : schema.skillParticipant;
 
             document.getElementById('sec3-skill-title').innerHTML = `3.3 ด้านการพัฒนาทักษะและสมรรถนะของ${role} (${list.length} ข้อ) <span class="req">*</span>`;
-            renderSimpleNumTable('tbody-skills', list, 'skl', [5, 4, 3, 2, 1]);
+            renderSimpleNumTable('tbody-skills', list, 'skl');
         }
 
         function onRoleOrUnivChange() {
@@ -2191,7 +2251,7 @@
             const btn = document.getElementById('btn-submit-form');
             const origText = btn.textContent;
             btn.disabled = true;
-            btn.textContent = 'กำลังบันทึกข้อมูลขึ้น Cloud...';
+            btn.textContent = 'กำลังบันทึกข้อมูล...';
 
             try {
                 const fd = new FormData(e.target);
@@ -2387,7 +2447,7 @@
                 </div>
                 <div class="kpi-box">
                     <div class="k-label">คะแนนเรียนรู้/เจตคติเพิ่ม (Paired Δ)</div>
-                    <div class="k-val">${gain >= 0 ? '+' : ''}${gain.toFixed(2)}</div>
+                    <div class="k-val" style="color:var(--accent);">${gain >= 0 ? '+' : ''}${gain.toFixed(2)}</div>
                     <div class="k-sub">ก่อน ${preM.toFixed(2)} → หลัง ${postM.toFixed(2)}</div>
                 </div>
                 <div class="kpi-box">
@@ -2426,7 +2486,7 @@
                             arr.forEach(x => schema.part2PrePost.forEach(q => { if (typeof x.prePost?.[`${q.id}_post`] === 'number') pV.push(x.prePost[`${q.id}_post`]); }));
                             const pM = pV.length ? pV.reduce((a, b) => a + b, 0) / pV.length : 0;
                             return `
-                                <div style="border:1px solid var(--ink); padding:12px; background:#fafafa;">
+                                <div style="border:1px solid var(--line-dark); padding:12px; background:#fafafa;">
                                     <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
                                         <strong>${esc(k)}</strong>
                                         <span class="tag-mono filled">N = ${arr.length}</span>
@@ -2452,7 +2512,7 @@
                 const counts = {};
                 data.forEach(r => { const k = df.fn(r); counts[k] = (counts[k] || 0) + 1; });
                 return `
-                    <div style="border:1px solid var(--ink); padding:10px 12px;">
+                    <div style="border:1px solid var(--line-dark); padding:10px 12px;">
                         <strong style="font-size:0.88rem;">${df.title}</strong>
                         ${Object.keys(counts).sort().map(k => {
                             const pct = n ? ((counts[k] / n) * 100).toFixed(1) : '0.0';
@@ -2493,7 +2553,7 @@
                                 </td>
                                 <td style="text-align:center; white-space:nowrap;">${pre && pre.n ? `${pre.mean.toFixed(2)} ± ${pre.sd.toFixed(2)}` : '-'}</td>
                                 <td style="text-align:center; font-weight:700; white-space:nowrap;">${post.n ? `${post.mean.toFixed(2)} ± ${post.sd.toFixed(2)}` : '-'}</td>
-                                <td style="text-align:center; font-weight:700; white-space:nowrap;">${diff !== null ? (diff >= 0 ? '+' : '') + diff.toFixed(2) : '-'}</td>
+                                <td style="text-align:center; font-weight:700; color:var(--accent); white-space:nowrap;">${diff !== null ? (diff >= 0 ? '+' : '') + diff.toFixed(2) : '-'}</td>
                                 <td style="text-align:center;">${distHtml(post.counts, post.n)}</td>
                             </tr>
                         `;
@@ -2531,7 +2591,7 @@
             const cuList = data.filter(r => r.university.includes('จุฬา'));
             const cuDone = cuList.filter(r => r.cudsonCompleted).length;
             document.getElementById('dash-overall-grid').innerHTML = `
-                <div style="border:1px solid var(--ink); padding:12px;">
+                <div style="border:1px solid var(--line-dark); padding:12px;">
                     <strong>ควรจัดโครงการนี้ต่อไปหรือไม่ (N=${n})</strong>
                     ${['ควรจัด', 'ไม่ควรจัด', 'จัดหรือไม่จัดก็ได้'].map(o => {
                         const c = data.filter(r => r.continueProject === o).length;
@@ -2539,8 +2599,8 @@
                         return `<div style="font-size:0.84rem; margin-top:8px;">${o}: <strong>${pct}% (${c})</strong><div class="mono-bar-wrap"><div class="mono-bar-fill" style="width:${pct}%"></div></div></div>`;
                     }).join('')}
                 </div>
-                <div style="border:1px solid var(--ink); padding:12px; background:var(--fill-subtle);">
-                    <strong>สถานะ CUDSON Competency (เฉพาะนิสิตจุฬาฯ N=${cuList.length})</strong>
+                <div style="border:1px solid var(--accent); padding:12px; background:var(--accent-soft);">
+                    <strong style="color:var(--accent);">สถานะ CUDSON Competency (เฉพาะนิสิตจุฬาฯ N=${cuList.length})</strong>
                     <div style="font-size:0.84rem; margin-top:8px;">ยืนยันทำแบบประเมิน CUDSON แล้ว: <strong>${cuList.length ? ((cuDone / cuList.length) * 100).toFixed(1) : '0.0'}% (${cuDone}/${cuList.length})</strong>
                         <div class="mono-bar-wrap"><div class="mono-bar-fill" style="width:${cuList.length ? (cuDone / cuList.length) * 100 : 0}%"></div></div>
                     </div>
@@ -2663,7 +2723,7 @@
                         <td style="text-align:center;">${sV.length ? (sV.reduce((a, b) => a + b, 0) / sV.length).toFixed(2) : '-'}</td>
                         <td style="text-align:center;">${!isCU ? '-' : (r.cudsonCompleted ? '✓' : '✗')}</td>
                         <td style="text-align:center;">
-                            <button type="button" class="btn btn-black btn-sm" onclick="openModal('${r.id}')">ดูละเอียด</button>
+                            <button type="button" class="btn btn-accent btn-sm" onclick="openModal('${r.id}')">ดูละเอียด</button>
                             <button type="button" class="btn btn-sm" onclick="delRecord('${r.id}')">ลบ</button>
                         </td>
                     </tr>
@@ -2706,7 +2766,7 @@
                         ${schema.durationItems.map(d => `<td style="text-align:center;">${esc(r.duration?.[d.id] ?? '-')}</td>`).join('')}
                         <td style="text-align:center;">${esc(r.continueProject)}</td>
                         <td style="text-align:center;">${!isCU ? '-' : (r.cudsonCompleted ? '✓' : '✗')}</td>
-                        <td style="text-align:center;"><button type="button" class="btn btn-black btn-sm" onclick="openModal('${r.id}')">ดูละเอียด</button></td>
+                        <td style="text-align:center;"><button type="button" class="btn btn-accent btn-sm" onclick="openModal('${r.id}')">ดูละเอียด</button></td>
                     </tr>
                 `;
             }).join('');
@@ -2749,7 +2809,7 @@
                                 const pre = q.hasPre ? r.prePost?.[`${q.id}_pre`] : null;
                                 const post = r.prePost?.[`${q.id}_post`];
                                 const diff = (pre !== null && post !== undefined) ? (post - pre) : null;
-                                return `<tr><td class="code-col">${esc(q.id)}</td><td class="left">${esc(q.text)}</td><td style="text-align:center;">${pre ?? '-'}</td><td style="text-align:center; font-weight:700;">${post ?? '-'}</td><td style="text-align:center; font-weight:700;">${diff === null ? '-' : (diff > 0 ? '+' + diff : diff)}</td></tr>`;
+                                return `<tr><td class="code-col">${esc(q.id)}</td><td class="left">${esc(q.text)}</td><td style="text-align:center;">${pre ?? '-'}</td><td style="text-align:center; font-weight:700;">${post ?? '-'}</td><td style="text-align:center; font-weight:700; color:var(--accent);">${diff === null ? '-' : (diff > 0 ? '+' + diff : diff)}</td></tr>`;
                             }).join('')}
                         </tbody>
                     </table>
@@ -2872,7 +2932,7 @@
 
             document.getElementById('builder-list-container').innerHTML = groups.map(g => `
                 <div style="margin-bottom:18px;">
-                    <div style="font-weight:700; margin-bottom:8px; border-bottom:1px solid var(--ink); padding-bottom:4px;">${g.label} (${schema[g.key].length} ข้อ)</div>
+                    <div style="font-weight:700; margin-bottom:8px; border-bottom:1.5px solid var(--line-dark); padding-bottom:4px;">${g.label} (${schema[g.key].length} ข้อ)</div>
                     ${schema[g.key].map((item, idx) => `
                         <div class="builder-item">
                             <strong style="width:64px; font-family:monospace;">${esc(item.id)}</strong>
@@ -2955,7 +3015,7 @@
         }
 
         // =====================================================================
-        // SEPARATED 2-REPORT EXCEL (.xls) & CSV EXPORTS
+        // SEPARATED 2-REPORT EXCEL (.xlsx via SheetJS) & CSV EXPORTS
         // =====================================================================
         function exportActiveReportExcel() {
             exportReportExcel(activeReportMode);
@@ -3058,53 +3118,70 @@
         function exportReportExcel(mode) {
             const data = getFilteredDashData();
             if (!data.length) return toast('ไม่มีข้อมูลสำหรับส่งออก');
-            const xmlEsc = v => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-            const rowXml = (arr, head = false) => '<Row>' + arr.map(c => `<Cell${head ? ' ss:StyleID="H"' : ''}><Data ss:Type="${typeof c === 'number' && !isNaN(c) ? 'Number' : 'String'}">${xmlEsc(c)}</Data></Cell>`).join('') + '</Row>';
+
+            if (typeof XLSX === 'undefined') {
+                toast('กำลังโหลดโมดูล Excel กรุณากดส่งออกอีกครั้ง');
+                return;
+            }
+
+            const wb = XLSX.utils.book_new();
 
             if (mode === 'pdf') {
-                const s1Head = ['รหัส', 'เวลาที่ส่ง', 'ตำแหน่ง', 'เพศ', 'สถาบัน', 'ชั้นปี', 'สาขาวิชา', 'ประสบการณ์เดิม', ...schema.part2PrePost.flatMap(q => q.hasPre ? [`${q.id}_ก่อน`, `${q.id}_หลัง`] : [`${q.id}_หลัง`]), ...schema.eventItems.map(ev => ev.id), ...schema.openEndedItems.map((o, i) => `ข้อเสนอแนะ_${i + 1}`)];
-                const s1Body = data.map(r => rowXml([r.id, new Date(r.timestamp).toLocaleString('th-TH'), r.role, r.gender, r.university, r.year, r.major, r.experience, ...schema.part2PrePost.flatMap(q => q.hasPre ? [r.prePost?.[`${q.id}_pre`] ?? '', r.prePost?.[`${q.id}_post`] ?? ''] : [r.prePost?.[`${q.id}_post`] ?? '']), ...schema.eventItems.map(ev => r.eventScores?.[ev.id] ?? ''), ...schema.openEndedItems.map(o => r.openEnded?.[o.id] || '')]));
+                const s1Rows = [
+                    ['รหัส', 'เวลาที่ส่ง', 'ตำแหน่ง', 'เพศ', 'สถาบัน', 'ชั้นปี', 'สาขาวิชา', 'ประสบการณ์เดิม', ...schema.part2PrePost.flatMap(q => q.hasPre ? [`${q.id}_ก่อน`, `${q.id}_หลัง`] : [`${q.id}_หลัง`]), ...schema.eventItems.map(ev => ev.id), ...schema.openEndedItems.map((o, i) => `ข้อเสนอแนะ_${i + 1}`)],
+                    ...data.map(r => [r.id, new Date(r.timestamp).toLocaleString('th-TH'), r.role, r.gender, r.university, r.year, r.major, r.experience, ...schema.part2PrePost.flatMap(q => q.hasPre ? [r.prePost?.[`${q.id}_pre`] ?? '', r.prePost?.[`${q.id}_post`] ?? ''] : [r.prePost?.[`${q.id}_post`] ?? '']), ...schema.eventItems.map(ev => r.eventScores?.[ev.id] ?? ''), ...schema.openEndedItems.map(o => r.openEnded?.[o.id] || '')])
+                ];
 
-                const s2Head = ['รหัส', 'ประเด็นการประเมิน (ส่วนที่ 2)', 'ก่อน_Mean', 'ก่อน_SD', 'หลัง_Mean', 'หลัง_SD', 'Paired_Gain'];
-                const s2Body = schema.part2PrePost.map(q => {
-                    const pre = q.hasPre ? stats(data.map(r => r.prePost?.[`${q.id}_pre`])) : null;
-                    const post = stats(data.map(r => r.prePost?.[`${q.id}_post`]));
-                    return rowXml([q.id, q.text, pre && pre.n ? Number(pre.mean.toFixed(2)) : '', pre && pre.n ? Number(pre.sd.toFixed(2)) : '', post.n ? Number(post.mean.toFixed(2)) : '', post.n ? Number(post.sd.toFixed(2)) : '', pre && pre.n ? Number((post.mean - pre.mean).toFixed(2)) : '']);
-                });
+                const s2Rows = [
+                    ['รหัส', 'ประเด็นการประเมิน (ส่วนที่ 2)', 'ก่อน_Mean', 'ก่อน_SD', 'หลัง_Mean', 'หลัง_SD', 'Paired_Gain'],
+                    ...schema.part2PrePost.map(q => {
+                        const pre = q.hasPre ? stats(data.map(r => r.prePost?.[`${q.id}_pre`])) : null;
+                        const post = stats(data.map(r => r.prePost?.[`${q.id}_post`]));
+                        return [q.id, q.text, pre && pre.n ? Number(pre.mean.toFixed(2)) : '', pre && pre.n ? Number(pre.sd.toFixed(2)) : '', post.n ? Number(post.mean.toFixed(2)) : '', post.n ? Number(post.sd.toFixed(2)) : '', pre && pre.n ? Number((post.mean - pre.mean).toFixed(2)) : ''];
+                    })
+                ];
 
-                const s3Head = ['รหัส', 'กิจกรรมการจัดงาน (ส่วนที่ 3.1)', 'Mean', 'SD'];
-                const s3Body = schema.eventItems.map(ev => {
-                    const st = stats(data.map(r => r.eventScores?.[ev.id]));
-                    return rowXml([ev.id, ev.text, Number(st.mean.toFixed(2)), Number(st.sd.toFixed(2))]);
-                });
+                const s3Rows = [
+                    ['รหัส', 'กิจกรรมการจัดงาน (ส่วนที่ 3.1)', 'Mean', 'SD'],
+                    ...schema.eventItems.map(ev => {
+                        const st = stats(data.map(r => r.eventScores?.[ev.id]));
+                        return [ev.id, ev.text, Number(st.mean.toFixed(2)), Number(st.sd.toFixed(2))];
+                    })
+                ];
 
-                const wb = `<?xml version="1.0" encoding="UTF-8"?><?mso-application progid="Excel.Sheet"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Styles><Style ss:ID="H"><Font ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#111111" ss:Pattern="Solid"/></Style></Styles><Worksheet ss:Name="1_ข้อมูลดิบ_ฉบับเล่มPDF"><Table>${rowXml(s1Head, true)}${s1Body.join('')}</Table></Worksheet><Worksheet ss:Name="2_สถิติส่วนที่2_ก่อนหลัง"><Table>${rowXml(s2Head, true)}${s2Body.join('')}</Table></Worksheet><Worksheet ss:Name="3_สถิติส่วนที่3_จัดงาน"><Table>${rowXml(s3Head, true)}${s3Body.join('')}</Table></Worksheet></Workbook>`;
-                downloadFile(wb, 'application/vnd.ms-excel;charset=utf-8;', 'CUxMU_2026_Report1_PDF_Version.xls');
-                toast('ส่งออก Excel รายงานชุดที่ 1 (ฉบับเล่ม PDF) เรียบร้อยแล้ว');
+                XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(s1Rows), '1_ข้อมูลดิบ_ฉบับเล่มPDF');
+                XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(s2Rows), '2_สถิติส่วนที่2_ก่อนหลัง');
+                XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(s3Rows), '3_สถิติส่วนที่3_จัดงาน');
+                XLSX.writeFile(wb, 'CUxMU_2026_Report1_PDF_Version.xlsx');
+                toast('ส่งออก Excel (.xlsx) รายงานชุดที่ 1 เรียบร้อยแล้ว');
             } else {
-                const s1Head = ['รหัส', 'เวลาที่ส่ง', 'ตำแหน่ง', 'สถาบัน', 'ชั้นปี', 'เพศ', 'สาขาวิชา', 'ควรจัดต่อ', 'CUDSON_จุฬาฯ', 'ข้อเสนอแนะสถานที่อาหารเวลา'];
-                const s1Body = data.map(r => {
-                    const isCU = r.university.includes('จุฬา');
-                    return rowXml([r.id, new Date(r.timestamp).toLocaleString('th-TH'), r.role, r.university, r.year, r.gender, r.major, r.continueProject, !isCU ? '-' : (r.cudsonCompleted ? 'ทำแล้ว' : 'ยังไม่ทำ'), r.part3Suggestion || '']);
-                });
+                const s1Rows = [
+                    ['รหัส', 'เวลาที่ส่ง', 'ตำแหน่ง', 'สถาบัน', 'ชั้นปี', 'เพศ', 'สาขาวิชา', 'ควรจัดต่อ', 'CUDSON_จุฬาฯ', 'ข้อเสนอแนะสถานที่อาหารเวลา'],
+                    ...data.map(r => {
+                        const isCU = r.university.includes('จุฬา');
+                        return [r.id, new Date(r.timestamp).toLocaleString('th-TH'), r.role, r.university, r.year, r.gender, r.major, r.continueProject, !isCU ? '-' : (r.cudsonCompleted ? 'ทำแล้ว' : 'ยังไม่ทำ'), r.part3Suggestion || ''];
+                    })
+                ];
 
-                const s2Head = ['กลุ่ม', 'ข้อ', 'รหัส', 'รายการทักษะและสมรรถนะ', 'N', 'Mean', 'SD'];
                 const partSub = data.filter(r => r.role === 'ผู้เข้าร่วมงาน');
                 const staffSub = data.filter(r => r.role === 'ผู้ปฏิบัติงาน');
-                const s2Body = [
-                    ...schema.skillParticipant.map((q, i) => { const st = stats(partSub.map(r => r.skills?.[q.id])); return rowXml(['ผู้เข้าร่วมงาน', i + 1, q.id, q.text, st.n, Number(st.mean.toFixed(2)), Number(st.sd.toFixed(2))]); }),
-                    ...schema.skillStaff.map((q, i) => { const st = stats(staffSub.map(r => r.skills?.[q.id])); return rowXml(['ผู้ปฏิบัติงาน', i + 1, q.id, q.text, st.n, Number(st.mean.toFixed(2)), Number(st.sd.toFixed(2))]); })
+                const s2Rows = [
+                    ['กลุ่ม', 'ข้อ', 'รหัส', 'รายการทักษะและสมรรถนะ', 'N', 'Mean', 'SD'],
+                    ...schema.skillParticipant.map((q, i) => { const st = stats(partSub.map(r => r.skills?.[q.id])); return ['ผู้เข้าร่วมงาน', i + 1, q.id, q.text, st.n, Number(st.mean.toFixed(2)), Number(st.sd.toFixed(2))]; }),
+                    ...schema.skillStaff.map((q, i) => { const st = stats(staffSub.map(r => r.skills?.[q.id])); return ['ผู้ปฏิบัติงาน', i + 1, q.id, q.text, st.n, Number(st.mean.toFixed(2)), Number(st.sd.toFixed(2))]; })
                 ];
 
-                const s3Head = ['หมวด', 'รหัส', 'รายการประเมินเครือข่ายและสถานที่', 'Mean', 'SD'];
-                const s3Body = [
-                    ...schema.networkItems.map(nt => { const st = stats(data.map(r => r.networkScores?.[nt.id])); return rowXml(['เครือข่าย', nt.id, nt.text, Number(st.mean.toFixed(2)), Number(st.sd.toFixed(2))]); }),
-                    ...schema.logisticsItems.map(x => { const st = stats(data.map(r => r.logistics?.[x.id])); return rowXml(['สถานที่/อาหาร', x.id, x.text, Number(st.mean.toFixed(2)), Number(st.sd.toFixed(2))]); })
+                const s3Rows = [
+                    ['หมวด', 'รหัส', 'รายการประเมินเครือข่ายและสถานที่', 'Mean', 'SD'],
+                    ...schema.networkItems.map(nt => { const st = stats(data.map(r => r.networkScores?.[nt.id])); return ['เครือข่าย', nt.id, nt.text, Number(st.mean.toFixed(2)), Number(st.sd.toFixed(2))]; }),
+                    ...schema.logisticsItems.map(x => { const st = stats(data.map(r => r.logistics?.[x.id])); return ['สถานที่/อาหาร', x.id, x.text, Number(st.mean.toFixed(2)), Number(st.sd.toFixed(2))]; })
                 ];
 
-                const wb = `<?xml version="1.0" encoding="UTF-8"?><?mso-application progid="Excel.Sheet"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Styles><Style ss:ID="H"><Font ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#111111" ss:Pattern="Solid"/></Style></Styles><Worksheet ss:Name="1_ข้อมูลดิบ_GoogleForm"><Table>${rowXml(s1Head, true)}${s1Body.join('')}</Table></Worksheet><Worksheet ss:Name="2_สถิติทักษะ_แยกบทบาท"><Table>${rowXml(s2Head, true)}${s2Body.join('')}</Table></Worksheet><Worksheet ss:Name="3_สถิติเครือข่ายและสถานที่"><Table>${rowXml(s3Head, true)}${s3Body.join('')}</Table></Worksheet></Workbook>`;
-                downloadFile(wb, 'application/vnd.ms-excel;charset=utf-8;', 'CUxMU_2026_Report2_GoogleForm_Version.xls');
-                toast('ส่งออก Excel รายงานชุดที่ 2 (ฉบับ Google Form) เรียบร้อยแล้ว');
+                XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(s1Rows), '1_ข้อมูลดิบ_GoogleForm');
+                XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(s2Rows), '2_สถิติทักษะ_แยกบทบาท');
+                XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(s3Rows), '3_สถิติเครือข่ายและสถานที่');
+                XLSX.writeFile(wb, 'CUxMU_2026_Report2_GoogleForm_Version.xlsx');
+                toast('ส่งออก Excel (.xlsx) รายงานชุดที่ 2 เรียบร้อยแล้ว');
             }
         }
 
