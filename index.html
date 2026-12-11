@@ -688,6 +688,35 @@
           <div class="scale-legend-box"><strong>เกณฑ์การให้คะแนน:</strong> 1 = น้อยที่สุด | 2 = น้อย | 3 = ปานกลาง | 4 = มาก | 5 = มากที่สุด</div>
           <div id="sec3-5-container"></div>
 
+          <div class="sub-heading">3.6 การประเมินความคิดเห็นโดยภาพรวมของกิจกรรม</div>
+          <div class="q-block">
+            <label class="q-label">1. ท่านคิดว่าการจัดโครงการสองเม็ดสัมพันธ์ ปีการศึกษา 2569 โดยภาพรวมแล้วมีความพึงพอใจมากน้อยเพียงใด <span class="req-star">*</span></label>
+            <div class="option-group vertical">
+              <label class="choice-item"><input type="radio" name="overallSatisfaction" value="พึงพอใจมากที่สุด" required /><span class="custom-box">✓</span> พึงพอใจมากที่สุด</label>
+              <label class="choice-item"><input type="radio" name="overallSatisfaction" value="พึงพอใจมาก" /><span class="custom-box">✓</span> พึงพอใจมาก</label>
+              <label class="choice-item"><input type="radio" name="overallSatisfaction" value="พึงพอใจปานกลาง" /><span class="custom-box">✓</span> พึงพอใจปานกลาง</label>
+              <label class="choice-item"><input type="radio" name="overallSatisfaction" value="ไม่ค่อยพึงพอใจ" /><span class="custom-box">✓</span> ไม่ค่อยพึงพอใจ</label>
+              <label class="choice-item"><input type="radio" name="overallSatisfaction" value="ไม่พึงพอใจเลย" /><span class="custom-box">✓</span> ไม่พึงพอใจเลย</label>
+            </div>
+          </div>
+
+          <div class="q-block">
+            <label class="q-label">2. จากการเข้าร่วมโครงการสองเม็ดสัมพันธ์ ปีการศึกษา 2569 ท่านคิดว่าควรจัดกิจกรรมนี้ต่อไปหรือไม่ <span class="req-star">*</span></label>
+            <div class="option-group vertical">
+              <label class="choice-item"><input type="radio" name="shouldContinue" value="ควรจัด" required /><span class="custom-box">✓</span> ควรจัด</label>
+              <label class="choice-item"><input type="radio" name="shouldContinue" value="ไม่ควรจัด" /><span class="custom-box">✓</span> ไม่ควรจัด</label>
+              <label class="choice-item"><input type="radio" name="shouldContinue" value="จัดหรือไม่จัดก็ได้" /><span class="custom-box">✓</span> จัดหรือไม่จัดก็ได้</label>
+            </div>
+          </div>
+
+          <div class="q-block">
+            <label class="q-label">3. หากในปีการศึกษาหน้ามีการจัดโครงการสองเม็ดสัมพันธ์ ท่านต้องการที่จะเปลี่ยนแปลงรูปแบบกิจกรรมหรือไม่ <span class="req-star">*</span></label>
+            <div class="option-group vertical">
+              <label class="choice-item"><input type="radio" name="wantChange" value="ไม่ต้องการเปลี่ยนแปลง" required /><span class="custom-box">✓</span> ไม่ต้องการเปลี่ยนแปลง</label>
+              <label class="choice-item"><input type="radio" name="wantChange" value="ต้องการเปลี่ยนแปลง (หากมีโปรดระบุในข้อเสนอแนะ)" /><span class="custom-box">✓</span> ต้องการเปลี่ยนแปลง (หากมีโปรดระบุในข้อเสนอแนะ)</label>
+            </div>
+          </div>
+
           <!-- SECTION 4: SELF-ASSESSMENT SKILLS -->
           <div class="section-bar" id="sec4-title">ส่วนที่ 4 การประเมินทักษะตนเอง (สำหรับผู้เข้าร่วมงาน)</div>
           <div class="section-note">คำชี้แจง: การประเมินนี้เป็นการประเมินตัวเอง อยากให้ผู้ประเมินประเมินผล <strong>"ตามจริง"</strong> เพื่อประโยชน์ในการพัฒนาทักษะและโครงการในอนาคต</div>
@@ -1065,7 +1094,7 @@
 
         if (role === "ผู้ปฏิบัติงาน") {
           titleEl.textContent = "แบบประเมินความพึงพอใจและการพัฒนาสมรรถนะ CUDSON Competency (ผู้ปฏิบัติงาน)";
-          const staffUrl = "https://cudson.chula.ac.th/#/activity/survey/3457?role=staff";
+          const staffUrl = "https://cudson.chula.ac.th/#/activity/survey/3457?role=operator";
           urlEl.href = staffUrl;
           urlEl.textContent = staffUrl;
           openBtn.href = staffUrl;
@@ -1177,6 +1206,9 @@
         year: fd.get("year"),
         major: fd.get("major"),
         experience: fd.get("experience"),
+        overallSatisfaction: fd.get("overallSatisfaction") || "",
+        shouldContinue: fd.get("shouldContinue") || "",
+        wantChange: fd.get("wantChange") || "",
         scores: { ...selectedScores },
         open1: (fd.get("open1") || "").trim(),
         open2: (fd.get("open2") || "").trim(),
@@ -1392,6 +1424,55 @@
       });
       html += `</tbody></table>`;
 
+      // Section 3.6 Summary: Overall Activity Opinion
+      const overallQuestions = [
+        {
+          key: "overallSatisfaction",
+          title: "1. ความพึงพอใจต่อการจัดโครงการสองเม็ดสัมพันธ์ ปีการศึกษา 2569 โดยภาพรวม",
+          options: ["พึงพอใจมากที่สุด", "พึงพอใจมาก", "พึงพอใจปานกลาง", "ไม่ค่อยพึงพอใจ", "ไม่พึงพอใจเลย"]
+        },
+        {
+          key: "shouldContinue",
+          title: "2. ความคิดเห็นว่าควรจัดกิจกรรมนี้ต่อไปหรือไม่",
+          options: ["ควรจัด", "ไม่ควรจัด", "จัดหรือไม่จัดก็ได้"]
+        },
+        {
+          key: "wantChange",
+          title: "3. ความต้องการเปลี่ยนแปลงรูปแบบกิจกรรมในปีการศึกษาหน้า",
+          options: ["ไม่ต้องการเปลี่ยนแปลง", "ต้องการเปลี่ยนแปลง (หากมีโปรดระบุในข้อเสนอแนะ)"]
+        }
+      ];
+
+      html += `<div class="sub-heading" style="margin-top:24px;">สรุปผลส่วนที่ 3.6: การประเมินความคิดเห็นโดยภาพรวมของกิจกรรม</div>`;
+      overallQuestions.forEach(oq => {
+        const answeredCount = list.filter(r => r[oq.key]).length;
+        html += `
+          <table class="eval-table" style="margin-bottom:14px;">
+            <thead>
+              <tr>
+                <th class="col-question">${oq.title} (ตอบ ${answeredCount} คน)</th>
+                <th style="width:90px;">จำนวน (คน)</th>
+                <th style="width:90px;">ร้อยละ</th>
+                <th style="width:180px;">สัดส่วน</th>
+              </tr>
+            </thead>
+            <tbody>
+        `;
+        oq.options.forEach(opt => {
+          const cnt = list.filter(r => r[oq.key] === opt).length;
+          const pct = answeredCount ? ((cnt / answeredCount) * 100) : 0;
+          html += `
+            <tr>
+              <td>${opt}</td>
+              <td style="text-align:center; font-weight:700;">${cnt}</td>
+              <td style="text-align:center; color:var(--accent); font-weight:600;">${pct.toFixed(1)}%</td>
+              <td><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div></td>
+            </tr>
+          `;
+        });
+        html += `</tbody></table>`;
+      });
+
       // Section 5: Open-Ended Responses grouped by each question
       const openQuestions = [
         {
@@ -1492,6 +1573,9 @@
           });
         }
 
+        base["ภาพรวม_ความพึงพอใจโดยภาพรวม"] = r.overallSatisfaction || "";
+        base["ภาพรวม_ควรจัดกิจกรรมต่อไปหรือไม่"] = r.shouldContinue || "";
+        base["ภาพรวม_ต้องการเปลี่ยนแปลงรูปแบบหรือไม่"] = r.wantChange || "";
         base["ข้อคิดเห็น_1_มุมมองใหม่"] = r.open1 || "";
         base["ข้อคิดเห็น_2_ความประทับใจ"] = r.open2 || "";
         base["ข้อคิดเห็น_3_ข้อเสนอแนะ"] = r.open3 || "";
@@ -1523,6 +1607,9 @@
         "สถาบัน": r.university || "",
         "ชั้นปี": r.year || "",
         ...r.scores,
+        "ความพึงพอใจโดยภาพรวม": r.overallSatisfaction || "",
+        "ควรจัดกิจกรรมต่อไปหรือไม่": r.shouldContinue || "",
+        "ต้องการเปลี่ยนแปลงรูปแบบหรือไม่": r.wantChange || "",
         "ข้อเสนอแนะ1": r.open1 || "",
         "ข้อเสนอแนะ2": r.open2 || "",
         "ข้อเสนอแนะ3": r.open3 || ""
@@ -1561,6 +1648,10 @@
       let html = `
         <p><strong>สถานะ:</strong> ${r.role} | <strong>เพศ:</strong> ${r.gender} | <strong>สถาบัน:</strong> ${r.university} (${r.year})</p>
         <p style="margin-bottom:12px;"><strong>สาขา:</strong> ${r.major} | <strong>CUDSON:</strong> ${r.cudsonConfirmed || "-"}</p>
+        <div style="background:#f0fdfa; border:1px solid #99f6e4; padding:10px; margin-bottom:10px;">
+          <p><strong>ความพึงพอใจโดยภาพรวม:</strong> ${r.overallSatisfaction || "-"} | <strong>ควรจัดต่อ:</strong> ${r.shouldContinue || "-"}</p>
+          <p><strong>เปลี่ยนแปลงรูปแบบกิจกรรม:</strong> ${r.wantChange || "-"}</p>
+        </div>
         <div style="background:#f8fafc; border:1px solid #d1d5db; padding:10px; margin-bottom:12px;">
           <p><strong>1. มุมมองใหม่:</strong> ${r.open1 || "-"}</p>
           <p><strong>2. ความประทับใจ:</strong> ${r.open2 || "-"}</p>
@@ -1632,4 +1723,5 @@
   </script>
 </body>
 </html>
+Processed and analyzed in code
 No results found for 'เชื่อมต่อ Cloud Real-time แล้ว'
