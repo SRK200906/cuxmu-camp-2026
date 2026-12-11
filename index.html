@@ -817,6 +817,14 @@
           </div>
         </div>
 
+        <!-- Duplicate Cleanup Banner -->
+        <div id="dup-cleanup-banner" class="alert-box hidden" style="border-color:#b45309; background:#fffbeb;">
+          <div>
+            <strong>ตรวจพบข้อมูลส่งซ้ำใน Cloud จำนวน <span id="dup-count-text">0</span> รายการ</strong> (ระบบกรองออกให้อัตโนมัติแล้ว แสดงเฉพาะ <strong id="unique-count-text">0</strong> คนจริง)
+          </div>
+          <button type="button" class="btn" style="border-color:#b45309; color:#b45309;" onclick="purgeDuplicatesFromCloud()">ลบข้อมูลซ้ำออกจาก Cloud ถาวร</button>
+        </div>
+
         <!-- KPI Summary -->
         <div class="kpi-grid">
           <div class="kpi-card">
@@ -903,7 +911,7 @@
   <!-- Firebase SDK & App Logic -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyABrZ3hNOouXrzQUz0JgnglBniOIWgt85I",
@@ -1162,8 +1170,10 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
+    let isSubmitting = false;
     window.handleFormSubmit = async function (e) {
       e.preventDefault();
+      if (isSubmitting) return;
       const form = e.target;
       const fd = new FormData(form);
       const role = fd.get("role");
@@ -1216,6 +1226,7 @@
         cudsonConfirmed: uni === "คณะเภสัชศาสตร์ มหาวิทยาลัยมหิดล" ? "N/A (มหิดล)" : (document.getElementById("cudson-confirm").checked ? "ยืนยันแล้ว" : "ยังไม่ยืนยัน")
       };
 
+      isSubmitting = true;
       const btn = document.getElementById("submit-btn");
       btn.disabled = true;
       btn.textContent = "กำลังส่งข้อมูล...";
@@ -1239,6 +1250,7 @@
         enqueueOffline(payload);
         alert("สัญญาณอินเทอร์เน็ตขัดข้อง ระบบบันทึกข้อมูลลงคิวสำรองในเครื่องเรียบร้อยแล้ว");
       } finally {
+        isSubmitting = false;
         btn.disabled = false;
         btn.textContent = "ส่งแบบประเมินผลโครงการ";
       }
@@ -1324,6 +1336,66 @@
       const inp = document.getElementById("share-form-url");
       inp.select();
       navigator.clipboard.writeText(inp.value).then(() => alert("คัดลอกลิงก์แบบประเมินเรียบร้อยแล้ว"));
+    };
+
+    function buildSignature(r) {
+      const sc = r.scores || {};
+      const sortedScores = Object.keys(sc).sort().reduce((acc, k) => {
+        acc[k] = sc[k];
+        return acc;
+      }, {});
+      return JSON.stringify({
+        role: r.role || "",
+        gender: r.gender || "",
+        university: r.university || "",
+        year: r.year || "",
+        major: r.major || "",
+        experience: r.experience || "",
+        overallSatisfaction: r.overallSatisfaction || "",
+        shouldContinue: r.shouldContinue || "",
+        wantChange: r.wantChange || "",
+        open1: (r.open1 || "").trim(),
+        open2: (r.open2 || "").trim(),
+        open3: (r.open3 || "").trim(),
+        scores: sortedScores
+      });
+    }
+
+    function deduplicateResponses(docs) {
+      // Docs are ordered newest-first; iterate backwards to keep earliest submission
+      const seen = new Map();
+      const dupDocs = [];
+      for (let i = docs.length - 1; i >= 0; i--) {
+        const d = docs[i];
+        const sig = buildSignature(d);
+        if (!seen.has(sig)) {
+          seen.set(sig, d);
+        } else {
+          dupDocs.push(d);
+        }
+      }
+      const uniqueList = Array.from(seen.values()).reverse();
+      return { uniqueList, dupDocs };
+    }
+
+    window.purgeDuplicatesFromCloud = async function () {
+      const dups = window._duplicateDocs || [];
+      if (dups.length === 0) {
+        alert("ไม่พบข้อมูลซ้ำในฐานข้อมูล Cloud");
+        return;
+      }
+      if (!confirm(`ยืนยันการลบข้อมูลที่กดส่งซ้ำจำนวน ${dups.length} รายการออกจากฐานข้อมูล Cloud ถาวร? (ข้อมูลจริงทั้ง ${allResponses.length} คนจะยังอยู่ครบ)`)) {
+        return;
+      }
+      try {
+        for (const d of dups) {
+          await deleteDoc(doc(db, COLLECTION_NAME, d.id));
+        }
+        alert(`ลบข้อมูลซ้ำ ${dups.length} รายการออกจาก Cloud เรียบร้อยแล้ว!`);
+      } catch (err) {
+        console.error(err);
+        alert("เกิดข้อผิดพลาดในการลบข้อมูลซ้ำ: " + err.message);
+      }
     };
 
     function getFilteredResponses() {
@@ -1698,10 +1770,27 @@
 
         onSnapshot(q, (snapshot) => {
           isOnline = true;
-          allResponses = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+          const rawDocs = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+          const { uniqueList, dupDocs } = deduplicateResponses(rawDocs);
+          allResponses = uniqueList;
+          window._duplicateDocs = dupDocs;
+
           document.getElementById("cloud-dot").classList.add("online");
-          document.getElementById("cloud-status-text").textContent = `เชื่อมต่อ Cloud Real-time แล้ว (${allResponses.length} ชุด)`;
+          document.getElementById("cloud-status-text").textContent = dupDocs.length > 0
+            ? `เชื่อมต่อ Cloud แล้ว (${allResponses.length} ชุดจริง / ซ่อนซ้ำ ${dupDocs.length})`
+            : `เชื่อมต่อ Cloud Real-time แล้ว (${allResponses.length} ชุด)`;
           document.getElementById("nav-count").textContent = allResponses.length;
+
+          const dupBanner = document.getElementById("dup-cleanup-banner");
+          if (dupBanner) {
+            if (dupDocs.length > 0) {
+              document.getElementById("dup-count-text").textContent = dupDocs.length;
+              document.getElementById("unique-count-text").textContent = allResponses.length;
+              dupBanner.classList.remove("hidden");
+            } else {
+              dupBanner.classList.add("hidden");
+            }
+          }
 
           if (getOfflineQueue().length > 0) {
             flushOfflineQueue();
@@ -1723,5 +1812,5 @@
   </script>
 </body>
 </html>
-Processed and analyzed in code
+Analyzing
 No results found for 'เชื่อมต่อ Cloud Real-time แล้ว'
