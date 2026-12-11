@@ -1,0 +1,3414 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แบบประเมินผลโครงการค่ายสองเม็ดสัมพันธ์ ปีการศึกษา 2569 (CUxMU Camp 2026)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #fafafa;
+            --surface: #ffffff;
+            --ink: #111111;
+            --ink-soft: #3f3f46;
+            --ink-muted: #71717a;
+            --line: #d4d4d8;
+            --line-dark: #18181b;
+            --fill-subtle: #f4f4f5;
+            --fill-hover: #f0f0f2;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.65;
+            font-size: 15.5px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, .font-head {
+            font-family: 'Prompt', 'Sarabun', sans-serif;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Top Minimalist Bar */
+        .topbar {
+            background: var(--surface);
+            border-bottom: 1.5px solid var(--line-dark);
+            position: sticky;
+            top: 0;
+            z-index: 40;
+        }
+
+        .topbar-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 14px 16px 0;
+        }
+
+        .topbar-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-bottom: 12px;
+        }
+
+        .site-title {
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: var(--ink);
+            letter-spacing: -0.01em;
+        }
+
+        .site-sub {
+            font-size: 0.84rem;
+            color: var(--ink-muted);
+        }
+
+        .action-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        /* Minimalist Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 14px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 0.83rem;
+            font-weight: 500;
+            border: 1px solid var(--line-dark);
+            border-radius: 4px;
+            background: var(--surface);
+            color: var(--ink);
+            cursor: pointer;
+            transition: background 0.14s, color 0.14s;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .btn:hover:not(:disabled) {
+            background: var(--fill-subtle);
+        }
+
+        .btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        .btn-black {
+            background: var(--ink);
+            color: #ffffff;
+            border-color: var(--ink);
+        }
+
+        .btn-black:hover:not(:disabled) {
+            background: #27272a;
+        }
+
+        .btn-ghost {
+            border-color: var(--line);
+            color: var(--ink-soft);
+        }
+
+        .btn-sm {
+            padding: 5px 10px;
+            font-size: 0.78rem;
+        }
+
+        /* Minimalist Tabs */
+        .tabs {
+            display: flex;
+            gap: 4px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab-btn {
+            padding: 9px 16px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 0.86rem;
+            font-weight: 500;
+            color: var(--ink-muted);
+            background: transparent;
+            border: 1px solid transparent;
+            border-bottom: none;
+            border-radius: 4px 4px 0 0;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .tab-btn:hover {
+            color: var(--ink);
+            background: var(--fill-subtle);
+        }
+
+        .tab-btn.active {
+            background: var(--ink);
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .tab-count {
+            display: inline-block;
+            margin-left: 5px;
+            padding: 1px 6px;
+            font-size: 0.72rem;
+            border-radius: 3px;
+            background: var(--fill-subtle);
+            color: var(--ink);
+        }
+
+        .tab-btn.active .tab-count {
+            background: #ffffff;
+            color: var(--ink);
+        }
+
+        /* Main Containers */
+        .main-wrap {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 24px 16px 72px;
+        }
+
+        .paper-sheet {
+            max-width: 920px;
+            margin: 0 auto;
+            background: var(--surface);
+            border: 1px solid var(--line-dark);
+            padding: 28px 28px 36px;
+        }
+
+        .panel-box {
+            background: var(--surface);
+            border: 1px solid var(--line-dark);
+            padding: 22px;
+            margin-bottom: 20px;
+        }
+
+        /* Document Title Header */
+        .doc-header {
+            text-align: center;
+            padding-bottom: 18px;
+            margin-bottom: 20px;
+            border-bottom: 1.5px solid var(--line-dark);
+        }
+
+        .doc-header h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .doc-header .doc-sub {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        .doc-header .doc-period {
+            font-size: 0.86rem;
+            color: var(--ink-soft);
+            margin-top: 6px;
+        }
+
+        /* SOLID BLACK SECTION BAR (Requested by User) */
+        .black-section-bar {
+            background: var(--ink);
+            color: #ffffff;
+            padding: 10px 16px;
+            margin: 28px 0 14px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 0.98rem;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .black-section-bar.first {
+            margin-top: 10px;
+        }
+
+        .instruction-note {
+            font-size: 0.88rem;
+            color: var(--ink-soft);
+            margin-bottom: 16px;
+            padding: 8px 12px;
+            background: var(--fill-subtle);
+            border-left: 3px solid var(--ink);
+        }
+
+        /* Question Blocks & Vertical Choices */
+        .q-block {
+            margin-bottom: 20px;
+        }
+
+        .q-title {
+            font-weight: 700;
+            font-size: 0.96rem;
+            color: var(--ink);
+            margin-bottom: 8px;
+        }
+
+        .req {
+            color: var(--ink);
+            font-weight: 700;
+        }
+
+        /* Horizontal & Vertical Square Checkbox Choices (☐ -> ✓) */
+        .check-row-inline {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px 28px;
+            padding-left: 16px;
+        }
+
+        .check-col-vertical {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-left: 16px;
+        }
+
+        .sq-choice {
+            display: inline-flex;
+            align-items: flex-start;
+            gap: 9px;
+            cursor: pointer;
+            user-select: none;
+            font-size: 0.94rem;
+            color: var(--ink);
+            padding: 3px 4px;
+        }
+
+        .sq-choice input[type="radio"],
+        .sq-choice input[type="checkbox"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border: 1.5px solid var(--ink);
+            border-radius: 2px;
+            background: #ffffff;
+            margin-top: 3px;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.1s;
+        }
+
+        .sq-choice:hover input {
+            background: var(--fill-subtle);
+        }
+
+        .sq-choice input:checked {
+            background: var(--ink);
+            border-color: var(--ink);
+        }
+
+        .sq-choice input:checked::after {
+            content: "✓";
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .sq-choice:has(input:checked) span {
+            font-weight: 600;
+        }
+
+        /* Classic Word/PDF Table with Numbered Cells (1 2 3 4 5 -> ✓) */
+        .table-scroll {
+            width: 100%;
+            overflow-x: auto;
+            margin-bottom: 18px;
+        }
+
+        table.doc-table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1.5px solid var(--ink);
+            font-size: 0.9rem;
+            background: #ffffff;
+        }
+
+        table.doc-table th,
+        table.doc-table td {
+            border: 1px solid var(--ink);
+            padding: 8px 8px;
+            vertical-align: middle;
+        }
+
+        table.doc-table th {
+            background: var(--fill-subtle);
+            font-family: 'Prompt', sans-serif;
+            font-weight: 600;
+            color: var(--ink);
+            text-align: center;
+        }
+
+        table.doc-table th.left,
+        table.doc-table td.left {
+            text-align: left;
+            padding-left: 12px;
+        }
+
+        .code-col {
+            width: 56px;
+            text-align: center;
+            font-weight: 700;
+            font-family: 'Prompt', sans-serif;
+        }
+
+        .period-col {
+            width: 98px;
+            text-align: center;
+            font-size: 0.84rem;
+            font-weight: 600;
+            background: #fafafa;
+            white-space: nowrap;
+        }
+
+        .num-cell {
+            width: 44px;
+            text-align: center;
+            padding: 4px !important;
+        }
+
+        /* Custom Number-to-Checkmark Cell matching image_be7f60.png */
+        .num-box-label {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 32px;
+            border: 1px solid transparent;
+            border-radius: 3px;
+            cursor: pointer;
+            position: relative;
+            user-select: none;
+        }
+
+        .num-box-label:hover {
+            border-color: var(--ink);
+            background: var(--fill-subtle);
+        }
+
+        .num-box-label input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+            margin: 0;
+        }
+
+        .num-box-label .num-ghost {
+            font-size: 0.92rem;
+            color: #a1a1aa;
+            font-weight: 500;
+        }
+
+        .num-box-label input[type="radio"]:checked + .num-ghost {
+            color: transparent;
+        }
+
+        .num-box-label input[type="radio"]:checked::after {
+            content: "";
+        }
+
+        .num-box-label:has(input:checked) {
+            background: var(--ink);
+            border-color: var(--ink);
+        }
+
+        .num-box-label:has(input:checked)::after {
+            content: "✓";
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 700;
+            position: absolute;
+        }
+
+        /* Categorical Radio Cell (Part 3.4 Duration) */
+        .dur-cell {
+            text-align: center;
+            padding: 6px 6px !important;
+        }
+
+        .dur-label {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            padding: 5px 8px;
+            border: 1px solid var(--line);
+            border-radius: 3px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .dur-label:hover {
+            border-color: var(--ink);
+        }
+
+        .dur-label input {
+            accent-color: var(--ink);
+            cursor: pointer;
+        }
+
+        .dur-label:has(input:checked) {
+            background: var(--ink);
+            color: #ffffff;
+            border-color: var(--ink);
+            font-weight: 600;
+        }
+
+        /* Dotted Line Minimalist Textarea & Inputs */
+        .minimal-textarea,
+        .minimal-input,
+        .minimal-select {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1px solid var(--line-dark);
+            border-radius: 3px;
+            font-family: 'Sarabun', sans-serif;
+            font-size: 0.94rem;
+            color: var(--ink);
+            background: #ffffff;
+        }
+
+        .minimal-textarea:focus,
+        .minimal-input:focus,
+        .minimal-select:focus {
+            outline: 2px solid var(--ink);
+            outline-offset: -1px;
+        }
+
+        /* CUDSON Minimal Box */
+        .cudson-minimal-box {
+            border: 1.5px solid var(--ink);
+            background: var(--fill-subtle);
+            padding: 16px;
+            margin-bottom: 14px;
+        }
+
+        .cudson-minimal-box a.url-text {
+            display: block;
+            font-family: monospace;
+            font-size: 0.85rem;
+            color: var(--ink);
+            word-break: break-all;
+            margin: 6px 0 12px;
+            text-decoration: underline;
+        }
+
+        /* Dashboard & Database Minimalist Grids */
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+            gap: 12px;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .kpi-box {
+            border: 1.5px solid var(--ink);
+            background: #ffffff;
+            padding: 14px 16px;
+        }
+
+        .kpi-box .k-label {
+            font-size: 0.8rem;
+            color: var(--ink-muted);
+            font-weight: 600;
+        }
+
+        .kpi-box .k-val {
+            font-family: 'Prompt', sans-serif;
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin: 3px 0;
+        }
+
+        .kpi-box .k-sub {
+            font-size: 0.78rem;
+            color: var(--ink-soft);
+        }
+
+        /* Monochrome Bar Charts */
+        .mono-bar-wrap {
+            width: 100%;
+            height: 10px;
+            background: #e4e4e7;
+            border: 1px solid #a1a1aa;
+            overflow: hidden;
+            margin-top: 4px;
+        }
+
+        .mono-bar-fill {
+            height: 100%;
+            background: var(--ink);
+        }
+
+        .dist-strip {
+            display: flex;
+            width: 110px;
+            height: 12px;
+            border: 1px solid var(--ink);
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        .ds-5 { background: #111111; }
+        .ds-4 { background: #52525b; }
+        .ds-3 { background: #a1a1aa; }
+        .ds-2 { background: #d4d4d8; }
+        .ds-1 { background: #f4f4f5; }
+
+        .tag-mono {
+            display: inline-block;
+            padding: 1px 7px;
+            font-size: 0.74rem;
+            font-weight: 600;
+            border: 1px solid var(--ink);
+            background: #ffffff;
+            color: var(--ink);
+        }
+
+        .tag-mono.filled {
+            background: var(--ink);
+            color: #ffffff;
+        }
+
+        .year-pill-btn {
+            padding: 4px 10px;
+            border: 1px solid var(--ink);
+            background: #ffffff;
+            color: var(--ink);
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        .year-pill-btn.active {
+            background: var(--ink);
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .subtab-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+
+        .subtab-btn {
+            padding: 7px 13px;
+            border: 1px solid var(--ink);
+            background: #ffffff;
+            color: var(--ink);
+            font-family: 'Prompt', sans-serif;
+            font-size: 0.82rem;
+            cursor: pointer;
+        }
+
+        .subtab-btn.active {
+            background: var(--ink);
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        /* Builder Row */
+        .builder-item {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 10px;
+            border: 1px solid var(--line);
+            background: #fafafa;
+            margin-bottom: 6px;
+        }
+
+        .builder-item input[type="text"] {
+            flex: 1;
+            min-width: 240px;
+        }
+
+        /* Modal */
+        .modal-bg {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65);
+            z-index: 60;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+        }
+
+        .modal-card {
+            background: #ffffff;
+            border: 2px solid var(--ink);
+            width: 100%;
+            max-width: 920px;
+            max-height: 92vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-top {
+            background: var(--ink);
+            color: #ffffff;
+            padding: 14px 18px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .modal-scroll {
+            padding: 20px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .modal-bottom {
+            padding: 12px 18px;
+            border-top: 1px solid var(--ink);
+            display: flex;
+            justify-content: space-between;
+            background: #fafafa;
+        }
+
+        .kv-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .kv-box {
+            border: 1px solid var(--line);
+            padding: 8px 11px;
+            background: #fafafa;
+        }
+
+        .kv-box small {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--ink-muted);
+        }
+
+        /* Toast */
+        .toast-wrap {
+            position: fixed;
+            bottom: 18px;
+            right: 18px;
+            z-index: 90;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .toast-item {
+            background: var(--ink);
+            color: #ffffff;
+            padding: 10px 16px;
+            font-size: 0.86rem;
+            border: 1px solid #ffffff;
+        }
+
+        /* Truncated full item name in summary tables (no code shown, overflow hidden cleanly) */
+        .full-item-truncate {
+            max-width: 440px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            cursor: help;
+        }
+
+        .full-item-truncate.expanded {
+            white-space: normal;
+            overflow: visible;
+            text-overflow: clip;
+        }
+
+        /* Cloud / Queue Status Pill */
+        .sync-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            font-size: 0.78rem;
+            border: 1px solid var(--ink);
+            background: var(--fill-subtle);
+            color: var(--ink);
+            font-family: 'Prompt', sans-serif;
+        }
+
+        .sync-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--ink);
+            display: inline-block;
+        }
+
+        .sync-dot.offline {
+            background: #ffffff;
+            border: 1.5px solid var(--ink);
+        }
+
+        /* Report Mode Switcher in Dashboard */
+        .report-switch-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .report-mode-btn {
+            text-align: left;
+            padding: 12px 14px;
+            border: 1.5px solid var(--ink);
+            background: #ffffff;
+            color: var(--ink);
+            cursor: pointer;
+            font-family: 'Prompt', sans-serif;
+            transition: background 0.12s, color 0.12s;
+        }
+
+        .report-mode-btn.active {
+            background: var(--ink);
+            color: #ffffff;
+        }
+
+        .report-mode-btn .rm-sub {
+            font-family: 'Sarabun', sans-serif;
+            font-size: 0.8rem;
+            opacity: 0.82;
+            margin-top: 2px;
+        }
+
+        /* Mobile-First Responsive Touch Targets & Stacked Table Rows */
+        @media (max-width: 680px) {
+            body { font-size: 15px; }
+            .paper-sheet { padding: 14px 12px 28px; border-left: none; border-right: none; }
+            .topbar-inner { padding: 10px 12px 0; }
+            .site-title { font-size: 1rem; }
+            .check-row-inline { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding-left: 4px; }
+            .check-col-vertical { padding-left: 4px; }
+            .sq-choice { padding: 6px 4px; min-height: 38px; align-items: center; }
+
+            /* Transform Form Rating Tables into Touch-Friendly Cards on Mobile */
+            table.mobile-form-table,
+            table.mobile-form-table tbody,
+            table.mobile-form-table tr,
+            table.mobile-form-table td {
+                display: block;
+                width: 100%;
+            }
+            table.mobile-form-table thead {
+                display: none;
+            }
+            table.mobile-form-table {
+                border: none;
+            }
+            table.mobile-form-table tr.m-item-head {
+                border: 1px solid var(--ink);
+                border-bottom: none;
+                background: #ffffff;
+                margin-top: 10px;
+                padding: 10px 12px 6px;
+            }
+            table.mobile-form-table tr.m-item-head:first-child {
+                margin-top: 0;
+            }
+            table.mobile-form-table tr.m-item-head td.left {
+                border: none;
+                padding: 0;
+                font-weight: 600;
+            }
+            table.mobile-form-table tr.m-score-row {
+                display: grid;
+                grid-template-columns: 88px repeat(5, 1fr);
+                align-items: center;
+                border: 1px solid var(--ink);
+                background: #fafafa;
+            }
+            table.mobile-form-table tr.m-score-row.has-next {
+                border-bottom: none;
+            }
+            table.mobile-form-table tr.m-score-row td.period-col {
+                border: none;
+                border-right: 1px solid var(--line);
+                padding: 8px 4px;
+                font-size: 0.8rem;
+                text-align: center;
+            }
+            table.mobile-form-table tr.m-score-row td.num-cell {
+                border: none;
+                padding: 4px 2px !important;
+                width: auto;
+            }
+            table.mobile-form-table tr.m-single-row {
+                border: 1px solid var(--ink);
+                margin-top: 8px;
+                padding: 8px 10px;
+                background: #ffffff;
+            }
+            table.mobile-form-table tr.m-single-row:first-child {
+                margin-top: 0;
+            }
+            table.mobile-form-table tr.m-single-row td.left {
+                border: none;
+                padding: 0 0 8px 0;
+                font-weight: 600;
+            }
+            table.mobile-form-table tr.m-single-row td.num-cell {
+                display: inline-block;
+                width: 20%;
+                border: none;
+                padding: 2px !important;
+            }
+            .num-box-label {
+                width: 100%;
+                min-height: 38px;
+                border: 1px solid var(--line);
+                background: #ffffff;
+            }
+
+            /* Mobile Duration Cards */
+            table.mobile-dur-table tr.m-dur-row {
+                border: 1px solid var(--ink);
+                margin-top: 8px;
+                padding: 10px;
+                background: #ffffff;
+            }
+            table.mobile-dur-table tr.m-dur-row td.left {
+                border: none;
+                padding: 0 0 8px 0;
+            }
+            table.mobile-dur-table tr.m-dur-row td.dur-cell {
+                display: inline-block;
+                width: 50%;
+                border: none;
+                padding: 3px !important;
+            }
+            table.mobile-dur-table .dur-label {
+                width: 100%;
+                min-height: 36px;
+            }
+
+            .full-item-truncate {
+                max-width: 210px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===================================================================== -->
+    <!-- TOP NAVIGATION BAR (MINIMALIST MONOCHROME)                            -->
+    <!-- ===================================================================== -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="topbar-row">
+                <div>
+                    <div class="site-title">แบบประเมินผลโครงการค่ายสองเม็ดสัมพันธ์ ปีการศึกษา 2569 (CUxMU Camp 2026)</div>
+                    <div class="site-sub">คณะเภสัชศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย × มหาวิทยาลัยมหิดล | ระยะเวลาทำแบบประเมิน 11 ธ.ค. – 13 ธ.ค. 2569 เวลา 23.59 น.</div>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+                    <span id="cloud-status-pill" class="sync-pill" title="สถานะการเชื่อมต่อฐานข้อมูล Cloud Real-time">
+                        <span id="cloud-status-dot" class="sync-dot"></span>
+                        <span id="cloud-status-text">กำลังเชื่อมต่อ Cloud...</span>
+                    </span>
+                    <div id="admin-top-actions" class="action-row">
+                        <button type="button" class="btn btn-black btn-sm" onclick="copyParticipantLink()">คัดลอกลิงก์ส่งผู้ทำแบบประเมิน (?mode=form)</button>
+                        <button type="button" class="btn btn-sm" onclick="setParticipantMode(true)">เปิดหน้าฟอร์มล้วน</button>
+                    </div>
+                </div>
+            </div>
+
+            <nav id="admin-tabs" class="tabs" aria-label="เมนูหลัก">
+                <button type="button" class="tab-btn active" data-tab="form" onclick="switchTab('form')">1. แบบประเมิน</button>
+                <button type="button" class="tab-btn" data-tab="builder" onclick="switchTab('builder')">2. แก้ไข/เพิ่มคำถาม</button>
+                <button type="button" class="tab-btn" data-tab="dashboard" onclick="switchTab('dashboard')">3. แดชบอร์ดสรุปผล (แยก 2 ชุด)</button>
+                <button type="button" class="tab-btn" data-tab="database" onclick="switchTab('database')">4. ฐานข้อมูล & ส่งออก Excel/CSV <span id="db-badge" class="tab-count">0</span></button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- MAIN WORKSPACE                                                        -->
+    <!-- ===================================================================== -->
+    <main class="main-wrap">
+
+        <!-- ================================================================= -->
+        <!-- TAB 1: EVALUATION FORM (MINIMALIST PAPER DOCUMENT LAYOUT)         -->
+        <!-- ================================================================= -->
+        <section id="view-form" class="paper-sheet">
+
+            <!-- Document Title & Utility Row -->
+            <div class="doc-header">
+                <h2>แบบประเมินผลโครงการค่ายสองเม็ดสัมพันธ์ ปีการศึกษา 2569</h2>
+                <div class="doc-sub">(CUxMU Camp 2026)</div>
+                <div class="doc-period">ระยะเวลาในการทำแบบประเมิน 11 ธ.ค. – 13 ธ.ค. 2569 เวลา 23.59 น.</div>
+                <div id="draft-status-line" style="font-size:0.78rem; color:var(--ink-muted); margin-top:4px;">
+                    ระบบบันทึกคำตอบชั่วคราวอัตโนมัติ (Auto-Save) พร้อมรองรับการส่งข้อมูลพร้อมกันจำนวนมาก
+                </div>
+                <div id="form-demo-controls" style="margin-top:10px; display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+                    <button type="button" class="btn btn-sm btn-ghost" onclick="demoFillForm()">เติมข้อมูลตัวอย่าง (Demo Fill)</button>
+                    <button type="button" class="btn btn-sm btn-ghost" onclick="resetForm()">ล้างข้อมูลในฟอร์ม</button>
+                </div>
+            </div>
+
+            <!-- Offline / Pending Queue Banner -->
+            <div id="pending-queue-banner" class="hidden" style="border:1.5px solid var(--ink); background:var(--fill-subtle); padding:10px 14px; margin-bottom:14px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+                <span style="font-size:0.86rem;">มีข้อมูลรอส่งขึ้น Cloud ค้างอยู่ในเครื่อง <strong id="pending-queue-count">0</strong> ชุด (ระบบจะส่งให้อัตโนมัติทันทีที่สัญญาณอินเทอร์เน็ตพร้อม)</span>
+                <button type="button" class="btn btn-black btn-sm" onclick="flushPendingQueue()">ส่งข้อมูลที่ค้างอยู่ทันที</button>
+            </div>
+
+            <!-- Submission Confirmation Box -->
+            <div id="submit-success-box" class="hidden" style="border: 1.5px solid var(--ink); background: var(--fill-subtle); padding: 14px 16px; margin-bottom: 18px;">
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+                    <div>
+                        <strong>บันทึกแบบประเมินเรียบร้อยแล้ว ขอบคุณที่ร่วมเป็นส่วนหนึ่งของโครงการค่ายสองเม็ดสัมพันธ์ 2569</strong>
+                        <div id="submit-success-meta" style="font-size:0.84rem; color:var(--ink-soft);">รหัสการบันทึก: -</div>
+                    </div>
+                    <div style="display:flex; gap:8px;">
+                        <button type="button" class="btn btn-black btn-sm" onclick="startNextResponse()">ทำแบบประเมินชุดถัดไป</button>
+                        <button type="button" id="btn-view-dash-after-submit" class="btn btn-sm" onclick="switchTab('dashboard')">ดูผลสรุปในแดชบอร์ด</button>
+                    </div>
+                </div>
+            </div>
+
+            <form id="eval-form" onsubmit="handleFormSubmit(event)">
+
+                <!-- ========================================================= -->
+                <!-- BLACK BAR 1: ส่วนที่ 1 ข้อมูลทั่วไปของผู้ตอบแบบสอบถาม        -->
+                <!-- ========================================================= -->
+                <div class="black-section-bar first">
+                    <span>ส่วนที่ 1 ข้อมูลทั่วไปของผู้ตอบแบบสอบถาม</span>
+                </div>
+                <div class="instruction-note">
+                    <strong>คำชี้แจง:</strong> โปรดทำเครื่องหมาย ✓ ลงในช่อง ☐ หรือเติมข้อความในช่องว่างที่ตรงกับข้อมูลของท่านมากที่สุด
+                </div>
+
+                <!-- 1. เพศ -->
+                <div class="q-block">
+                    <div class="q-title">1. เพศ <span class="req">*</span></div>
+                    <div class="check-row-inline">
+                        <label class="sq-choice"><input type="radio" name="gender" value="ชาย" required><span>ชาย</span></label>
+                        <label class="sq-choice"><input type="radio" name="gender" value="หญิง"><span>หญิง</span></label>
+                        <label class="sq-choice"><input type="radio" name="gender" value="ไม่ระบุ / อื่น ๆ"><span>ไม่ระบุ / อื่น ๆ</span></label>
+                    </div>
+                </div>
+
+                <!-- 2. สถาบันการศึกษา -->
+                <div class="q-block">
+                    <div class="q-title">2. สถาบันการศึกษา / มหาวิทยาลัยที่กำลังศึกษา <span class="req">*</span></div>
+                    <div class="check-col-vertical">
+                        <label class="sq-choice"><input type="radio" name="university" value="คณะเภสัชศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย" required onchange="onRoleOrUnivChange()"><span>คณะเภสัชศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย</span></label>
+                        <label class="sq-choice"><input type="radio" name="university" value="คณะเภสัชศาสตร์ มหาวิทยาลัยมหิดล" onchange="onRoleOrUnivChange()"><span>คณะเภสัชศาสตร์ มหาวิทยาลัยมหิดล</span></label>
+                    </div>
+                </div>
+
+                <!-- 3. ชั้นปีที่กำลังศึกษา -->
+                <div class="q-block">
+                    <div class="q-title">3. ชั้นปีที่กำลังศึกษา <span class="req">*</span></div>
+                    <div class="check-row-inline">
+                        <label class="sq-choice"><input type="radio" name="year" value="ปีที่ 1" required><span>ปีที่ 1</span></label>
+                        <label class="sq-choice"><input type="radio" name="year" value="ปีที่ 2"><span>ปีที่ 2</span></label>
+                        <label class="sq-choice"><input type="radio" name="year" value="ปีที่ 3"><span>ปีที่ 3</span></label>
+                        <label class="sq-choice"><input type="radio" name="year" value="ปีที่ 4"><span>ปีที่ 4</span></label>
+                        <label class="sq-choice"><input type="radio" name="year" value="ปีที่ 5"><span>ปีที่ 5</span></label>
+                        <label class="sq-choice"><input type="radio" name="year" value="ปีที่ 6"><span>ปีที่ 6</span></label>
+                    </div>
+                </div>
+
+                <!-- 4. สาขาวิชาที่ศึกษา -->
+                <div class="q-block">
+                    <div class="q-title">4. สาขาวิชาที่ศึกษา <span class="req">*</span></div>
+                    <div class="check-col-vertical">
+                        <label class="sq-choice"><input type="radio" name="major" value="เภสัชกรรมอุตสาหการ (Pharmaceutical Sciences)" required><span>เภสัชกรรมอุตสาหการ (Pharmaceutical Sciences)</span></label>
+                        <label class="sq-choice"><input type="radio" name="major" value="การบริบาลทางเภสัชกรรม (Pharmaceutical Care)"><span>การบริบาลทางเภสัชกรรม (Pharmaceutical Care)</span></label>
+                        <label class="sq-choice"><input type="radio" name="major" value="ยังไม่เลือกสาขาวิชาชีพ (สำหรับ MU ปี 1-4)"><span>ยังไม่เลือกสาขาวิชาชีพ (สำหรับ MU ปี 1-4)</span></label>
+                    </div>
+                </div>
+
+                <!-- 5. ประสบการณ์เดิม -->
+                <div class="q-block">
+                    <div class="q-title">5. ประสบการณ์การเรียนรู้หรือเข้าร่วมกิจกรรมเกี่ยวกับผลกระทบของยาต่อสิ่งแวดล้อมก่อนร่วมโครงการนี้ <span class="req">*</span></div>
+                    <div class="check-col-vertical">
+                        <label class="sq-choice"><input type="radio" name="experience" value="ไม่เคยเรียนหรือเข้าร่วมกิจกรรมที่เกี่ยวข้องมาก่อน" required><span>ไม่เคยเรียนหรือเข้าร่วมกิจกรรมที่เกี่ยวข้องมาก่อน</span></label>
+                        <label class="sq-choice"><input type="radio" name="experience" value="เคยได้รับความรู้เบื้องต้นจากรายวิชาในหลักสูตร หรือสื่อออนไลน์ทั่วไป"><span>เคยได้รับความรู้เบื้องต้นจากรายวิชาในหลักสูตร หรือสื่อออนไลน์ทั่วไป</span></label>
+                        <label class="sq-choice"><input type="radio" name="experience" value="เคยเข้าร่วมโครงการ/ค่ายวิชาการ หรือทำกิจกรรมที่เกี่ยวข้องโดยตรง"><span>เคยเข้าร่วมโครงการ/ค่ายวิชาการ หรือทำกิจกรรมที่เกี่ยวข้องโดยตรง</span></label>
+                    </div>
+                </div>
+
+                <!-- 6. ตำแหน่งที่เข้าร่วมโครงการ -->
+                <div class="q-block">
+                    <div class="q-title">6. ท่านเข้าร่วมโครงการในตำแหน่ง <span class="req">*</span></div>
+                    <div class="check-row-inline">
+                        <label class="sq-choice"><input type="radio" name="role" value="ผู้เข้าร่วมงาน" checked required onchange="onRoleOrUnivChange()"><span>ผู้เข้าร่วมงาน</span></label>
+                        <label class="sq-choice"><input type="radio" name="role" value="ผู้ปฏิบัติงาน" onchange="onRoleOrUnivChange()"><span>ผู้ปฏิบัติงาน (Staff)</span></label>
+                    </div>
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- BLACK BAR 2: ส่วนที่ 2 ผลการเรียนรู้ เจตคติ และศักยภาพ      -->
+                <!-- ========================================================= -->
+                <div class="black-section-bar">
+                    <span id="sec2-bar-title">ส่วนที่ 2 ผลการเรียนรู้ เจตคติ ความตระหนักรู้ และการพัฒนาศักยภาพ (ผู้เข้าร่วมงาน)</span>
+                </div>
+
+                <!-- 2.1 การเสริมสร้างความสัมพันธ์อันดี -->
+                <div class="q-block">
+                    <div class="q-title">2.1 หลังจากการเข้าร่วมโครงการ ทำให้ท่านได้เสริมสร้างความสัมพันธ์อันดีระหว่างนิสิตนักศึกษาในโครงการมากน้อยเพียงใด <span class="req">*</span></div>
+                    <div class="check-col-vertical">
+                        <label class="sq-choice"><input type="radio" name="relationship" value="5" required><span><strong>ระดับ 5 :</strong> ฉัน “รู้สึกสนิทสนม” และมีความสัมพันธ์ที่แน่นแฟ้นกับเพื่อน ๆ นิสิตนักศึกษาในโครงการ</span></label>
+                        <label class="sq-choice"><input type="radio" name="relationship" value="4"><span><strong>ระดับ 4 :</strong> ฉันได้ “เปิดใจ” และทำความรู้จักกับเพื่อน ๆ นิสิตนักศึกษาในโครงการ</span></label>
+                        <label class="sq-choice"><input type="radio" name="relationship" value="3"><span><strong>ระดับ 3 :</strong> ฉันได้ "พูดคุยและทำความรู้จัก” กับเพื่อน ๆ นิสิตนักศึกษาในโครงการ</span></label>
+                        <label class="sq-choice"><input type="radio" name="relationship" value="2"><span><strong>ระดับ 2 :</strong> ฉัน "ลังเล" ที่จะพูดคุยและทำความรู้จักกับเพื่อน ๆ นิสิตนักศึกษาในโครงการ</span></label>
+                        <label class="sq-choice"><input type="radio" name="relationship" value="1"><span><strong>ระดับ 1 :</strong> ฉัน "หลีกเลี่ยง" การพูดคุยหรือทำความรู้จักกับเพื่อน ๆ นิสิตนักศึกษาในโครงการ</span></label>
+                    </div>
+                </div>
+
+                <!-- 2.2 ตารางผลการเรียนรู้ เจตคติ และความตระหนักรู้ (ไม่แสดงรหัสให้ผู้ประเมินเห็น) -->
+                <div class="q-block">
+                    <div class="q-title">2.2 ผลการเรียนรู้ เจตคติ และความตระหนักรู้ตามวัตถุประสงค์โครงการ <span class="req">*</span></div>
+                    <div class="instruction-note">
+                        <strong>คำชี้แจง:</strong> โปรดประเมินระดับความรู้ความเข้าใจ เจตคติ และความตระหนักรู้ของท่านในแต่ละประเด็น โดยเปรียบเทียบระหว่าง "ก่อนเข้าร่วมกิจกรรม" และ "หลังเข้าร่วมกิจกรรม" โดยทำเครื่องหมาย ✓ ลงในช่องตัวเลขที่ตรงกับระดับการรับรู้ของท่านมากที่สุด<br>
+                        <strong>เกณฑ์การให้คะแนน:</strong> 5 = มากที่สุด/เห็นด้วยอย่างยิ่ง &nbsp;|&nbsp; 4 = มาก/เห็นด้วย &nbsp;|&nbsp; 3 = ปานกลาง/ไม่แน่ใจ &nbsp;|&nbsp; 2 = น้อย/ไม่เห็นด้วย &nbsp;|&nbsp; 1 = น้อยที่สุด/ไม่เห็นด้วยอย่างยิ่ง
+                    </div>
+                    <div class="table-scroll">
+                        <table class="doc-table mobile-form-table">
+                            <thead>
+                                <tr>
+                                    <th class="left" colspan="2">ข้อคำถาม</th>
+                                    <th class="num-cell">1</th>
+                                    <th class="num-cell">2</th>
+                                    <th class="num-cell">3</th>
+                                    <th class="num-cell">4</th>
+                                    <th class="num-cell">5</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-prepost"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 2.3 การพัฒนาศักยภาพ (ไม่แสดงรหัสให้ผู้ประเมินเห็น) -->
+                <div class="q-block">
+                    <div class="q-title" id="sec2-comp-title">2.3 การพัฒนาศักยภาพของผู้เข้าร่วมงาน <span class="req">*</span></div>
+                    <div class="instruction-note">
+                        การเข้าร่วมโครงการสองเม็ดสัมพันธ์ ปีการศึกษา 2569 ช่วยให้ท่านพัฒนาทักษะในด้านต่าง ๆ ต่อไปนี้ในระดับใด (ประเมินตามจริง)<br>
+                        <strong>5 = เชี่ยวชาญ</strong> (ปฏิบัติได้ดีเยี่ยมเป็นธรรมชาติ สอนผู้อื่นได้) &nbsp;|&nbsp; <strong>4 = ทำได้ดี</strong> (ถูกต้องแม่นยำ แก้ปัญหาเฉพาะหน้าได้เอง) &nbsp;|&nbsp; <strong>3 = ทำได้ตามมาตรฐาน</strong> &nbsp;|&nbsp; <strong>2 = ทำได้บ้าง</strong> &nbsp;|&nbsp; <strong>1 = ทำไม่ได้เลย</strong>
+                    </div>
+                    <div class="table-scroll">
+                        <table class="doc-table mobile-form-table">
+                            <thead>
+                                <tr>
+                                    <th class="left">รายการทักษะและศักยภาพ</th>
+                                    <th class="num-cell">5</th>
+                                    <th class="num-cell">4</th>
+                                    <th class="num-cell">3</th>
+                                    <th class="num-cell">2</th>
+                                    <th class="num-cell">1</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-comp"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- BLACK BAR 3: ส่วนที่ 3 ความเหมาะสมของการเดินทาง อาหาร สถานที่ฯ -->
+                <!-- ========================================================= -->
+                <div class="black-section-bar">
+                    <span>ส่วนที่ 3 การประเมินความคิดเห็นด้านความเหมาะสมของการเดินทาง อาหาร สถานที่ของกิจกรรม และระยะเวลา</span>
+                </div>
+                <div class="instruction-note">
+                    <strong>เกณฑ์การให้คะแนน (ข้อ 3.1 – 3.3):</strong> 5 = เหมาะสมมากที่สุด &nbsp;|&nbsp; 4 = เหมาะสม &nbsp;|&nbsp; 3 = พอใช้ได้ &nbsp;|&nbsp; 2 = ควรปรับปรุง &nbsp;|&nbsp; 1 = ควรปรับปรุงอย่างยิ่ง
+                </div>
+
+                <!-- 3.1 การเดินทาง -->
+                <div class="q-block">
+                    <div class="q-title">3.1 การเดินทางไปยังสถานที่ที่ใช้ในการจัดกิจกรรม <span class="req">*</span></div>
+                    <div class="table-scroll">
+                        <table class="doc-table mobile-form-table">
+                            <thead>
+                                <tr>
+                                    <th class="left">รายการประเมินด้านการเดินทาง</th>
+                                    <th class="num-cell">5</th><th class="num-cell">4</th><th class="num-cell">3</th><th class="num-cell">2</th><th class="num-cell">1</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-travel"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 3.2 อาหารและเครื่องดื่ม -->
+                <div class="q-block">
+                    <div class="q-title">3.2 อาหาร และเครื่องดื่ม <span class="req">*</span></div>
+                    <div class="table-scroll">
+                        <table class="doc-table mobile-form-table">
+                            <thead>
+                                <tr>
+                                    <th class="left">รายการประเมินด้านอาหารและเครื่องดื่ม</th>
+                                    <th class="num-cell">5</th><th class="num-cell">4</th><th class="num-cell">3</th><th class="num-cell">2</th><th class="num-cell">1</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-food"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 3.3 สถานที่จัดกิจกรรม -->
+                <div class="q-block">
+                    <div class="q-title">3.3 สถานที่ที่ใช้การจัดกิจกรรม <span class="req">*</span></div>
+                    <div class="table-scroll">
+                        <table class="doc-table mobile-form-table">
+                            <thead>
+                                <tr>
+                                    <th class="left">รายการประเมินด้านสถานที่จัดกิจกรรม</th>
+                                    <th class="num-cell">5</th><th class="num-cell">4</th><th class="num-cell">3</th><th class="num-cell">2</th><th class="num-cell">1</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-venue"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 3.4 ระยะเวลาแต่ละช่วง -->
+                <div class="q-block">
+                    <div class="q-title">3.4 ท่านคิดว่าระยะเวลาในการจัดกิจกรรมแต่ละช่วงมีความเหมาะสมมากน้อยเพียงใด <span class="req">*</span></div>
+                    <div class="table-scroll">
+                        <table class="doc-table mobile-form-table mobile-dur-table">
+                            <thead>
+                                <tr>
+                                    <th class="left">ช่วงกิจกรรม</th>
+                                    <th colspan="4">ระดับความเหมาะสมของระยะเวลา</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-duration"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ข้อเสนอแนะเพิ่มเติมส่วนที่ 3 -->
+                <div class="q-block">
+                    <div class="q-title">ข้อเสนอแนะเพิ่มเติมด้านความเหมาะสมของการเดินทาง อาหาร สถานที่ของกิจกรรม และระยะเวลา</div>
+                    <textarea id="part3Suggestion" name="part3Suggestion" rows="2" class="minimal-textarea" placeholder="ระบุข้อเสนอแนะเพิ่มเติมในส่วนที่ 3 (ถ้ามี)..."></textarea>
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- BLACK BAR 3.5: ส่วนที่ 3.5 กิจกรรมการจัดงาน (แยกพาร์ทชัดเจน) -->
+                <!-- ========================================================= -->
+                <div class="black-section-bar">
+                    <span>ส่วนที่ 3.5 กิจกรรมการจัดงาน</span>
+                </div>
+                <div class="instruction-note">
+                    <strong>คำชี้แจง:</strong> โปรดทำเครื่องหมาย ✓ ลงในช่องตัวเลขที่ตรงกับระดับความพึงพอใจของท่านมากที่สุด<br>
+                    <strong>เกณฑ์การให้คะแนน:</strong> 5 = มากที่สุด &nbsp;|&nbsp; 4 = มาก &nbsp;|&nbsp; 3 = ปานกลาง &nbsp;|&nbsp; 2 = น้อย &nbsp;|&nbsp; 1 = น้อยที่สุด
+                </div>
+
+                <div class="q-block">
+                    <div class="table-scroll">
+                        <table class="doc-table mobile-form-table">
+                            <thead>
+                                <tr>
+                                    <th rowspan="2" class="left">ข้อคำถาม</th>
+                                    <th colspan="5">ระดับความพึงพอใจ</th>
+                                </tr>
+                                <tr>
+                                    <th class="num-cell">1</th>
+                                    <th class="num-cell">2</th>
+                                    <th class="num-cell">3</th>
+                                    <th class="num-cell">4</th>
+                                    <th class="num-cell">5</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-event"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- BLACK BAR 4: ส่วนที่ 4 ภาพรวมของกิจกรรม และข้อคิดเห็นเพิ่มเติม -->
+                <!-- ========================================================= -->
+                <div class="black-section-bar">
+                    <span>ส่วนที่ 4 การประเมินความคิดเห็นโดยภาพรวมของกิจกรรม และข้อคิดเห็นเพิ่มเติม</span>
+                </div>
+
+                <!-- 4.1 ภาพรวม -->
+                <div class="q-block">
+                    <div class="q-title">1. ท่านคิดว่าการจัดโครงการสองเม็ดสัมพันธ์ ปีการศึกษา 2569 โดยภาพรวมแล้วมีความพึงพอใจมากน้อยเพียงใด <span class="req">*</span></div>
+                    <div class="check-col-vertical">
+                        <label class="sq-choice"><input type="radio" name="overallSatisfaction" value="5" required><span>พึงพอใจมากที่สุด (5)</span></label>
+                        <label class="sq-choice"><input type="radio" name="overallSatisfaction" value="4"><span>พึงพอใจมาก (4)</span></label>
+                        <label class="sq-choice"><input type="radio" name="overallSatisfaction" value="3"><span>พึงพอใจปานกลาง (3)</span></label>
+                        <label class="sq-choice"><input type="radio" name="overallSatisfaction" value="2"><span>ไม่ค่อยพึงพอใจ (2)</span></label>
+                        <label class="sq-choice"><input type="radio" name="overallSatisfaction" value="1"><span>ไม่พึงพอใจเลย (1)</span></label>
+                    </div>
+                </div>
+
+                <!-- 4.2 ควรจัดต่อหรือไม่ -->
+                <div class="q-block">
+                    <div class="q-title">2. จากการเข้าร่วมโครงการสองเม็ดสัมพันธ์ ปีการศึกษา 2569 ท่านคิดว่าควรจัดกิจกรรมนี้ต่อไปหรือไม่ <span class="req">*</span></div>
+                    <div class="check-row-inline">
+                        <label class="sq-choice"><input type="radio" name="continueProject" value="ควรจัด" required><span>ควรจัด</span></label>
+                        <label class="sq-choice"><input type="radio" name="continueProject" value="ไม่ควรจัด"><span>ไม่ควรจัด</span></label>
+                        <label class="sq-choice"><input type="radio" name="continueProject" value="จัดหรือไม่จัดก็ได้"><span>จัดหรือไม่จัดก็ได้</span></label>
+                    </div>
+                </div>
+
+                <!-- 4.3 ต้องการเปลี่ยนแปลงรูปแบบหรือไม่ -->
+                <div class="q-block">
+                    <div class="q-title">3. หากในปีการศึกษาหน้ามีการจัดโครงการสองเม็ดสัมพันธ์ ท่านต้องการที่จะเปลี่ยนแปลงรูปแบบกิจกรรมหรือไม่ <span class="req">*</span></div>
+                    <div class="check-col-vertical">
+                        <label class="sq-choice"><input type="radio" name="changeFormat" value="ไม่ต้องการเปลี่ยนแปลง" required><span>ไม่ต้องการเปลี่ยนแปลง</span></label>
+                        <label class="sq-choice"><input type="radio" name="changeFormat" value="ต้องการเปลี่ยนแปลง"><span>ต้องการเปลี่ยนแปลง (หากมีโปรดระบุในข้อเสนอแนะ)</span></label>
+                    </div>
+                </div>
+
+                <!-- 4.4 คำถามปลายเปิด 3 ข้อ -->
+                <div style="font-weight:700; margin: 18px 0 10px; border-bottom: 1px solid var(--line); padding-bottom: 4px;">
+                    ข้อคิดเห็นและข้อเสนอแนะเพิ่มเติม
+                </div>
+                <div id="container-openended"></div>
+
+                <!-- ========================================================= -->
+                <!-- BLACK BAR 5: ส่วนที่ 5 CUDSON Competency (เฉพาะนิสิตจุฬาฯ)   -->
+                <!-- ========================================================= -->
+                <div id="sec5-cudson-wrapper" class="hidden">
+                    <div class="black-section-bar">
+                        <span id="sec5-bar-title">ส่วนที่ 5 แบบประเมินความพึงพอใจ และการพัฒนา CUDSON Competency สำหรับนิสิตผู้ร่วมงาน</span>
+                    </div>
+                    <div class="instruction-note">
+                        ใช้สำหรับเป็นข้อมูลเพื่อประกอบการประเมินความพึงพอใจ และการพัฒนา CUDSON Competency (เฉพาะนิสิตคณะเภสัชศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย)
+                    </div>
+
+                    <div class="cudson-minimal-box">
+                        <strong id="cudson-box-title">แบบประเมินความพึงพอใจของผู้เข้าร่วมกิจกรรม (CUDSON)</strong>
+                        <a id="cudson-anchor" href="https://cudson.chula.ac.th/#/activity/survey/3457?role=applicant" target="_blank" rel="noopener noreferrer" class="url-text">
+                            https://cudson.chula.ac.th/#/activity/survey/3457?role=applicant
+                        </a>
+                        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                            <a id="cudson-btn-open" href="https://cudson.chula.ac.th/#/activity/survey/3457?role=applicant" target="_blank" rel="noopener noreferrer" class="btn btn-black btn-sm">เปิดลิงก์ทำแบบประเมิน CUDSON</a>
+                            <button type="button" class="btn btn-sm" onclick="copyCudsonLink()">คัดลอกลิงก์</button>
+                        </div>
+                    </div>
+
+                    <div class="q-block">
+                        <div class="q-title">ท่านได้ทำแบบประเมินความพึงพอใจ และการพัฒนา CUDSON Competency แล้วหรือไม่ <span class="req">*</span></div>
+                        <div class="check-col-vertical">
+                            <label class="sq-choice">
+                                <input type="checkbox" id="cudsonCompleted" name="cudsonCompleted">
+                                <span id="cudson-check-label">ฉันได้ทำแบบประเมินแล้ว</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Footer -->
+                <div style="margin-top: 28px; padding-top: 18px; border-top: 1.5px solid var(--ink); display: flex; flex-wrap:wrap; justify-content: flex-end; gap: 10px;">
+                    <button type="button" class="btn" onclick="resetForm()">ล้างข้อมูลทั้งหมด</button>
+                    <button type="submit" id="btn-submit-form" class="btn btn-black" style="padding: 11px 28px; font-size: 0.95rem;">ส่งแบบประเมินผลโครงการ</button>
+                </div>
+
+            </form>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- TAB 2: QUESTION & LINK BUILDER                                    -->
+        <!-- ================================================================= -->
+        <section id="view-builder" class="hidden">
+            <div class="panel-box">
+                <div class="black-section-bar first" style="margin-top:0;">
+                    <span>จัดการข้อคำถามและลิงก์แบบประเมิน (ซิงค์ขึ้น Cloud ทันที)</span>
+                </div>
+                <p style="font-size:0.88rem; color:var(--ink-soft); margin-bottom:14px;">
+                    แก้ไขข้อความคำถามหรือเพิ่มข้อคำถามใหม่ได้ทันที ระบบจะบันทึกลง Cloud เพื่อให้ผู้เปิดลิงก์ (?mode=form) ทุกคนเห็นคำถามอัปเดตล่าสุดทันที
+                </p>
+
+                <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px; padding-bottom:14px; border-bottom:1px solid var(--line);">
+                    <button type="button" class="btn btn-black btn-sm" onclick="copyParticipantLink()">คัดลอกลิงก์แบบประเมินล่าสุด (?mode=form)</button>
+                    <button type="button" class="btn btn-sm" onclick="resetSchemaDefault()">คืนค่าคำถามเริ่มต้นทั้งหมด</button>
+                </div>
+
+                <!-- Add New Question -->
+                <div style="border:1px solid var(--ink); background:var(--fill-subtle); padding:14px; margin-bottom:20px;">
+                    <div style="font-weight:700; margin-bottom:8px;">+ เพิ่มข้อคำถามใหม่</div>
+                    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:8px;">
+                        <select id="add-q-cat" class="minimal-select">
+                            <option value="part2PrePost">ส่วนที่ 2.2: ผลการเรียนรู้/เจตคติ (ก่อน-หลัง)</option>
+                            <option value="compParticipant">ส่วนที่ 2.3: การพัฒนาศักยภาพ (ผู้เข้าร่วมงาน)</option>
+                            <option value="compStaff">ส่วนที่ 2.3: การพัฒนาศักยภาพ (ผู้ปฏิบัติงาน)</option>
+                            <option value="logisticsTravel">ส่วนที่ 3.1: การเดินทาง</option>
+                            <option value="logisticsFood">ส่วนที่ 3.2: อาหารและเครื่องดื่ม</option>
+                            <option value="logisticsVenue">ส่วนที่ 3.3: สถานที่จัดกิจกรรม</option>
+                            <option value="durationItems">ส่วนที่ 3.4: ระยะเวลาช่วงกิจกรรม</option>
+                            <option value="eventItems">ส่วนที่ 3.5: กิจกรรมการจัดงาน (Act/Env/O)</option>
+                            <option value="openEndedItems">ส่วนที่ 4: คำถามปลายเปิดเพิ่มเติม</option>
+                        </select>
+                        <input type="text" id="add-q-text" class="minimal-input" style="grid-column: span 2;" placeholder="พิมพ์ข้อความคำถามใหม่...">
+                        <button type="button" class="btn btn-black" onclick="addQuestionItem()">เพิ่มคำถาม</button>
+                    </div>
+                </div>
+
+                <!-- CUDSON URLs -->
+                <div style="border:1px solid var(--line); padding:14px; margin-bottom:20px;">
+                    <div style="font-weight:700; margin-bottom:8px;">ตั้งค่าลิงก์แบบประเมิน CUDSON Competency (ส่วนที่ 5)</div>
+                    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:10px;">
+                        <div>
+                            <small style="display:block; color:var(--ink-muted); margin-bottom:3px;">ลิงก์สำหรับผู้เข้าร่วมกิจกรรม (role=applicant)</small>
+                            <input type="url" id="cfg-cudson-app" class="minimal-input" onchange="saveCudsonUrls()">
+                        </div>
+                        <div>
+                            <small style="display:block; color:var(--ink-muted); margin-bottom:3px;">ลิงก์สำหรับผู้ปฏิบัติงาน (role=staff)</small>
+                            <input type="url" id="cfg-cudson-staff" class="minimal-input" onchange="saveCudsonUrls()">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="builder-list-container"></div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- TAB 3: ANALYTICS DASHBOARD (SPLIT 2 REPORTS FOR EXPORT)           -->
+        <!-- ================================================================= -->
+        <section id="view-dashboard" class="hidden">
+            <div class="panel-box">
+                <div class="black-section-bar first" style="margin-top:0;">
+                    <span>แดชบอร์ดสรุปผลการประเมินละเอียด (เลือกชุดรายงานสำหรับส่งออก 2 ที่)</span>
+                </div>
+
+                <!-- Report Switcher (2 Reports) -->
+                <div class="report-switch-bar">
+                    <button type="button" id="rmode-pdf" class="report-mode-btn active" onclick="switchReportMode('pdf')">
+                        <div><strong>รายงานชุดที่ 1: ฉบับเล่มแบบประเมินต้นฉบับ (PDF)</strong></div>
+                        <div class="rm-sub">ส่วนที่ 1 ข้อมูลทั่วไป • ส่วนที่ 2 (K1–At4) • ส่วนที่ 3.5 (Act1–O1) • ส่วนที่ 4 ข้อเสนอแนะ</div>
+                    </button>
+                    <button type="button" id="rmode-gform" class="report-mode-btn" onclick="switchReportMode('gform')">
+                        <div><strong>รายงานชุดที่ 2: ฉบับ Google Form & ข้อมูลเพิ่มเติม</strong></div>
+                        <div class="rm-sub">ความสัมพันธ์อันดี • ทักษะ Competency แยกบทบาท • การเดินทาง/อาหาร/สถานที่/เวลา • CUDSON</div>
+                    </button>
+                </div>
+
+                <!-- Export Action Bar matching Selected Report -->
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:14px; padding:10px 12px; background:var(--fill-subtle); border:1px solid var(--ink);">
+                    <div style="font-size:0.84rem;">
+                        ชุดรายงานที่เลือก: <strong id="active-report-label">รายงานชุดที่ 1: ฉบับเล่มแบบประเมินต้นฉบับ (PDF)</strong>
+                    </div>
+                    <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                        <button type="button" class="btn btn-black btn-sm" onclick="exportActiveReportExcel()">ส่งออก Excel ชุดรายงานนี้ (.xls)</button>
+                        <button type="button" class="btn btn-sm" onclick="exportActiveReportCSV()">ส่งออก CSV ชุดรายงานนี้ (.csv)</button>
+                    </div>
+                </div>
+
+                <div class="filter-grid" style="margin-bottom:12px;">
+                    <div>
+                        <small style="font-weight:600; display:block; margin-bottom:3px;">ตำแหน่ง</small>
+                        <select id="f-role" class="minimal-select" onchange="renderDashboard()">
+                            <option value="ALL">ทั้งหมด (ผู้เข้าร่วม + ผู้ปฏิบัติงาน)</option>
+                            <option value="ผู้เข้าร่วมงาน">ผู้เข้าร่วมงาน</option>
+                            <option value="ผู้ปฏิบัติงาน">ผู้ปฏิบัติงาน (Staff)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <small style="font-weight:600; display:block; margin-bottom:3px;">สถาบันการศึกษา</small>
+                        <select id="f-univ" class="minimal-select" onchange="renderDashboard()">
+                            <option value="ALL">ทุกสถาบัน (CU + MU)</option>
+                            <option value="CU">จุฬาลงกรณ์มหาวิทยาลัย (CU)</option>
+                            <option value="MU">มหาวิทยาลัยมหิดล (MU)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <small style="font-weight:600; display:block; margin-bottom:3px;">สาขาวิชา</small>
+                        <select id="f-major" class="minimal-select" onchange="renderDashboard()">
+                            <option value="ALL">ทุกสาขาวิชา</option>
+                            <option value="เภสัชกรรมอุตสาหการ">เภสัชกรรมอุตสาหการ</option>
+                            <option value="การบริบาลทางเภสัชกรรม">การบริบาลทางเภสัชกรรม</option>
+                            <option value="ยังไม่เลือกสาขาวิชาชีพ">ยังไม่เลือกสาขาวิชาชีพ (MU ปี 1-4)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <small style="font-weight:600; display:block; margin-bottom:3px;">เพศ</small>
+                        <select id="f-gender" class="minimal-select" onchange="renderDashboard()">
+                            <option value="ALL">ทุกเพศ</option>
+                            <option value="ชาย">ชาย</option>
+                            <option value="หญิง">หญิง</option>
+                            <option value="ไม่ระบุ / อื่น ๆ">ไม่ระบุ / อื่น ๆ</option>
+                        </select>
+                    </div>
+                    <div>
+                        <small style="font-weight:600; display:block; margin-bottom:3px;">ประสบการณ์เดิม</small>
+                        <select id="f-exp" class="minimal-select" onchange="renderDashboard()">
+                            <option value="ALL">ทุกระดับประสบการณ์</option>
+                            <option value="ไม่เคยเรียน">ไม่เคยเรียน/เข้าร่วมมาก่อน</option>
+                            <option value="เคยได้รับความรู้เบื้องต้น">เคยได้รับความรู้เบื้องต้น</option>
+                            <option value="เคยเข้าร่วมโครงการ">เคยเข้าร่วมโครงการ/ค่ายโดยตรง</option>
+                        </select>
+                    </div>
+                    <div>
+                        <small style="font-weight:700; display:block; margin-bottom:3px;">แยกกลุ่มเปรียบเทียบ (Group By)</small>
+                        <select id="f-groupby" class="minimal-select" style="background:var(--fill-subtle); font-weight:600;" onchange="renderDashboard()">
+                            <option value="NONE">ไม่แยกกลุ่ม (แสดงภาพรวม)</option>
+                            <option value="role">แยกตามตำแหน่ง (ผู้เข้าร่วม vs สตาฟ)</option>
+                            <option value="university">แยกตามสถาบัน (CU vs MU)</option>
+                            <option value="major">แยกตามสาขาวิชา</option>
+                            <option value="year">แยกตามชั้นปี (ปี 1 – ปี 6)</option>
+                            <option value="experience">แยกตามประสบการณ์เดิม</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; padding-top:10px; border-top:1px solid var(--line);">
+                    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                        <small style="font-weight:600;">กรองชั้นปี:</small>
+                        <div id="f-years" style="display:flex; gap:4px; flex-wrap:wrap;">
+                            <button type="button" class="year-pill-btn active" data-y="ปีที่ 1" onclick="toggleYearPill(this)">ปี 1</button>
+                            <button type="button" class="year-pill-btn active" data-y="ปีที่ 2" onclick="toggleYearPill(this)">ปี 2</button>
+                            <button type="button" class="year-pill-btn active" data-y="ปีที่ 3" onclick="toggleYearPill(this)">ปี 3</button>
+                            <button type="button" class="year-pill-btn active" data-y="ปีที่ 4" onclick="toggleYearPill(this)">ปี 4</button>
+                            <button type="button" class="year-pill-btn active" data-y="ปีที่ 5" onclick="toggleYearPill(this)">ปี 5</button>
+                            <button type="button" class="year-pill-btn active" data-y="ปีที่ 6" onclick="toggleYearPill(this)">ปี 6</button>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-sm" onclick="resetFilters()">รีเซ็ตตัวกรองทั้งหมด</button>
+                </div>
+            </div>
+
+            <!-- KPIs -->
+            <div id="dash-kpis" class="kpi-grid"></div>
+
+            <!-- Group By Card -->
+            <div id="dash-group-panel" class="panel-box hidden">
+                <div class="black-section-bar first" style="margin-top:0;"><span id="dash-group-title">เปรียบเทียบผลแยกตามกลุ่ม</span></div>
+                <div id="dash-group-body"></div>
+            </div>
+
+            <!-- REPORT 1 VIEW: ORIGINAL PDF REPORT -->
+            <div id="dash-report-pdf">
+                <div class="panel-box">
+                    <div class="black-section-bar first" style="margin-top:0;"><span>ส่วนที่ 1 ข้อมูลทั่วไปของผู้ตอบแบบสอบถาม (ตามตัวกรองที่เลือก)</span></div>
+                    <div id="dash-demo-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:12px;"></div>
+                </div>
+
+                <div class="panel-box">
+                    <div class="black-section-bar first" style="margin-top:0;"><span>ส่วนที่ 2 ผลการเรียนรู้ เจตคติ และความตระหนักรู้ (คลิกที่ชื่อรายการเพื่อดูข้อความเต็ม)</span></div>
+                    <div class="table-scroll" style="margin-bottom:0;">
+                        <table class="doc-table" id="tbl-stat-prepost"></table>
+                    </div>
+                </div>
+
+                <div class="panel-box">
+                    <div class="black-section-bar first" style="margin-top:0;"><span>ส่วนที่ 3.5 กิจกรรมการจัดงาน (Act1–Act4, Env1–Env3, O1)</span></div>
+                    <div class="table-scroll" style="margin-bottom:0;">
+                        <table class="doc-table" id="tbl-stat-event"></table>
+                    </div>
+                </div>
+
+                <div class="panel-box">
+                    <div class="black-section-bar first" style="margin-top:0;"><span>ส่วนที่ 4 ข้อคิดเห็นและข้อเสนอแนะเพิ่มเติมทั้งหมด</span></div>
+                    <input type="text" id="dash-comment-q" class="minimal-input" style="margin-bottom:12px;" placeholder="พิมพ์คำค้นหาในความคิดเห็น..." oninput="renderDashComments()">
+                    <div id="dash-comments-box"></div>
+                </div>
+            </div>
+
+            <!-- REPORT 2 VIEW: GOOGLE FORM & EXTRA COMPETENCY/LOGISTICS/CUDSON -->
+            <div id="dash-report-gform" class="hidden">
+                <div class="panel-box">
+                    <div class="black-section-bar first" style="margin-top:0;"><span>ส่วนที่ 2.3 การพัฒนาศักยภาพ (Competency) แยกตามตำแหน่ง</span></div>
+                    <div style="font-weight:700; margin:10px 0 6px;">ก. ชุดทักษะผู้เข้าร่วมงาน (11 ข้อ)</div>
+                    <div class="table-scroll"><table class="doc-table" id="tbl-stat-comp-part"></table></div>
+                    <div style="font-weight:700; margin:14px 0 6px;">ข. ชุดทักษะผู้ปฏิบัติงาน / Staff (18 ข้อ)</div>
+                    <div class="table-scroll" style="margin-bottom:0;"><table class="doc-table" id="tbl-stat-comp-staff"></table></div>
+                </div>
+
+                <div class="panel-box">
+                    <div class="black-section-bar first" style="margin-top:0;"><span>ส่วนที่ 3 ความเหมาะสมของการเดินทาง อาหาร สถานที่ และระยะเวลา</span></div>
+                    <div style="font-weight:700; margin:10px 0 6px;">ก. การเดินทาง อาหาร และสถานที่จัดกิจกรรม</div>
+                    <div class="table-scroll"><table class="doc-table" id="tbl-stat-logistics"></table></div>
+                    <div style="font-weight:700; margin:14px 0 6px;">ข. ความเหมาะสมของระยะเวลาแต่ละช่วงกิจกรรม</div>
+                    <div class="table-scroll" style="margin-bottom:0;"><table class="doc-table" id="tbl-stat-duration"></table></div>
+                </div>
+
+                <div class="panel-box">
+                    <div class="black-section-bar first" style="margin-top:0;"><span>ส่วนที่ 4 ภาพรวมการจัดต่อ/เปลี่ยนรูปแบบ & ส่วนที่ 5 CUDSON Competency</span></div>
+                    <div id="dash-overall-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:14px;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- TAB 4: DETAILED DATABASE & EXCEL / CSV EXPORT                     -->
+        <!-- ================================================================= -->
+        <section id="view-database" class="hidden">
+            <div class="panel-box">
+                <div class="black-section-bar first" style="margin-top:0;">
+                    <span>ฐานข้อมูลคำตอบรายบุคคล Real-time & ส่งออกรายงาน 2 ชุด</span>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+                    <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                        <button type="button" class="btn btn-black" onclick="exportReportExcel('pdf')">ส่งออก Excel ชุดที่ 1: ฉบับเล่ม PDF (.xls)</button>
+                        <button type="button" class="btn btn-black" onclick="exportReportExcel('gform')">ส่งออก Excel ชุดที่ 2: ฉบับ Google Form (.xls)</button>
+                        <button type="button" class="btn" onclick="exportCSV()">ส่งออกข้อมูลรวมทั้งหมด (.csv)</button>
+                    </div>
+                    <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                        <button type="button" class="btn btn-sm" onclick="addMockRows(25)">+ จำลองข้อมูล 25 คน</button>
+                        <button type="button" class="btn btn-sm" onclick="addMockRows(100)">+ จำลองโหลด 100 คน</button>
+                        <button type="button" class="btn btn-sm btn-ghost" onclick="clearDatabase()">ล้างข้อมูลทั้งหมด</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-box">
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+                    <div style="display:flex; gap:6px;">
+                        <button type="button" id="db-mode-summary" class="subtab-btn active" onclick="switchDbMode('summary')">ตารางสรุปรายบุคคล (คลิกดูคำตอบทุกข้อ)</button>
+                        <button type="button" id="db-mode-matrix" class="subtab-btn" onclick="switchDbMode('matrix')">ตาราง Matrix คำตอบทั้งหมด</button>
+                    </div>
+                    <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                        <select id="db-f-role" class="minimal-select" style="width:auto; padding:6px 10px;" onchange="renderDatabase()">
+                            <option value="ALL">ทุกตำแหน่ง</option>
+                            <option value="ผู้เข้าร่วมงาน">ผู้เข้าร่วมงาน</option>
+                            <option value="ผู้ปฏิบัติงาน">ผู้ปฏิบัติงาน</option>
+                        </select>
+                        <select id="db-f-univ" class="minimal-select" style="width:auto; padding:6px 10px;" onchange="renderDatabase()">
+                            <option value="ALL">ทุกสถาบัน</option>
+                            <option value="CU">จุฬาฯ (CU)</option>
+                            <option value="MU">มหิดล (MU)</option>
+                        </select>
+                        <input type="text" id="db-f-search" class="minimal-input" style="width:210px; padding:6px 10px;" placeholder="ค้นหารหัส, สาขา, ข้อความ..." oninput="renderDatabase()">
+                    </div>
+                </div>
+
+                <div style="font-size:0.84rem; color:var(--ink-soft); margin-bottom:10px;">
+                    แสดง <strong id="db-count-show">0</strong> รายการ จากทั้งหมด <strong id="db-count-all">0</strong> รายการ (ซิงค์อัตโนมัติแบบ Real-time)
+                </div>
+
+                <div id="db-wrap-summary" class="table-scroll" style="margin-bottom:0; max-height:580px;">
+                    <table class="doc-table" style="white-space:nowrap;">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th class="left">รหัส / เวลาที่ส่ง</th>
+                                <th>ตำแหน่ง</th>
+                                <th>สถาบัน</th>
+                                <th>ชั้นปี / เพศ</th>
+                                <th class="left">สาขาวิชา</th>
+                                <th>สัมพันธ์</th>
+                                <th>เรียนรู้ (ก่อน→หลัง)</th>
+                                <th>ทักษะ</th>
+                                <th>จัดงาน 3.5</th>
+                                <th>ภาพรวม</th>
+                                <th>CUDSON</th>
+                                <th>ดูคำตอบทุกข้อ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="db-tbody-summary"></tbody>
+                    </table>
+                </div>
+
+                <div id="db-wrap-matrix" class="table-scroll hidden" style="margin-bottom:0; max-height:580px;">
+                    <table class="doc-table" style="white-space:nowrap;">
+                        <thead id="db-thead-matrix"></thead>
+                        <tbody id="db-tbody-matrix"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Participant Mode Minimalist Footer -->
+    <footer id="participant-footer" class="hidden" style="text-align:center; padding:20px 16px 40px; font-size:0.82rem; color:var(--ink-muted);">
+        <div>แบบประเมินผลโครงการค่ายสองเม็ดสัมพันธ์ ปีการศึกษา 2569 (CUxMU Camp 2026)</div>
+        <button type="button" onclick="setParticipantMode(false)" style="background:none; border:none; text-decoration:underline; cursor:pointer; color:var(--ink); margin-top:4px; font-family:inherit;">
+            กลับสู่หน้าผู้ดูแลระบบ (แดชบอร์ด / ฐานข้อมูล)
+        </button>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL: FULL INDIVIDUAL RESPONSE VIEWER                                -->
+    <!-- ===================================================================== -->
+    <div id="detail-modal" class="modal-bg hidden" onclick="if(event.target===this) closeModal()">
+        <div class="modal-card">
+            <div class="modal-top">
+                <div>
+                    <strong id="m-title" style="font-family:'Prompt',sans-serif;">รายละเอียดคำตอบรายบุคคล</strong>
+                    <div id="m-sub" style="font-size:0.8rem; color:#d4d4d8;">-</div>
+                </div>
+                <div style="display:flex; gap:6px;">
+                    <button type="button" id="m-prev" class="btn btn-sm" onclick="navModal(-1)">← ก่อนหน้า</button>
+                    <button type="button" id="m-next" class="btn btn-sm" onclick="navModal(1)">ถัดไป →</button>
+                    <button type="button" class="btn btn-sm" onclick="closeModal()">ปิด ✕</button>
+                </div>
+            </div>
+            <div id="m-body" class="modal-scroll"></div>
+            <div class="modal-bottom">
+                <button type="button" id="m-del" class="btn btn-sm">ลบข้อมูลชุดนี้</button>
+                <button type="button" class="btn btn-black btn-sm" onclick="closeModal()">ปิดหน้าต่าง</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-wrap" class="toast-wrap"></div>
+
+    <!-- ===================================================================== -->
+    <!-- FIREBASE REAL-TIME + HIGH-CONCURRENCY QUEUE + AUTO-SAVE SCRIPT        -->
+    <!-- ===================================================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection, writeBatch } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const KEY_DATA = 'cuxmu2026_mono_data_v2';
+        const KEY_SCHEMA = 'cuxmu2026_mono_schema_v2';
+        const KEY_DRAFT = 'cuxmu2026_form_draft_v2';
+        const KEY_QUEUE = 'cuxmu2026_pending_queue_v2';
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'cuxmu-camp-2026';
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let isCloudReady = false;
+        let isSubmitting = false;
+
+        const DEFAULT_SCHEMA = {
+            cudsonLinks: {
+                applicant: 'https://cudson.chula.ac.th/#/activity/survey/3457?role=applicant',
+                staff: 'https://cudson.chula.ac.th/#/activity/survey/3457?role=staff'
+            },
+            part2PrePost: [
+                { id: 'K1', text: 'ความเข้าใจถึงผลกระทบต่อสิ่งแวดล้อมจากกระบวนการสังเคราะห์ยาทางเคมีกับการสกัดตัวยาจากสมุนไพร', hasPre: true },
+                { id: 'K2', text: 'ความเข้าใจเกี่ยวกับ Carbon Footprint ของผลิตภัณฑ์ยา และความแตกต่างจากรูปแบบยาที่ต่างกัน', hasPre: true },
+                { id: 'K3', text: 'ความเข้าใจเกี่ยวกับระบบบำบัดน้ำเสียรวมถึงการกำจัดผงยาตกค้างก่อนล้างเครื่องจักรเพื่อลดการปนเปื้อนสู่แหล่งน้ำ', hasPre: true },
+                { id: 'K4', text: 'ความเข้าใจเกี่ยวกับผลกระทบสิ่งแวดล้อมจากการจัดเก็บ/ขนส่งยา และการเลือกใช้วัสดุบรรจุภัณฑ์ยา', hasPre: true },
+                { id: 'K5', text: 'ความเข้าใจเกี่ยวกับการกำจัดยาเหลือใช้หรือยาหมดอายุ', hasPre: true },
+                { id: 'K6', text: 'ความเข้าใจกลไกการเกิดเชื้อดื้อยาต้านจุลชีพจากการปนเปื้อนของยาในแหล่งน้ำ เกษตรกรรมและปศุสัตว์', hasPre: true },
+                { id: 'K7', text: 'ความเข้าใจเกี่ยวกับผลกระทบของสารตกค้างทางเภสัชกรรมที่ทำให้สัตว์น้ำกลายพันธุ์หรือระบบสืบพันธุ์ผิดปกติ', hasPre: true },
+                { id: 'Aw1', text: 'ฉันตระหนักว่าความไม่ร่วมมือในการใช้ยาและการสั่งยาเกินความจำเป็นเป็นหนึ่งในสาเหตุของมลพิษต่อสิ่งแวดล้อม', hasPre: true },
+                { id: 'Aw2', text: 'ฉันตระหนักว่าปัญหายาเหลือใช้ในผู้ป่วยโรคเรื้อรัง ทำให้เกิดความสูญเสียทางเศรษฐกิจของประเทศ', hasPre: true },
+                { id: 'Aw3', text: 'ฉันตระหนักถึงอันตรายร้ายแรงที่อาจเกิดกับเด็กเล็กหรือสัตว์เลี้ยงจากการเก็บรักษายาไม่ถูกวิธี', hasPre: true },
+                { id: 'Aw4', text: 'ฉันตระหนักถึงความเสี่ยงและอันตรายจากการนำยาของตนเองไปแบ่งปันหรือแจกจ่ายให้ผู้อื่นใช้', hasPre: true },
+                { id: 'At1', text: 'เภสัชกรมีความรับผิดชอบโดยตรงต่อสุขภาวะของชุมชนและสิ่งแวดล้อม', hasPre: true },
+                { id: 'At2', text: 'การใช้ยาเกินความจำเป็น กักตุนยา และแบ่งปันยาอันตรายให้แก่ผู้อื่น ไม่ส่งผลดีต่อชุมชนและสิ่งแวดล้อม', hasPre: true },
+                { id: 'At3', text: 'ถ้าฉันหรือคนใกล้ชิดมียาเหลือใช้ ฉันจะแนะนำให้คัดแยกยาส่งคืนสู่จุดรับคืนยา ไม่ทิ้งลงถังขยะทั่วไปหรือท่อน้ำทิ้ง', hasPre: true },
+                { id: 'At4', text: 'ฉันจะนำองค์ความรู้ที่ได้ในวันนี้ไปประยุกต์ใช้ในการเรียนและการประกอบวิชาชีพเภสัชกรรมในอนาคต เพื่อลดผลกระทบต่อสิ่งแวดล้อมและลดความสูญเสียทางเศรษฐกิจ', hasPre: false }
+            ],
+            compParticipant: [
+                { id: 'CP1', text: 'ฉันกล้าที่จะสอบถามทวนความเข้าใจ (Re-check) เมื่อได้รับมอบหมายงานที่ไม่ชัดเจน เพื่อป้องกันความผิดพลาด' },
+                { id: 'CP2', text: 'เมื่อเพื่อนร่วมทีมเข้าใจผิด ฉันสามารถอธิบายชี้แจงด้วยเหตุผลโดยไม่ใส่อารมณ์' },
+                { id: 'CP3', text: 'ฉันจัดลำดับความสำคัญของงาน (Prioritize) ได้ว่าอะไรด่วน อะไรสำคัญ อะไรทำทีหลังได้' },
+                { id: 'CP4', text: 'ฉันจัดสรรทรัพยากรบุคคล (Manpower) ในช่วงเวลาพีคๆ ของงานได้อย่างมีประสิทธิภาพ' },
+                { id: 'CP5', text: 'ฉันพยายามหาสาเหตุที่แท้จริง (Root Cause) ของปัญหา มากกว่าแค่แก้ผ้าเอาหน้ารอด' },
+                { id: 'CP6', text: 'ฉันประเมินผลกระทบหลังแก้ปัญหาว่าส่งผลเสียต่อใครหรือไม่' },
+                { id: 'CP7', text: 'ฉันเปิดใจรับฟังข้อมูลใหม่ๆ ที่อาจขัดแย้งกับความเชื่อเดิมของฉัน และพร้อมเปลี่ยนความคิดหากมีเหตุผลเพียงพอ' },
+                { id: 'CP8', text: 'ฉันสอดแทรกความรู้หรือสิ่งที่เป็นประโยชน์ต่อสังคมเข้าไปในกิจกรรมเสมอ' },
+                { id: 'CP9', text: 'ฉันตระหนักถึงบทบาทของนิสิตเภสัชฯ ในการเป็นแบบอย่างที่ดีด้านสุขภาพ' },
+                { id: 'CP10', text: 'ฉันมักจะตั้งคำถามว่า "ทำไม" (Why) เพื่อหาเหตุผลเบื้องลึกของการกระทำหรือปัญหาต่างๆ' },
+                { id: 'CP11', text: 'ฉันพยายามลดขยะหรือใช้ทรัพยากรอย่างรู้คุณค่าในการจัดกิจกรรม (Sustainability)' }
+            ],
+            compStaff: [
+                { id: 'CS1', text: 'ฉันสามารถสรุปประเด็นสำคัญจากการประชุมยาวๆ ให้เหลือใจความสั้นๆ ที่เข้าใจง่ายได้' },
+                { id: 'CS2', text: 'เมื่อต้องพูดในที่สาธารณะหรือนำเสนองาน ฉันสามารถดึงดูดความสนใจผู้ฟังได้ตลอดการนำเสนอ' },
+                { id: 'CS3', text: 'ฉันสามารถอธิบายกฎกติกาหรือขั้นตอนที่ซับซ้อนให้คนที่ไม่เคยทำมาก่อนเข้าใจและทำตามได้ทันที' },
+                { id: 'CS4', text: 'ฉันกล้าที่จะสอบถามทวนความเข้าใจ (Re-check) เมื่อได้รับมอบหมายงานที่ไม่ชัดเจน เพื่อป้องกันความผิดพลาด' },
+                { id: 'CS5', text: 'เมื่อเพื่อนร่วมทีมเข้าใจผิด ฉันสามารถอธิบายชี้แจงด้วยเหตุผลโดยไม่ใส่อารมณ์' },
+                { id: 'CS6', text: 'ฉันสามารถเจรจาต่อรองกับบุคคลภายนอก (เช่น สปอนเซอร์, ร้านค้า) ให้ได้ผลลัพธ์ที่น่าพอใจโดยรักษาความสัมพันธ์ที่ดีไว้ได้' },
+                { id: 'CS7', text: 'ฉันแบ่งงานให้เพื่อนร่วมทีมได้เหมาะสมกับความถนัดและภาระงานของแต่ละคน (Delegation)' },
+                { id: 'CS8', text: 'เมื่อทีมเจอปัญหาหรือทางตัน ฉันสามารถชี้นำแนวทางหรือเสนอทางออกให้ทีมเดินหน้าต่อได้' },
+                { id: 'CS9', text: 'ฉันชอบเสนอไอเดียที่ "แปลกใหม่" หรือแตกต่างจากปีก่อนๆ ในที่ประชุม' },
+                { id: 'CS10', text: 'ฉันกล้าทดลองทำสิ่งใหม่ๆ แม้จะมีความเสี่ยงที่จะล้มเหลว (Risk Taking)' },
+                { id: 'CS11', text: 'ฉันสามารถแยกแยะ "ข้อเท็จจริง" (Fact) ออกจาก "ความรู้สึก" (Feeling) ในการทำงานได้' },
+                { id: 'CS12', text: 'ฉันสามารถเปรียบเทียบข้อดี-ข้อเสีย (Pros & Cons) ของแต่ละทางเลือกได้อย่างเป็นระบบก่อนตัดสินใจ' },
+                { id: 'CS13', text: 'ฉันจัดลำดับความสำคัญของงาน (Prioritize) ได้ว่าอะไรด่วน อะไรสำคัญ อะไรทำทีหลังได้' },
+                { id: 'CS14', text: 'ฉันส่งมอบงานได้ตรงตามกำหนดเวลา (Deadline) อย่างสม่ำเสมอ' },
+                { id: 'CS15', text: 'เมื่อเกิดปัญหา ฉันตั้งสติได้เร็ว ไม่ตื่นตระหนกจนทำอะไรไม่ถูก' },
+                { id: 'CS16', text: 'ฉันพยายามหาสาเหตุที่แท้จริง (Root Cause) ของปัญหา มากกว่าแค่แก้ผ้าเอาหน้ารอด' },
+                { id: 'CS17', text: 'ฉันพยายามลดขยะหรือใช้ทรัพยากรอย่างรู้คุณค่าในการจัดกิจกรรม (Sustainability)' },
+                { id: 'CS18', text: 'ฉันสอดแทรกความรู้หรือสิ่งที่เป็นประโยชน์ต่อสังคมเข้าไปในกิจกรรมเสมอ' }
+            ],
+            logisticsTravel: [
+                { id: 'TR1', text: 'ความสะอาดของยานพาหนะ' },
+                { id: 'TR2', text: 'สิ่งอำนวยความสะดวก' },
+                { id: 'TR3', text: 'ความพึงพอใจโดยรวมต่อการเดินทาง' }
+            ],
+            logisticsFood: [
+                { id: 'FD1', text: 'ความสะอาดของอาหาร และเครื่องดื่ม' },
+                { id: 'FD2', text: 'รสชาติของอาหาร และเครื่องดื่ม' },
+                { id: 'FD3', text: 'ปริมาณของอาหาร และเครื่องดื่ม' },
+                { id: 'FD4', text: 'ความพึงพอใจโดยรวมต่ออาหาร และเครื่องดื่ม' }
+            ],
+            logisticsVenue: [
+                { id: 'VN1', text: 'ความสะอาดของสถานที่' },
+                { id: 'VN2', text: 'ความพร้อมของแสง และเสียงในการทำกิจกรรม' },
+                { id: 'VN3', text: 'ขนาดและความเหมาะสมของสถานที่จัดกิจกรรม' },
+                { id: 'VN4', text: 'จำนวนห้องน้ำเพียงพอต่อผู้เข้าร่วมกิจกรรม' },
+                { id: 'VN5', text: 'ความพึงพอใจโดยรวมต่อสถานที่จัดกิจกรรม' }
+            ],
+            durationItems: [
+                { id: 'DUR1', text: 'พิธีเปิด' },
+                { id: 'DUR2', text: 'กิจกรรมฐาน' },
+                { id: 'DUR3', text: 'กิจกรรมสัมพันธ์ชาวค่าย' },
+                { id: 'DUR4', text: 'รับประทานอาหาร' },
+                { id: 'DUR5', text: 'พิธีปิด' }
+            ],
+            eventItems: [
+                { id: 'Act1', text: 'รูปแบบการจัดกิจกรรมส่งเสริมการคิดวิเคราะห์ และเปิดโอกาสให้ได้ทำความรู้จักและสร้างมิตรภาพที่ดีระหว่างนิสิตจุฬาฯ และนักศึกษามหิดล' },
+                { id: 'Act2', text: 'เนื้อหากิจกรรมการบรรยายในวันแรก และการศึกษาดูงานศูนย์ฝึกปฏิบัติเพื่อความเป็นเลิศด้านผลิตภัณฑ์ยาและสมุนไพร ม.มหิดล' },
+                { id: 'Act3', text: 'เนื้อหากิจกรรมฐานย่อย 6 ฐาน' },
+                { id: 'Act4', text: 'ความเหมาะสมของระยะเวลาที่ใช้ในแต่ละฐาน และกำหนดการโดยรวม' },
+                { id: 'Env1', text: 'ความพร้อมของสถานที่ โสตทัศนูปกรณ์ และสื่อประกอบการเรียนรู้' },
+                { id: 'Env2', text: 'การดูแลอำนวยความสะดวก และการให้คำแนะนำของทีมงาน' },
+                { id: 'Env3', text: 'ความเหมาะสมของอาหารและเครื่องดื่ม' },
+                { id: 'O1', text: 'ความพึงพอใจต่อโครงการนี้ ในภาพรวม' }
+            ],
+            openEndedItems: [
+                { id: 'OE1', text: '1. ประเด็นความรู้หรือกิจกรรมฐานใดในค่ายนี้ ที่ทำให้ท่านเกิด "มุมมองใหม่" หรือ "ความตระหนักรู้" เกี่ยวกับวงจรชีวิตของยามากที่สุด? เพราะเหตุใด?' },
+                { id: 'OE2', text: '2. สิ่งที่ท่านประทับใจมากที่สุดในการเข้าร่วมโครงการค่ายสองเม็ดสัมพันธ์ครั้งนี้:' },
+                { id: 'OE3', text: '3. ข้อเสนอแนะเพื่อการพัฒนาปรับปรุงการจัดโครงการ หรือประเด็นที่อยากให้เพิ่มเติมในครั้งถัดไป:' }
+            ]
+        };
+
+        let schema = JSON.parse(JSON.stringify(DEFAULT_SCHEMA));
+        let responses = [];
+        let activeReportMode = 'pdf';
+        let activeDbMode = 'summary';
+        let currentModalId = null;
+
+        function esc(str) {
+            if (str === null || str === undefined) return '';
+            return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function setCloudPill(online, text) {
+            const dot = document.getElementById('cloud-status-dot');
+            const label = document.getElementById('cloud-status-text');
+            if (dot) dot.classList.toggle('offline', !online);
+            if (label) label.textContent = text;
+        }
+
+        // Generate collision-proof unique Receipt ID for 100+ simultaneous users
+        function generateUniqueReceiptId() {
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            const ss = String(now.getSeconds()).padStart(2, '0');
+            const rand = Math.random().toString(36).substring(2, 6).toUpperCase();
+            return `CUxMU-${hh}${mm}${ss}-${rand}`;
+        }
+
+        // ---------------------------------------------------------------------
+        // INITIALIZE APP & FIREBASE CLOUD REAL-TIME SYNC
+        // ---------------------------------------------------------------------
+        async function initApp() {
+            const params = new URLSearchParams(window.location.search);
+            const mode = params.get('mode');
+            const cfg = params.get('cfg');
+
+            if (cfg) {
+                try {
+                    const parsed = JSON.parse(decodeURIComponent(escape(atob(cfg))));
+                    if (parsed && parsed.part2PrePost) {
+                        schema = { ...JSON.parse(JSON.stringify(DEFAULT_SCHEMA)), ...parsed };
+                        localStorage.setItem(KEY_SCHEMA, JSON.stringify(schema));
+                    }
+                } catch (e) {}
+            } else {
+                try {
+                    const saved = localStorage.getItem(KEY_SCHEMA);
+                    if (saved) schema = { ...JSON.parse(JSON.stringify(DEFAULT_SCHEMA)), ...JSON.parse(saved) };
+                } catch (e) {}
+            }
+
+            try {
+                const savedData = localStorage.getItem(KEY_DATA);
+                if (savedData) responses = JSON.parse(savedData);
+            } catch (e) {}
+
+            renderForm();
+            restoreDraft();
+            onRoleOrUnivChange();
+            updateBadge();
+            updatePendingBanner();
+
+            if (mode === 'form') {
+                setParticipantMode(true, false);
+            }
+
+            // Initialize Firebase Firestore if config exists
+            try {
+                if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                    const firebaseConfig = JSON.parse(__firebase_config);
+                    const app = initializeApp(firebaseConfig);
+                    auth = getAuth(app);
+                    db = getFirestore(app);
+
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+
+                    onAuthStateChanged(auth, (user) => {
+                        currentUser = user;
+                        if (user) {
+                            isCloudReady = true;
+                            setCloudPill(true, 'Cloud Real-time พร้อมใช้งาน');
+                            subscribeCloudData();
+                            flushPendingQueue();
+                        }
+                    });
+                } else {
+                    setCloudPill(false, 'โหมดบันทึกในเครื่อง (Offline Ready)');
+                    if (!responses.length) {
+                        responses = generateMock(24);
+                        saveLocalData();
+                    }
+                }
+            } catch (err) {
+                console.warn('Cloud fallback mode:', err);
+                setCloudPill(false, 'สำรองข้อมูลในเครื่อง (Auto-Queue)');
+                if (!responses.length) {
+                    responses = generateMock(24);
+                    saveLocalData();
+                }
+            }
+
+            window.addEventListener('online', () => {
+                if (isCloudReady) flushPendingQueue();
+            });
+        }
+
+        function subscribeCloudData() {
+            if (!db || !currentUser) return;
+
+            // 1. Listen to Shared Question Schema Config
+            const cfgRef = doc(db, 'artifacts', appId, 'public', 'data', 'cuxmu_2026_config', 'main');
+            onSnapshot(cfgRef, (snap) => {
+                if (snap.exists() && snap.data()?.schema) {
+                    schema = { ...JSON.parse(JSON.stringify(DEFAULT_SCHEMA)), ...snap.data().schema };
+                    localStorage.setItem(KEY_SCHEMA, JSON.stringify(schema));
+                    const currentValues = captureFormRaw();
+                    renderForm();
+                    applyFormRaw(currentValues);
+                    onRoleOrUnivChange();
+                    if (!document.getElementById('view-builder').classList.contains('hidden')) renderBuilder();
+                }
+            }, (err) => console.warn('Config listener:', err));
+
+            // 2. Listen to All Evaluation Responses in Real-time (100+ concurrent safe)
+            const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'cuxmu_2026_responses');
+            onSnapshot(colRef, (snapshot) => {
+                const cloudList = [];
+                snapshot.forEach(d => {
+                    cloudList.push(d.data());
+                });
+                cloudList.sort((a, b) => (b.timestamp || '').localeCompare(a.timestamp || ''));
+                responses = cloudList;
+                saveLocalData();
+                setCloudPill(true, `Cloud ซิงค์แล้ว (${responses.length} ชุด)`);
+
+                if (!document.getElementById('view-dashboard').classList.contains('hidden')) renderDashboard();
+                if (!document.getElementById('view-database').classList.contains('hidden')) renderDatabase();
+            }, (err) => {
+                console.warn('Responses listener:', err);
+                setCloudPill(false, 'กำลังใช้ข้อมูลสำรองในเครื่อง');
+            });
+        }
+
+        async function saveSchema() {
+            try { localStorage.setItem(KEY_SCHEMA, JSON.stringify(schema)); } catch (e) {}
+            if (db && currentUser) {
+                try {
+                    const cfgRef = doc(db, 'artifacts', appId, 'public', 'data', 'cuxmu_2026_config', 'main');
+                    await setDoc(cfgRef, { schema, updatedAt: new Date().toISOString() }, { merge: true });
+                } catch (e) {
+                    console.warn('Schema sync error:', e);
+                }
+            }
+        }
+
+        function saveLocalData() {
+            try { localStorage.setItem(KEY_DATA, JSON.stringify(responses)); } catch (e) {}
+            updateBadge();
+        }
+
+        function updateBadge() {
+            const el = document.getElementById('db-badge');
+            if (el) el.textContent = responses.length;
+        }
+
+        // ---------------------------------------------------------------------
+        // AUTO-SAVE DRAFT & OFFLINE RETRY QUEUE (ZERO DATA LOSS)
+        // ---------------------------------------------------------------------
+        function captureFormRaw() {
+            const form = document.getElementById('eval-form');
+            if (!form) return {};
+            const out = {};
+            form.querySelectorAll('input[type="radio"]:checked').forEach(el => {
+                out[el.name] = el.value;
+            });
+            form.querySelectorAll('input[type="checkbox"]').forEach(el => {
+                out[el.name] = el.checked;
+            });
+            form.querySelectorAll('textarea').forEach(el => {
+                out[el.name] = el.value;
+            });
+            return out;
+        }
+
+        function applyFormRaw(data) {
+            if (!data) return;
+            const form = document.getElementById('eval-form');
+            if (!form) return;
+            Object.keys(data).forEach(name => {
+                const val = data[name];
+                if (typeof val === 'boolean') {
+                    const cb = form.querySelector(`input[type="checkbox"][name="${name}"]`);
+                    if (cb) cb.checked = val;
+                } else {
+                    const rad = form.querySelector(`input[type="radio"][name="${name}"][value="${CSS.escape(String(val))}"]`);
+                    if (rad) rad.checked = true;
+                    const ta = form.querySelector(`textarea[name="${name}"]`);
+                    if (ta) ta.value = val;
+                }
+            });
+        }
+
+        function saveDraft() {
+            try {
+                const raw = captureFormRaw();
+                if (Object.keys(raw).length > 0) {
+                    localStorage.setItem(KEY_DRAFT, JSON.stringify(raw));
+                    const line = document.getElementById('draft-status-line');
+                    if (line) line.textContent = `บันทึกแบบร่างอัตโนมัติล่าสุดเมื่อ ${new Date().toLocaleTimeString('th-TH')} (หากรีเฟรชหน้าจอข้อมูลจะไม่หาย)`;
+                }
+            } catch (e) {}
+        }
+
+        function restoreDraft() {
+            try {
+                const raw = localStorage.getItem(KEY_DRAFT);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    applyFormRaw(parsed);
+                }
+            } catch (e) {}
+        }
+
+        function clearDraft() {
+            try { localStorage.removeItem(KEY_DRAFT); } catch (e) {}
+        }
+
+        function getPendingQueue() {
+            try {
+                return JSON.parse(localStorage.getItem(KEY_QUEUE) || '[]');
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function setPendingQueue(q) {
+            try { localStorage.setItem(KEY_QUEUE, JSON.stringify(q)); } catch (e) {}
+            updatePendingBanner();
+        }
+
+        function updatePendingBanner() {
+            const q = getPendingQueue();
+            const banner = document.getElementById('pending-queue-banner');
+            const cnt = document.getElementById('pending-queue-count');
+            if (banner && cnt) {
+                cnt.textContent = q.length;
+                banner.classList.toggle('hidden', q.length === 0);
+            }
+        }
+
+        async function flushPendingQueue() {
+            const q = getPendingQueue();
+            if (!q.length || !db || !currentUser) return;
+            const remaining = [];
+            for (const item of q) {
+                try {
+                    const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'cuxmu_2026_responses', item.id);
+                    await setDoc(docRef, item);
+                } catch (e) {
+                    remaining.push(item);
+                }
+            }
+            setPendingQueue(remaining);
+            if (remaining.length === 0) {
+                toast('ส่งข้อมูลที่ค้างอยู่ในคิวขึ้น Cloud สำเร็จครบถ้วนแล้ว');
+            }
+        }
+
+        // ---------------------------------------------------------------------
+        // NAVIGATION & PARTICIPANT MODE
+        // ---------------------------------------------------------------------
+        function setParticipantMode(on, updateUrl = true) {
+            document.getElementById('admin-top-actions').classList.toggle('hidden', on);
+            document.getElementById('admin-tabs').classList.toggle('hidden', on);
+            document.getElementById('participant-footer').classList.toggle('hidden', !on);
+            document.getElementById('form-demo-controls').classList.toggle('hidden', on);
+            const dashBtn = document.getElementById('btn-view-dash-after-submit');
+            if (dashBtn) dashBtn.classList.toggle('hidden', on);
+            if (on) switchTab('form');
+
+            if (updateUrl) {
+                try {
+                    const u = new URL(window.location.href);
+                    if (on) u.searchParams.set('mode', 'form');
+                    else u.searchParams.delete('mode');
+                    window.history.replaceState({}, '', u.toString());
+                } catch (e) {}
+            }
+        }
+
+        function copyParticipantLink() {
+            try {
+                const u = new URL(window.location.href);
+                u.searchParams.set('mode', 'form');
+                u.searchParams.delete('cfg');
+                copyText(u.toString(), 'คัดลอกลิงก์ส่งผู้ทำแบบประเมิน (?mode=form) เรียบร้อยแล้ว');
+            } catch (e) {
+                copyText(window.location.href.split('?')[0] + '?mode=form', 'คัดลอกลิงก์แบบประเมินเรียบร้อยแล้ว');
+            }
+        }
+
+        function copyText(txt, msg) {
+            const ta = document.createElement('textarea');
+            ta.value = txt;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                toast(msg);
+            } catch (e) {
+                toast('ไม่สามารถคัดลอกอัตโนมัติได้');
+            }
+            document.body.removeChild(ta);
+        }
+
+        function switchTab(tab) {
+            ['form', 'builder', 'dashboard', 'database'].forEach(t => {
+                document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
+            });
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                b.classList.toggle('active', b.dataset.tab === tab);
+            });
+            if (tab === 'builder') renderBuilder();
+            if (tab === 'dashboard') renderDashboard();
+            if (tab === 'database') renderDatabase();
+        }
+
+        // ---------------------------------------------------------------------
+        // RENDER FORM (NO QUESTION CODES SHOWN TO EVALUATORS + MOBILE RESPONSIVE)
+        // ---------------------------------------------------------------------
+        function renderNumCells(name, scales, required = true) {
+            return scales.map(v => `
+                <td class="num-cell">
+                    <label class="num-box-label">
+                        <input type="radio" name="${name}" value="${v}" ${required ? 'required' : ''} onchange="saveDraft()">
+                        <span class="num-ghost">${v}</span>
+                    </label>
+                </td>
+            `).join('');
+        }
+
+        function renderForm() {
+            // Part 2.2 Pre-Post Table (No code column shown to evaluator)
+            const tbodyPP = document.getElementById('tbody-prepost');
+            tbodyPP.innerHTML = schema.part2PrePost.map((q, idx) => {
+                const labelText = `${idx + 1}. ${q.text}`;
+                if (q.hasPre) {
+                    return `
+                        <tr class="m-item-head">
+                            <td rowspan="2" class="left">${esc(labelText)}</td>
+                            <td class="period-col">ก่อนเข้าร่วม</td>
+                            ${renderNumCells(`pp_${q.id}_pre`, [1, 2, 3, 4, 5])}
+                        </tr>
+                        <tr class="m-score-row">
+                            <td class="period-col">หลังเข้าร่วม</td>
+                            ${renderNumCells(`pp_${q.id}_post`, [1, 2, 3, 4, 5])}
+                        </tr>
+                    `;
+                } else {
+                    return `
+                        <tr class="m-item-head">
+                            <td class="left">${esc(labelText)}</td>
+                            <td class="period-col">หลังเข้าร่วม</td>
+                            ${renderNumCells(`pp_${q.id}_post`, [1, 2, 3, 4, 5])}
+                        </tr>
+                    `;
+                }
+            }).join('');
+
+            // Part 2.3 Competency
+            renderCompTable();
+
+            // Part 3.1 - 3.3
+            renderSimpleNumTable('tbody-travel', schema.logisticsTravel, 'log', [5, 4, 3, 2, 1]);
+            renderSimpleNumTable('tbody-food', schema.logisticsFood, 'log', [5, 4, 3, 2, 1]);
+            renderSimpleNumTable('tbody-venue', schema.logisticsVenue, 'log', [5, 4, 3, 2, 1]);
+
+            // Part 3.4 Duration
+            const durOpts = ['เหมาะสม', 'เร่งให้เร็วขึ้นได้', 'ยืดให้ช้าลงได้', 'ไม่ได้เข้าร่วมกิจกรรม'];
+            document.getElementById('tbody-duration').innerHTML = schema.durationItems.map(d => `
+                <tr class="m-dur-row">
+                    <td class="left" style="font-weight:600;">${esc(d.text)}</td>
+                    ${durOpts.map(opt => `
+                        <td class="dur-cell">
+                            <label class="dur-label">
+                                <input type="radio" name="dur_${d.id}" value="${opt}" required onchange="saveDraft()">
+                                <span>${opt}</span>
+                            </label>
+                        </td>
+                    `).join('')}
+                </tr>
+            `).join('');
+
+            // Part 3.5 Event (No code column shown to evaluator)
+            renderSimpleNumTable('tbody-event', schema.eventItems, 'evt', [1, 2, 3, 4, 5]);
+
+            // Part 4 Open-ended
+            document.getElementById('container-openended').innerHTML = schema.openEndedItems.map(o => `
+                <div class="q-block">
+                    <div class="q-title">${esc(o.text)} <span class="req">*</span></div>
+                    <textarea id="oe_${o.id}" name="oe_${o.id}" rows="3" class="minimal-textarea" required placeholder="พิมพ์คำตอบของท่านที่นี่..." oninput="saveDraft()"></textarea>
+                </div>
+            `).join('');
+
+            // Attach draft listener to static inputs
+            document.querySelectorAll('#eval-form input[type="radio"], #eval-form input[type="checkbox"], #eval-form textarea').forEach(el => {
+                el.addEventListener('change', saveDraft);
+            });
+        }
+
+        function renderSimpleNumTable(tbodyId, items, prefix, scales) {
+            document.getElementById(tbodyId).innerHTML = items.map((it, idx) => `
+                <tr class="m-single-row">
+                    <td class="left">${idx + 1}. ${esc(it.text)}</td>
+                    ${renderNumCells(`${prefix}_${it.id}`, scales)}
+                </tr>
+            `).join('');
+        }
+
+        function renderCompTable() {
+            const roleEl = document.querySelector('input[name="role"]:checked');
+            const role = roleEl ? roleEl.value : 'ผู้เข้าร่วมงาน';
+            const isStaff = role === 'ผู้ปฏิบัติงาน';
+            const list = isStaff ? schema.compStaff : schema.compParticipant;
+
+            document.getElementById('sec2-bar-title').textContent = `ส่วนที่ 2 ผลการเรียนรู้ เจตคติ ความตระหนักรู้ และการพัฒนาศักยภาพ (${role})`;
+            document.getElementById('sec2-comp-title').innerHTML = `2.3 การพัฒนาศักยภาพของ${role} (${list.length} ข้อ) <span class="req">*</span>`;
+
+            renderSimpleNumTable('tbody-comp', list, 'comp', [5, 4, 3, 2, 1]);
+        }
+
+        function onRoleOrUnivChange() {
+            const currentValues = captureFormRaw();
+            renderCompTable();
+            applyFormRaw(currentValues);
+
+            const univEl = document.querySelector('input[name="university"]:checked');
+            const roleEl = document.querySelector('input[name="role"]:checked');
+            const isCU = univEl && univEl.value.includes('จุฬาลงกรณ์');
+            const role = roleEl ? roleEl.value : 'ผู้เข้าร่วมงาน';
+            const isStaff = role === 'ผู้ปฏิบัติงาน';
+
+            const sec5 = document.getElementById('sec5-cudson-wrapper');
+            const cb = document.getElementById('cudsonCompleted');
+            const links = schema.cudsonLinks || DEFAULT_SCHEMA.cudsonLinks;
+
+            if (isCU) {
+                sec5.classList.remove('hidden');
+                cb.required = true;
+                const url = isStaff ? links.staff : links.applicant;
+                document.getElementById('sec5-bar-title').textContent = isStaff
+                    ? 'ส่วนที่ 5 แบบประเมินความพึงพอใจ และการพัฒนา CUDSON Competency สำหรับนิสิตปฏิบัติงาน'
+                    : 'ส่วนที่ 5 แบบประเมินความพึงพอใจ และการพัฒนา CUDSON Competency สำหรับนิสิตผู้ร่วมงาน';
+                document.getElementById('cudson-box-title').textContent = isStaff
+                    ? 'แบบประเมินความพึงพอใจของผู้ปฏิบัติงาน (CUDSON)'
+                    : 'แบบประเมินความพึงพอใจของผู้เข้าร่วมกิจกรรม (CUDSON)';
+                document.getElementById('cudson-anchor').href = url;
+                document.getElementById('cudson-anchor').textContent = url;
+                document.getElementById('cudson-btn-open').href = url;
+            } else {
+                sec5.classList.add('hidden');
+                cb.required = false;
+                cb.checked = false;
+            }
+            saveDraft();
+        }
+
+        function copyCudsonLink() {
+            copyText(document.getElementById('cudson-anchor').href, 'คัดลอกลิงก์แบบประเมิน CUDSON เรียบร้อยแล้ว');
+        }
+
+        function demoFillForm() {
+            const form = document.getElementById('eval-form');
+            const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+            const setR = (name, val) => {
+                const el = form.querySelector(`input[name="${name}"][value="${val}"]`);
+                if (el) el.checked = true;
+            };
+
+            setR('gender', pick(['ชาย', 'หญิง']));
+            const univ = pick(['คณะเภสัชศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย', 'คณะเภสัชศาสตร์ มหาวิทยาลัยมหิดล']);
+            setR('university', univ);
+            setR('year', pick(['ปีที่ 1', 'ปีที่ 2', 'ปีที่ 3', 'ปีที่ 4', 'ปีที่ 5']));
+            setR('major', pick(['เภสัชกรรมอุตสาหการ (Pharmaceutical Sciences)', 'การบริบาลทางเภสัชกรรม (Pharmaceutical Care)', 'ยังไม่เลือกสาขาวิชาชีพ (สำหรับ MU ปี 1-4)']));
+            setR('experience', pick(['ไม่เคยเรียนหรือเข้าร่วมกิจกรรมที่เกี่ยวข้องมาก่อน', 'เคยได้รับความรู้เบื้องต้นจากรายวิชาในหลักสูตร หรือสื่อออนไลน์ทั่วไป', 'เคยเข้าร่วมโครงการ/ค่ายวิชาการ หรือทำกิจกรรมที่เกี่ยวข้องโดยตรง']));
+            const role = pick(['ผู้เข้าร่วมงาน', 'ผู้ปฏิบัติงาน']);
+            setR('role', role);
+
+            onRoleOrUnivChange();
+
+            setR('relationship', pick(['4', '5']));
+            schema.part2PrePost.forEach(q => {
+                if (q.hasPre) {
+                    const pre = pick([2, 3, 4]);
+                    setR(`pp_${q.id}_pre`, String(pre));
+                    setR(`pp_${q.id}_post`, String(Math.min(5, pre + pick([1, 2]))));
+                } else {
+                    setR(`pp_${q.id}_post`, pick(['4', '5']));
+                }
+            });
+
+            const cList = role === 'ผู้ปฏิบัติงาน' ? schema.compStaff : schema.compParticipant;
+            cList.forEach(q => setR(`comp_${q.id}`, pick(['4', '5'])));
+
+            [...schema.logisticsTravel, ...schema.logisticsFood, ...schema.logisticsVenue].forEach(it => {
+                setR(`log_${it.id}`, pick(['4', '5']));
+            });
+            schema.durationItems.forEach(d => setR(`dur_${d.id}`, 'เหมาะสม'));
+            document.getElementById('part3Suggestion').value = 'อาหารเพียงพอ สถานที่สะอาดเดินทางสะดวกครับ';
+
+            schema.eventItems.forEach(ev => setR(`evt_${ev.id}`, pick(['4', '5'])));
+
+            setR('overallSatisfaction', '5');
+            setR('continueProject', 'ควรจัด');
+            setR('changeFormat', 'ไม่ต้องการเปลี่ยนแปลง');
+
+            const sampleOe = [
+                'ฐานการกำจัดยาเหลือใช้และระบบบำบัดน้ำเสีย รวมถึง Carbon Footprint ของยา ทำให้เห็นวงจรชีวิตยาครบทุกมิติ',
+                'ประทับใจมิตรภาพระหว่างนิสิตจุฬาฯ และนักศึกษามหิดล พี่ๆ ทีมงานดูแลอบอุ่นและเป็นกันเองมาก',
+                'อยากให้เพิ่มเวลาช่วงกิจกรรมฐานย่อยอีกเล็กน้อยเพื่อแลกเปลี่ยนความคิดเห็นกันมากขึ้นครับ'
+            ];
+            schema.openEndedItems.forEach((o, i) => {
+                const ta = document.getElementById(`oe_${o.id}`);
+                if (ta) ta.value = sampleOe[i % sampleOe.length];
+            });
+
+            if (univ.includes('จุฬาลงกรณ์')) {
+                document.getElementById('cudsonCompleted').checked = true;
+            }
+            saveDraft();
+            toast('เติมข้อมูลตัวอย่างเรียบร้อยแล้ว');
+        }
+
+        function resetForm() {
+            document.getElementById('eval-form').reset();
+            clearDraft();
+            onRoleOrUnivChange();
+            document.getElementById('submit-success-box').classList.add('hidden');
+        }
+
+        function startNextResponse() {
+            resetForm();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ---------------------------------------------------------------------
+        // HIGH-CONCURRENCY FORM SUBMISSION (100+ USERS AT ONCE SAFE)
+        // ---------------------------------------------------------------------
+        async function handleFormSubmit(e) {
+            e.preventDefault();
+            if (isSubmitting) return;
+            isSubmitting = true;
+
+            const btn = document.getElementById('btn-submit-form');
+            const origText = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = 'กำลังบันทึกข้อมูลอย่างปลอดภัย...';
+
+            try {
+                const fd = new FormData(e.target);
+                const role = fd.get('role');
+                const university = fd.get('university');
+                const isCU = university.includes('จุฬาลงกรณ์');
+
+                const prePost = {};
+                schema.part2PrePost.forEach(q => {
+                    if (q.hasPre) prePost[`${q.id}_pre`] = Number(fd.get(`pp_${q.id}_pre`));
+                    prePost[`${q.id}_post`] = Number(fd.get(`pp_${q.id}_post`));
+                });
+
+                const competency = {};
+                const cList = role === 'ผู้ปฏิบัติงาน' ? schema.compStaff : schema.compParticipant;
+                cList.forEach(q => competency[q.id] = Number(fd.get(`comp_${q.id}`)));
+
+                const logistics = {};
+                [...schema.logisticsTravel, ...schema.logisticsFood, ...schema.logisticsVenue].forEach(it => {
+                    logistics[it.id] = Number(fd.get(`log_${it.id}`));
+                });
+
+                const duration = {};
+                schema.durationItems.forEach(d => duration[d.id] = fd.get(`dur_${d.id}`));
+
+                const eventScores = {};
+                schema.eventItems.forEach(ev => eventScores[ev.id] = Number(fd.get(`evt_${ev.id}`)));
+
+                const openEnded = {};
+                schema.openEndedItems.forEach(o => openEnded[o.id] = (fd.get(`oe_${o.id}`) || '').trim());
+
+                const id = generateUniqueReceiptId();
+                const record = {
+                    id,
+                    timestamp: new Date().toISOString(),
+                    gender: fd.get('gender'),
+                    university,
+                    year: fd.get('year'),
+                    major: fd.get('major'),
+                    experience: fd.get('experience'),
+                    role,
+                    relationship: Number(fd.get('relationship')),
+                    prePost,
+                    competency,
+                    logistics,
+                    duration,
+                    part3Suggestion: (fd.get('part3Suggestion') || '').trim(),
+                    eventScores,
+                    overallSatisfaction: Number(fd.get('overallSatisfaction')),
+                    continueProject: fd.get('continueProject'),
+                    changeFormat: fd.get('changeFormat'),
+                    openEnded,
+                    cudsonCompleted: isCU ? document.getElementById('cudsonCompleted').checked : null
+                };
+
+                // 1. Save immediately into local pending queue first so data can NEVER be lost
+                const queue = getPendingQueue();
+                queue.push(record);
+                setPendingQueue(queue);
+
+                // Optimistically add to local state
+                responses.unshift(record);
+                saveLocalData();
+                clearDraft();
+
+                // 2. Push to Cloud Firestore with unique document ID
+                if (db && currentUser) {
+                    try {
+                        const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'cuxmu_2026_responses', id);
+                        await setDoc(docRef, record);
+                        // Remove from pending queue once confirmed on Cloud
+                        setPendingQueue(getPendingQueue().filter(x => x.id !== id));
+                    } catch (cloudErr) {
+                        console.warn('Queued for retry:', cloudErr);
+                        toast('สัญญาณอินเทอร์เน็ตช้า ระบบเก็บข้อมูลลงคิวปลอดภัยแล้วและจะส่งอัตโนมัติ');
+                    }
+                }
+
+                document.getElementById('submit-success-meta').textContent = `รหัสอ้างอิงการบันทึก: ${id} | ตำแหน่ง: ${role} | สถาบัน: ${isCU ? 'จุฬาฯ' : 'มหิดล'}`;
+                document.getElementById('submit-success-box').classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                toast(`บันทึกแบบประเมินสำเร็จ (${id})`);
+            } finally {
+                isSubmitting = false;
+                btn.disabled = false;
+                btn.textContent = origText;
+            }
+        }
+
+        // ---------------------------------------------------------------------
+        // BUILDER (EDIT / ADD / DELETE QUESTIONS)
+        // ---------------------------------------------------------------------
+        function renderBuilder() {
+            const links = schema.cudsonLinks || DEFAULT_SCHEMA.cudsonLinks;
+            document.getElementById('cfg-cudson-app').value = links.applicant;
+            document.getElementById('cfg-cudson-staff').value = links.staff;
+
+            const groups = [
+                { key: 'part2PrePost', label: 'ส่วนที่ 2.2 ผลการเรียนรู้ เจตคติ และความตระหนักรู้ (ก่อน-หลัง)' },
+                { key: 'compParticipant', label: 'ส่วนที่ 2.3 การพัฒนาศักยภาพ — ชุดผู้เข้าร่วมงาน' },
+                { key: 'compStaff', label: 'ส่วนที่ 2.3 การพัฒนาศักยภาพ — ชุดผู้ปฏิบัติงาน' },
+                { key: 'logisticsTravel', label: 'ส่วนที่ 3.1 การเดินทาง' },
+                { key: 'logisticsFood', label: 'ส่วนที่ 3.2 อาหารและเครื่องดื่ม' },
+                { key: 'logisticsVenue', label: 'ส่วนที่ 3.3 สถานที่จัดกิจกรรม' },
+                { key: 'durationItems', label: 'ส่วนที่ 3.4 ระยะเวลาช่วงกิจกรรม' },
+                { key: 'eventItems', label: 'ส่วนที่ 3.5 กิจกรรมการจัดงาน (Act/Env/O)' },
+                { key: 'openEndedItems', label: 'ส่วนที่ 4 คำถามปลายเปิดเพิ่มเติม' }
+            ];
+
+            document.getElementById('builder-list-container').innerHTML = groups.map(g => `
+                <div style="margin-bottom:20px;">
+                    <div style="font-weight:700; margin-bottom:8px; border-bottom:1px solid var(--ink); padding-bottom:4px;">${g.label} (${schema[g.key].length} ข้อ)</div>
+                    ${schema[g.key].map((item, idx) => `
+                        <div class="builder-item">
+                            <strong style="width:64px; font-family:monospace;">${esc(item.id)}</strong>
+                            <input type="text" class="minimal-input" value="${esc(item.text)}" onchange="editQuestion('${g.key}', ${idx}, this.value)">
+                            ${g.key === 'part2PrePost' ? `
+                                <label style="font-size:0.8rem; display:flex; align-items:center; gap:4px; cursor:pointer;">
+                                    <input type="checkbox" ${item.hasPre ? 'checked' : ''} onchange="togglePreRow(${idx}, this.checked)"> มีแถวก่อนเข้าร่วม
+                                </label>
+                            ` : ''}
+                            <button type="button" class="btn btn-sm" onclick="removeQuestion('${g.key}', ${idx})">ลบ</button>
+                        </div>
+                    `).join('')}
+                </div>
+            `).join('');
+        }
+
+        function editQuestion(key, idx, val) {
+            if (!val.trim()) return;
+            schema[key][idx].text = val.trim();
+            saveSchema();
+            renderForm();
+            toast('บันทึกและซิงค์การแก้ไขคำถามแล้ว');
+        }
+
+        function togglePreRow(idx, checked) {
+            schema.part2PrePost[idx].hasPre = checked;
+            saveSchema();
+            renderForm();
+            toast('อัปเดตแถวก่อนเข้าร่วมแล้ว');
+        }
+
+        function addQuestionItem() {
+            const cat = document.getElementById('add-q-cat').value;
+            const inp = document.getElementById('add-q-text');
+            const text = inp.value.trim();
+            if (!text) return toast('กรุณาพิมพ์ข้อความคำถามก่อนเพิ่ม');
+
+            const prefixes = {
+                part2PrePost: 'K', compParticipant: 'CP', compStaff: 'CS',
+                logisticsTravel: 'TR', logisticsFood: 'FD', logisticsVenue: 'VN',
+                durationItems: 'DUR', eventItems: 'Act', openEndedItems: 'OE'
+            };
+            const id = prefixes[cat] + (schema[cat].length + 1);
+            const obj = { id, text };
+            if (cat === 'part2PrePost') obj.hasPre = true;
+
+            schema[cat].push(obj);
+            saveSchema();
+            inp.value = '';
+            renderBuilder();
+            renderForm();
+            toast(`เพิ่มข้อคำถามใหม่เรียบร้อยแล้ว`);
+        }
+
+        function removeQuestion(key, idx) {
+            if (schema[key].length <= 1) return toast('ต้องมีอย่างน้อย 1 ข้อในแต่ละหมวด');
+            schema[key].splice(idx, 1);
+            saveSchema();
+            renderBuilder();
+            renderForm();
+            toast('ลบข้อคำถามแล้ว');
+        }
+
+        function saveCudsonUrls() {
+            schema.cudsonLinks.applicant = document.getElementById('cfg-cudson-app').value.trim() || DEFAULT_SCHEMA.cudsonLinks.applicant;
+            schema.cudsonLinks.staff = document.getElementById('cfg-cudson-staff').value.trim() || DEFAULT_SCHEMA.cudsonLinks.staff;
+            saveSchema();
+            onRoleOrUnivChange();
+            toast('บันทึกลิงก์ CUDSON แล้ว');
+        }
+
+        function resetSchemaDefault() {
+            schema = JSON.parse(JSON.stringify(DEFAULT_SCHEMA));
+            saveSchema();
+            renderBuilder();
+            renderForm();
+            onRoleOrUnivChange();
+            toast('คืนค่าคำถามเริ่มต้นทั้งหมดเรียบร้อยแล้ว');
+        }
+
+        // ---------------------------------------------------------------------
+        // DASHBOARD (2 REPORT MODES + FULL ITEM NAMES WITH TRUNCATION)
+        // ---------------------------------------------------------------------
+        function switchReportMode(mode) {
+            activeReportMode = mode;
+            document.getElementById('rmode-pdf').classList.toggle('active', mode === 'pdf');
+            document.getElementById('rmode-gform').classList.toggle('active', mode === 'gform');
+            document.getElementById('dash-report-pdf').classList.toggle('hidden', mode !== 'pdf');
+            document.getElementById('dash-report-gform').classList.toggle('hidden', mode !== 'gform');
+            document.getElementById('active-report-label').textContent = mode === 'pdf'
+                ? 'รายงานชุดที่ 1: ฉบับเล่มแบบประเมินต้นฉบับ (PDF)'
+                : 'รายงานชุดที่ 2: ฉบับ Google Form & ข้อมูลเพิ่มเติม';
+        }
+
+        function toggleYearPill(btn) {
+            btn.classList.toggle('active');
+            renderDashboard();
+        }
+
+        function resetFilters() {
+            document.getElementById('f-role').value = 'ALL';
+            document.getElementById('f-univ').value = 'ALL';
+            document.getElementById('f-major').value = 'ALL';
+            document.getElementById('f-gender').value = 'ALL';
+            document.getElementById('f-exp').value = 'ALL';
+            document.getElementById('f-groupby').value = 'NONE';
+            document.querySelectorAll('#f-years .year-pill-btn').forEach(b => b.classList.add('active'));
+            renderDashboard();
+        }
+
+        function getFilteredDashData() {
+            const role = document.getElementById('f-role').value;
+            const univ = document.getElementById('f-univ').value;
+            const major = document.getElementById('f-major').value;
+            const gender = document.getElementById('f-gender').value;
+            const exp = document.getElementById('f-exp').value;
+            const yrs = Array.from(document.querySelectorAll('#f-years .year-pill-btn.active')).map(b => b.dataset.y);
+
+            return responses.filter(r => {
+                if (role !== 'ALL' && r.role !== role) return false;
+                if (univ === 'CU' && !r.university.includes('จุฬา')) return false;
+                if (univ === 'MU' && !r.university.includes('มหิดล')) return false;
+                if (major !== 'ALL' && !r.major.includes(major)) return false;
+                if (gender !== 'ALL' && r.gender !== gender) return false;
+                if (exp !== 'ALL' && !r.experience.includes(exp)) return false;
+                if (!yrs.includes(r.year)) return false;
+                return true;
+            });
+        }
+
+        function stats(nums) {
+            const v = nums.filter(x => typeof x === 'number' && !isNaN(x));
+            if (!v.length) return { n: 0, mean: 0, sd: 0, counts: { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 } };
+            const n = v.length;
+            const mean = v.reduce((a, b) => a + b, 0) / n;
+            const sd = n > 1 ? Math.sqrt(v.reduce((s, x) => s + Math.pow(x - mean, 2), 0) / (n - 1)) : 0;
+            const counts = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
+            v.forEach(x => { if (counts[x] !== undefined) counts[x]++; });
+            return { n, mean, sd, counts };
+        }
+
+        function distHtml(counts, n) {
+            if (!n) return '-';
+            const p = k => ((counts[k] / n) * 100).toFixed(1);
+            return `
+                <div class="dist-strip" title="5:${p(5)}% | 4:${p(4)}% | 3:${p(3)}% | 2:${p(2)}% | 1:${p(1)}%">
+                    <div class="ds-5" style="width:${p(5)}%"></div>
+                    <div class="ds-4" style="width:${p(4)}%"></div>
+                    <div class="ds-3" style="width:${p(3)}%"></div>
+                    <div class="ds-2" style="width:${p(2)}%"></div>
+                    <div class="ds-1" style="width:${p(1)}%"></div>
+                </div>
+                <small style="color:var(--ink-muted); font-size:0.72rem;">5:${p(5)}% | 4:${p(4)}%</small>
+            `;
+        }
+
+        function renderDashboard() {
+            const data = getFilteredDashData();
+            const n = data.length;
+
+            const rel = stats(data.map(r => r.relationship));
+            const ov = stats(data.map(r => r.overallSatisfaction));
+            let preA = [], postA = [];
+            data.forEach(r => schema.part2PrePost.forEach(q => {
+                if (q.hasPre && typeof r.prePost[`${q.id}_pre`] === 'number') preA.push(r.prePost[`${q.id}_pre`]);
+                if (typeof r.prePost[`${q.id}_post`] === 'number') postA.push(r.prePost[`${q.id}_post`]);
+            }));
+            const preM = preA.length ? preA.reduce((a, b) => a + b, 0) / preA.length : 0;
+            const postM = postA.length ? postA.reduce((a, b) => a + b, 0) / postA.length : 0;
+            const gain = postM - preM;
+
+            const contYes = data.filter(r => r.continueProject === 'ควรจัด').length;
+            const cuCnt = data.filter(r => r.university.includes('จุฬา')).length;
+            const staffCnt = data.filter(r => r.role === 'ผู้ปฏิบัติงาน').length;
+
+            document.getElementById('dash-kpis').innerHTML = `
+                <div class="kpi-box">
+                    <div class="k-label">จำนวนผู้ตอบแบบประเมิน</div>
+                    <div class="k-val">${n} คน</div>
+                    <div class="k-sub">ผู้เข้าร่วม ${n - staffCnt} | สตาฟ ${staffCnt} • CU ${cuCnt} | MU ${n - cuCnt}</div>
+                </div>
+                <div class="kpi-box">
+                    <div class="k-label">ความสัมพันธ์อันดีระหว่างสถาบัน</div>
+                    <div class="k-val">${rel.mean.toFixed(2)} / 5.00</div>
+                    <div class="k-sub">S.D. = ${rel.sd.toFixed(2)}</div>
+                </div>
+                <div class="kpi-box">
+                    <div class="k-label">คะแนนเรียนรู้/เจตคติเพิ่ม (Mean Gain)</div>
+                    <div class="k-val">${gain >= 0 ? '+' : ''}${gain.toFixed(2)}</div>
+                    <div class="k-sub">ก่อน ${preM.toFixed(2)} → หลัง ${postM.toFixed(2)}</div>
+                </div>
+                <div class="kpi-box">
+                    <div class="k-label">ความพึงพอใจภาพรวม & จัดต่อ</div>
+                    <div class="k-val">${ov.mean.toFixed(2)} / 5.00</div>
+                    <div class="k-sub">เห็นควรจัดต่อ ${n ? ((contYes / n) * 100).toFixed(1) : '0.0'}% (${contYes}/${n})</div>
+                </div>
+            `;
+
+            // Group By
+            const gb = document.getElementById('f-groupby').value;
+            const gPanel = document.getElementById('dash-group-panel');
+            if (gb === 'NONE' || n === 0) {
+                gPanel.classList.add('hidden');
+            } else {
+                gPanel.classList.remove('hidden');
+                const groups = {};
+                data.forEach(r => {
+                    let k = r[gb] || 'ไม่ระบุ';
+                    if (gb === 'university') k = r.university.includes('จุฬา') ? 'จุฬาลงกรณ์มหาวิทยาลัย (CU)' : 'มหาวิทยาลัยมหิดล (MU)';
+                    if (!groups[k]) groups[k] = [];
+                    groups[k].push(r);
+                });
+                document.getElementById('dash-group-body').innerHTML = `
+                    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap:12px;">
+                        ${Object.keys(groups).map(k => {
+                            const arr = groups[k];
+                            const rM = stats(arr.map(x => x.relationship)).mean;
+                            const oM = stats(arr.map(x => x.overallSatisfaction)).mean;
+                            let pV = [];
+                            arr.forEach(x => schema.part2PrePost.forEach(q => { if (typeof x.prePost[`${q.id}_post`] === 'number') pV.push(x.prePost[`${q.id}_post`]); }));
+                            const pM = pV.length ? pV.reduce((a, b) => a + b, 0) / pV.length : 0;
+                            return `
+                                <div style="border:1px solid var(--ink); padding:12px; background:#fafafa;">
+                                    <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                                        <strong>${esc(k)}</strong>
+                                        <span class="tag-mono filled">N = ${arr.length}</span>
+                                    </div>
+                                    <div style="font-size:0.83rem; margin-bottom:6px;">ความสัมพันธ์อันดี: <strong>${rM.toFixed(2)}/5</strong><div class="mono-bar-wrap"><div class="mono-bar-fill" style="width:${(rM / 5) * 100}%"></div></div></div>
+                                    <div style="font-size:0.83rem; margin-bottom:6px;">ความรู้/เจตคติหลังค่าย: <strong>${pM.toFixed(2)}/5</strong><div class="mono-bar-wrap"><div class="mono-bar-fill" style="width:${(pM / 5) * 100}%"></div></div></div>
+                                    <div style="font-size:0.83rem;">ความพึงพอใจภาพรวม: <strong>${oM.toFixed(2)}/5</strong><div class="mono-bar-wrap"><div class="mono-bar-fill" style="width:${(oM / 5) * 100}%"></div></div></div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                `;
+            }
+
+            // Demographics Breakdown for Report 1
+            const demoFields = [
+                { title: '1. เพศ', fn: r => r.gender },
+                { title: '2. สถาบันการศึกษา', fn: r => r.university.includes('จุฬา') ? 'จุฬาลงกรณ์มหาวิทยาลัย' : 'มหาวิทยาลัยมหิดล' },
+                { title: '3. ชั้นปีที่กำลังศึกษา', fn: r => r.year },
+                { title: '4. สาขาวิชาที่ศึกษา', fn: r => r.major }
+            ];
+            document.getElementById('dash-demo-grid').innerHTML = demoFields.map(df => {
+                const counts = {};
+                data.forEach(r => { const k = df.fn(r); counts[k] = (counts[k] || 0) + 1; });
+                return `
+                    <div style="border:1px solid var(--ink); padding:10px 12px;">
+                        <strong style="font-size:0.88rem;">${df.title}</strong>
+                        ${Object.keys(counts).sort().map(k => {
+                            const pct = n ? ((counts[k] / n) * 100).toFixed(1) : '0.0';
+                            return `<div style="font-size:0.82rem; margin-top:6px;">
+                                <div style="display:flex; justify-content:space-between; gap:6px;">
+                                    <span class="full-item-truncate" style="max-width:170px;" title="${esc(k)}">${esc(k)}</span>
+                                    <strong>${counts[k]} (${pct}%)</strong>
+                                </div>
+                                <div class="mono-bar-wrap"><div class="mono-bar-fill" style="width:${pct}%"></div></div>
+                            </div>`;
+                        }).join('') || '<div style="font-size:0.8rem; color:var(--ink-muted); margin-top:6px;">ไม่มีข้อมูล</div>'}
+                    </div>
+                `;
+            }).join('');
+
+            // Table Pre-Post (Full item text with overflow ellipsis, click to expand)
+            document.getElementById('tbl-stat-prepost').innerHTML = `
+                <thead>
+                    <tr>
+                        <th style="width:48px;">ข้อ</th>
+                        <th class="left">รายการประเมิน (คลิกที่ข้อความเพื่อขยาย/ย่อ)</th>
+                        <th>ก่อน (Mean ± S.D.)</th>
+                        <th>หลัง (Mean ± S.D.)</th>
+                        <th>ผลต่าง (Gain)</th>
+                        <th>สัดส่วนหลังเข้าร่วม</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${schema.part2PrePost.map((q, idx) => {
+                        const pre = q.hasPre ? stats(data.map(r => r.prePost[`${q.id}_pre`])) : null;
+                        const post = stats(data.map(r => r.prePost[`${q.id}_post`]));
+                        const diff = (pre && pre.n) ? (post.mean - pre.mean) : null;
+                        return `
+                            <tr>
+                                <td style="text-align:center; font-weight:700;">${idx + 1}</td>
+                                <td class="left">
+                                    <div class="full-item-truncate" title="${esc(q.text)}" onclick="this.classList.toggle('expanded')">${esc(q.text)}</div>
+                                </td>
+                                <td style="text-align:center; white-space:nowrap;">${pre && pre.n ? `${pre.mean.toFixed(2)} ± ${pre.sd.toFixed(2)}` : '-'}</td>
+                                <td style="text-align:center; font-weight:700; white-space:nowrap;">${post.n ? `${post.mean.toFixed(2)} ± ${post.sd.toFixed(2)}` : '-'}</td>
+                                <td style="text-align:center; font-weight:700; white-space:nowrap;">${diff !== null ? (diff >= 0 ? '+' : '') + diff.toFixed(2) : '-'}</td>
+                                <td style="text-align:center;">${distHtml(post.counts, post.n)}</td>
+                            </tr>
+                        `;
+                    }).join('')}
+                </tbody>
+            `;
+
+            // Event 3.5 (Report 1)
+            renderStatListTable('tbl-stat-event', schema.eventItems, data, r => r.eventScores);
+
+            // Competency & Logistics (Report 2)
+            renderStatListTable('tbl-stat-comp-part', schema.compParticipant, data.filter(r => r.role === 'ผู้เข้าร่วมงาน'), r => r.competency);
+            renderStatListTable('tbl-stat-comp-staff', schema.compStaff, data.filter(r => r.role === 'ผู้ปฏิบัติงาน'), r => r.competency);
+            const allLog = [...schema.logisticsTravel, ...schema.logisticsFood, ...schema.logisticsVenue];
+            renderStatListTable('tbl-stat-logistics', allLog, data, r => r.logistics);
+
+            const durOpts = ['เหมาะสม', 'เร่งให้เร็วขึ้นได้', 'ยืดให้ช้าลงได้', 'ไม่ได้เข้าร่วมกิจกรรม'];
+            document.getElementById('tbl-stat-duration').innerHTML = `
+                <thead>
+                    <tr><th class="left">ช่วงกิจกรรม</th>${durOpts.map(o => `<th>${o}</th>`).join('')}</tr>
+                </thead>
+                <tbody>
+                    ${schema.durationItems.map(d => `
+                        <tr>
+                            <td class="left" style="font-weight:600;">${esc(d.text)}</td>
+                            ${durOpts.map(o => {
+                                const c = data.filter(r => r.duration[d.id] === o).length;
+                                return `<td style="text-align:center;"><strong>${n ? ((c / n) * 100).toFixed(1) : '0.0'}%</strong> (${c})</td>`;
+                            }).join('')}
+                        </tr>
+                    `).join('')}
+                </tbody>
+            `;
+
+            // Overall & CUDSON (Report 2)
+            const cuList = data.filter(r => r.university.includes('จุฬา'));
+            const cuDone = cuList.filter(r => r.cudsonCompleted).length;
+            document.getElementById('dash-overall-grid').innerHTML = `
+                <div style="border:1px solid var(--ink); padding:12px;">
+                    <strong>ควรจัดกิจกรรมนี้ต่อไปหรือไม่ (N=${n})</strong>
+                    ${['ควรจัด', 'ไม่ควรจัด', 'จัดหรือไม่จัดก็ได้'].map(o => {
+                        const c = data.filter(r => r.continueProject === o).length;
+                        const pct = n ? ((c / n) * 100).toFixed(1) : '0.0';
+                        return `<div style="font-size:0.84rem; margin-top:8px;">${o}: <strong>${pct}% (${c})</strong><div class="mono-bar-wrap"><div class="mono-bar-fill" style="width:${pct}%"></div></div></div>`;
+                    }).join('')}
+                </div>
+                <div style="border:1px solid var(--ink); padding:12px;">
+                    <strong>ความต้องการเปลี่ยนแปลงรูปแบบ (N=${n})</strong>
+                    ${['ไม่ต้องการเปลี่ยนแปลง', 'ต้องการเปลี่ยนแปลง'].map(o => {
+                        const c = data.filter(r => r.changeFormat === o).length;
+                        const pct = n ? ((c / n) * 100).toFixed(1) : '0.0';
+                        return `<div style="font-size:0.84rem; margin-top:8px;">${o}: <strong>${pct}% (${c})</strong><div class="mono-bar-wrap"><div class="mono-bar-fill" style="width:${pct}%"></div></div></div>`;
+                    }).join('')}
+                </div>
+                <div style="border:1px solid var(--ink); padding:12px; background:var(--fill-subtle);">
+                    <strong>สถานะ CUDSON Competency (นิสิตจุฬาฯ N=${cuList.length})</strong>
+                    <div style="font-size:0.84rem; margin-top:8px;">ทำแบบประเมินแล้ว: <strong>${cuList.length ? ((cuDone / cuList.length) * 100).toFixed(1) : '0.0'}% (${cuDone}/${cuList.length})</strong>
+                        <div class="mono-bar-wrap"><div class="mono-bar-fill" style="width:${cuList.length ? (cuDone / cuList.length) * 100 : 0}%"></div></div>
+                    </div>
+                </div>
+            `;
+
+            renderDashComments();
+        }
+
+        function renderStatListTable(tblId, items, subset, getter) {
+            document.getElementById(tblId).innerHTML = `
+                <thead>
+                    <tr>
+                        <th style="width:48px;">ข้อ</th>
+                        <th class="left">รายการประเมิน (N = ${subset.length}) (คลิกที่ข้อความเพื่อขยาย/ย่อ)</th>
+                        <th>Mean</th>
+                        <th>S.D.</th>
+                        <th>สัดส่วนคะแนน (1-5)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${items.map((it, idx) => {
+                        const st = stats(subset.map(r => getter(r)?.[it.id]));
+                        return `
+                            <tr>
+                                <td style="text-align:center; font-weight:700;">${idx + 1}</td>
+                                <td class="left">
+                                    <div class="full-item-truncate" title="${esc(it.text)}" onclick="this.classList.toggle('expanded')">${esc(it.text)}</div>
+                                </td>
+                                <td style="text-align:center; font-weight:700;">${st.n ? st.mean.toFixed(2) : '-'}</td>
+                                <td style="text-align:center;">${st.n ? st.sd.toFixed(2) : '-'}</td>
+                                <td style="text-align:center;">${distHtml(st.counts, st.n)}</td>
+                            </tr>
+                        `;
+                    }).join('')}
+                </tbody>
+            `;
+        }
+
+        function renderDashComments() {
+            const data = getFilteredDashData();
+            const q = (document.getElementById('dash-comment-q')?.value || '').trim().toLowerCase();
+            const list = data.filter(r => !q || [r.id, r.part3Suggestion, ...Object.values(r.openEnded || {})].join(' ').toLowerCase().includes(q));
+
+            document.getElementById('dash-comments-box').innerHTML = list.slice(0, 50).map(r => `
+                <div style="border:1px solid var(--line-dark); padding:12px; margin-bottom:8px; background:#fafafa;">
+                    <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+                        <div>
+                            <strong style="font-family:monospace;">${esc(r.id)}</strong>
+                            <span class="tag-mono">${r.university.includes('จุฬา') ? 'CU' : 'MU'}</span>
+                            <span class="tag-mono filled">${esc(r.role)}</span>
+                            <small>${esc(r.year)} • ${esc(r.major)}</small>
+                        </div>
+                        <button type="button" class="btn btn-sm" onclick="openModal('${r.id}')">ดูคำตอบทุกข้อ</button>
+                    </div>
+                    ${schema.openEndedItems.map(o => `<div style="font-size:0.86rem; margin-bottom:4px;"><strong>${esc(o.text)}</strong><div>${esc(r.openEnded?.[o.id] || '-')}</div></div>`).join('')}
+                </div>
+            `).join('') || '<p style="text-align:center; color:var(--ink-muted);">ไม่พบความคิดเห็น</p>';
+        }
+
+        // ---------------------------------------------------------------------
+        // DATABASE & FULL INDIVIDUAL MODAL
+        // ---------------------------------------------------------------------
+        function getFilteredDbData() {
+            const role = document.getElementById('db-f-role')?.value || 'ALL';
+            const univ = document.getElementById('db-f-univ')?.value || 'ALL';
+            const kw = (document.getElementById('db-f-search')?.value || '').trim().toLowerCase();
+            return responses.filter(r => {
+                if (role !== 'ALL' && r.role !== role) return false;
+                if (univ === 'CU' && !r.university.includes('จุฬา')) return false;
+                if (univ === 'MU' && !r.university.includes('มหิดล')) return false;
+                if (kw && ![r.id, r.role, r.university, r.year, r.major, r.part3Suggestion, ...Object.values(r.openEnded || {})].join(' ').toLowerCase().includes(kw)) return false;
+                return true;
+            });
+        }
+
+        function switchDbMode(m) {
+            activeDbMode = m;
+            document.getElementById('db-mode-summary').classList.toggle('active', m === 'summary');
+            document.getElementById('db-mode-matrix').classList.toggle('active', m === 'matrix');
+            document.getElementById('db-wrap-summary').classList.toggle('hidden', m !== 'summary');
+            document.getElementById('db-wrap-matrix').classList.toggle('hidden', m !== 'matrix');
+            renderDatabase();
+        }
+
+        function renderDatabase() {
+            const list = getFilteredDbData();
+            document.getElementById('db-count-show').textContent = list.length;
+            document.getElementById('db-count-all').textContent = responses.length;
+
+            if (activeDbMode === 'matrix') {
+                renderMatrixDb(list);
+                return;
+            }
+
+            document.getElementById('db-tbody-summary').innerHTML = list.map((r, i) => {
+                const isCU = r.university.includes('จุฬา');
+                let preS = 0, preC = 0, postS = 0, postC = 0;
+                schema.part2PrePost.forEach(q => {
+                    if (q.hasPre && typeof r.prePost[`${q.id}_pre`] === 'number') { preS += r.prePost[`${q.id}_pre`]; preC++; }
+                    if (typeof r.prePost[`${q.id}_post`] === 'number') { postS += r.prePost[`${q.id}_post`]; postC++; }
+                });
+                const cV = Object.values(r.competency || {}).filter(x => typeof x === 'number');
+                const eV = Object.values(r.eventScores || {}).filter(x => typeof x === 'number');
+                return `
+                    <tr>
+                        <td style="text-align:center;">${i + 1}</td>
+                        <td><strong style="font-family:monospace;">${esc(r.id)}</strong><div style="font-size:0.74rem; color:var(--ink-muted);">${new Date(r.timestamp).toLocaleString('th-TH', { dateStyle: 'short', timeStyle: 'short' })}</div></td>
+                        <td style="text-align:center;"><span class="tag-mono ${r.role === 'ผู้ปฏิบัติงาน' ? 'filled' : ''}">${r.role === 'ผู้ปฏิบัติงาน' ? 'ผู้ปฏิบัติงาน' : 'ผู้เข้าร่วม'}</span></td>
+                        <td style="text-align:center;">${isCU ? 'CU' : 'MU'}</td>
+                        <td style="text-align:center;">${esc(r.year)} • ${esc(r.gender)}</td>
+                        <td>${r.major.includes('อุตสาหการ') ? 'อุตสาหการ' : (r.major.includes('บริบาล') ? 'บริบาล' : 'ยังไม่เลือกสาขา')}</td>
+                        <td style="text-align:center; font-weight:700;">${r.relationship}/5</td>
+                        <td style="text-align:center;">${preC ? (preS / preC).toFixed(2) : '-'} → <strong>${postC ? (postS / postC).toFixed(2) : '-'}</strong></td>
+                        <td style="text-align:center;">${cV.length ? (cV.reduce((a, b) => a + b, 0) / cV.length).toFixed(2) : '-'}</td>
+                        <td style="text-align:center;">${eV.length ? (eV.reduce((a, b) => a + b, 0) / eV.length).toFixed(2) : '-'}</td>
+                        <td style="text-align:center; font-weight:700;">${r.overallSatisfaction}/5</td>
+                        <td style="text-align:center;">${!isCU ? '-' : (r.cudsonCompleted ? '✓' : '✗')}</td>
+                        <td style="text-align:center;">
+                            <button type="button" class="btn btn-black btn-sm" onclick="openModal('${r.id}')">ดูคำตอบทุกข้อ</button>
+                            <button type="button" class="btn btn-sm" onclick="delRecord('${r.id}')">ลบ</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('') || '<tr><td colspan="13" style="text-align:center; padding:24px;">ไม่พบข้อมูล</td></tr>';
+        }
+
+        function renderMatrixDb(list) {
+            const allLog = [...schema.logisticsTravel, ...schema.logisticsFood, ...schema.logisticsVenue];
+            document.getElementById('db-thead-matrix').innerHTML = `
+                <tr>
+                    <th>#</th><th>รหัส</th><th>ตำแหน่ง</th><th>สถาบัน</th><th>ชั้นปี</th><th>เพศ</th><th>สาขา</th><th>สัมพันธ์</th>
+                    ${schema.part2PrePost.map(q => `${q.hasPre ? `<th>${q.id}_ก่อน</th>` : ''}<th>${q.id}_หลัง</th>`).join('')}
+                    ${schema.compParticipant.map(q => `<th>${q.id}</th>`).join('')}
+                    ${schema.compStaff.map(q => `<th>${q.id}</th>`).join('')}
+                    ${allLog.map(x => `<th>${x.id}</th>`).join('')}
+                    ${schema.durationItems.map(d => `<th>${esc(d.text)}</th>`).join('')}
+                    ${schema.eventItems.map(ev => `<th>${ev.id}</th>`).join('')}
+                    <th>ภาพรวม</th><th>จัดต่อ</th><th>เปลี่ยนรูปแบบ</th><th>CUDSON</th><th>ดูรายคน</th>
+                </tr>
+            `;
+            document.getElementById('db-tbody-matrix').innerHTML = list.map((r, i) => {
+                const isCU = r.university.includes('จุฬา');
+                return `
+                    <tr>
+                        <td style="text-align:center;">${i + 1}</td>
+                        <td style="font-family:monospace; font-weight:700;">${esc(r.id)}</td>
+                        <td>${r.role === 'ผู้ปฏิบัติงาน' ? 'สตาฟ' : 'ผู้ร่วม'}</td>
+                        <td>${isCU ? 'CU' : 'MU'}</td>
+                        <td>${esc(r.year)}</td>
+                        <td>${esc(r.gender)}</td>
+                        <td>${r.major.includes('อุตสาหการ') ? 'อุตสาหการ' : (r.major.includes('บริบาล') ? 'บริบาล' : 'ยังไม่เลือก')}</td>
+                        <td style="text-align:center;">${r.relationship}</td>
+                        ${schema.part2PrePost.map(q => `${q.hasPre ? `<td style="text-align:center;">${r.prePost[`${q.id}_pre`] ?? '-'}</td>` : ''}<td style="text-align:center;">${r.prePost[`${q.id}_post`] ?? '-'}</td>`).join('')}
+                        ${schema.compParticipant.map(q => `<td style="text-align:center;">${r.competency?.[q.id] ?? '-'}</td>`).join('')}
+                        ${schema.compStaff.map(q => `<td style="text-align:center;">${r.competency?.[q.id] ?? '-'}</td>`).join('')}
+                        ${allLog.map(x => `<td style="text-align:center;">${r.logistics?.[x.id] ?? '-'}</td>`).join('')}
+                        ${schema.durationItems.map(d => `<td style="text-align:center;">${esc(r.duration?.[d.id] ?? '-')}</td>`).join('')}
+                        ${schema.eventItems.map(ev => `<td style="text-align:center;">${r.eventScores?.[ev.id] ?? '-'}</td>`).join('')}
+                        <td style="text-align:center;">${r.overallSatisfaction}</td>
+                        <td style="text-align:center;">${esc(r.continueProject)}</td>
+                        <td style="text-align:center;">${esc(r.changeFormat)}</td>
+                        <td style="text-align:center;">${!isCU ? '-' : (r.cudsonCompleted ? '✓' : '✗')}</td>
+                        <td style="text-align:center;"><button type="button" class="btn btn-black btn-sm" onclick="openModal('${r.id}')">ดูละเอียด</button></td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function openModal(id) {
+            currentModalId = id;
+            const list = getFilteredDbData();
+            const idx = list.findIndex(x => x.id === id);
+            const r = idx !== -1 ? list[idx] : responses.find(x => x.id === id);
+            if (!r) return;
+
+            const isCU = r.university.includes('จุฬา');
+            const isStaff = r.role === 'ผู้ปฏิบัติงาน';
+            const compList = isStaff ? schema.compStaff : schema.compParticipant;
+            const allLog = [...schema.logisticsTravel, ...schema.logisticsFood, ...schema.logisticsVenue];
+
+            document.getElementById('m-title').textContent = `รายละเอียดคำตอบรายบุคคล: ${r.id} (${r.role})`;
+            document.getElementById('m-sub').textContent = `เวลาที่ส่ง: ${new Date(r.timestamp).toLocaleString('th-TH')} | ${r.university}`;
+            document.getElementById('m-prev').disabled = idx <= 0;
+            document.getElementById('m-next').disabled = idx === -1 || idx >= list.length - 1;
+            document.getElementById('m-del').onclick = () => { closeModal(); delRecord(r.id); };
+
+            document.getElementById('m-body').innerHTML = `
+                <div class="black-section-bar first" style="margin-top:0;"><span>ส่วนที่ 1 ข้อมูลทั่วไป</span></div>
+                <div class="kv-grid">
+                    <div class="kv-box"><small>ตำแหน่ง</small><strong>${esc(r.role)}</strong></div>
+                    <div class="kv-box"><small>สถาบัน</small><strong>${esc(r.university)}</strong></div>
+                    <div class="kv-box"><small>ชั้นปี / เพศ</small><strong>${esc(r.year)} • ${esc(r.gender)}</strong></div>
+                    <div class="kv-box"><small>สาขาวิชา</small><strong>${esc(r.major)}</strong></div>
+                    <div class="kv-box" style="grid-column: span 2;"><small>ประสบการณ์เดิม</small><strong>${esc(r.experience)}</strong></div>
+                </div>
+
+                <div class="black-section-bar"><span>ส่วนที่ 2.1 – 2.2 ความสัมพันธ์ & ผลการเรียนรู้ เจตคติ (ก่อน-หลัง)</span></div>
+                <div class="kv-box"><small>ความสัมพันธ์อันดีระหว่างนิสิตนักศึกษา</small><strong>ระดับ ${r.relationship} / 5</strong></div>
+                <div class="table-scroll">
+                    <table class="doc-table">
+                        <thead><tr><th class="code-col">ข้อ</th><th class="left">ประเด็นการประเมิน</th><th style="width:65px;">ก่อน</th><th style="width:65px;">หลัง</th><th style="width:65px;">ผลต่าง</th></tr></thead>
+                        <tbody>
+                            ${schema.part2PrePost.map((q, k) => {
+                                const pre = q.hasPre ? r.prePost[`${q.id}_pre`] : null;
+                                const post = r.prePost[`${q.id}_post`];
+                                const diff = (pre !== null && post !== undefined) ? (post - pre) : null;
+                                return `<tr><td class="code-col">${k + 1}</td><td class="left">${esc(q.text)}</td><td style="text-align:center;">${pre ?? '-'}</td><td style="text-align:center; font-weight:700;">${post ?? '-'}</td><td style="text-align:center; font-weight:700;">${diff === null ? '-' : (diff > 0 ? '+' + diff : diff)}</td></tr>`;
+                            }).join('')}
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="black-section-bar"><span>ส่วนที่ 2.3 การพัฒนาศักยภาพ (${esc(r.role)})</span></div>
+                <div class="table-scroll">
+                    <table class="doc-table">
+                        <thead><tr><th class="code-col">ข้อ</th><th class="left">รายการทักษะ</th><th style="width:80px;">คะแนน</th></tr></thead>
+                        <tbody>
+                            ${compList.map((q, k) => `<tr><td class="code-col">${k + 1}</td><td class="left">${esc(q.text)}</td><td style="text-align:center; font-weight:700;">${r.competency?.[q.id] ?? '-'} / 5</td></tr>`).join('')}
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="black-section-bar"><span>ส่วนที่ 3 สถานที่ อาหาร การเดินทาง และระยะเวลา</span></div>
+                <div class="table-scroll">
+                    <table class="doc-table">
+                        <thead><tr><th class="code-col">ข้อ</th><th class="left">รายการประเมิน</th><th style="width:80px;">คะแนน</th></tr></thead>
+                        <tbody>
+                            ${allLog.map((x, k) => `<tr><td class="code-col">${k + 1}</td><td class="left">${esc(x.text)}</td><td style="text-align:center; font-weight:700;">${r.logistics?.[x.id] ?? '-'} / 5</td></tr>`).join('')}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="kv-grid">
+                    ${schema.durationItems.map(d => `<div class="kv-box"><small>ระยะเวลา: ${esc(d.text)}</small><strong>${esc(r.duration?.[d.id] ?? '-')}</strong></div>`).join('')}
+                </div>
+                <div class="kv-box"><small>ข้อเสนอแนะเพิ่มเติมส่วนที่ 3</small><strong>${esc(r.part3Suggestion || '-')}</strong></div>
+
+                <div class="black-section-bar"><span>ส่วนที่ 3.5 กิจกรรมการจัดงาน</span></div>
+                <div class="table-scroll">
+                    <table class="doc-table">
+                        <thead><tr><th class="code-col">ข้อ</th><th class="left">ข้อคำถาม</th><th style="width:80px;">คะแนน</th></tr></thead>
+                        <tbody>
+                            ${schema.eventItems.map((ev, k) => `<tr><td class="code-col">${k + 1}</td><td class="left">${esc(ev.text)}</td><td style="text-align:center; font-weight:700;">${r.eventScores?.[ev.id] ?? '-'} / 5</td></tr>`).join('')}
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="black-section-bar"><span>ส่วนที่ 4 ภาพรวมข้อเสนอแนะ & ส่วนที่ 5 CUDSON</span></div>
+                <div class="kv-grid">
+                    <div class="kv-box"><small>ความพึงพอใจภาพรวม</small><strong>${r.overallSatisfaction} / 5</strong></div>
+                    <div class="kv-box"><small>ควรจัดกิจกรรมนี้ต่อไปหรือไม่</small><strong>${esc(r.continueProject)}</strong></div>
+                    <div class="kv-box"><small>ต้องการเปลี่ยนแปลงรูปแบบหรือไม่</small><strong>${esc(r.changeFormat)}</strong></div>
+                    <div class="kv-box"><small>สถานะ CUDSON (เฉพาะจุฬาฯ)</small><strong>${!isCU ? 'ไม่ใช่นิสิตจุฬาฯ' : (r.cudsonCompleted ? '✓ ทำแบบประเมินแล้ว' : '✗ ยังไม่ทำ')}</strong></div>
+                </div>
+                ${schema.openEndedItems.map(o => `<div class="kv-box" style="margin-bottom:8px;"><small>${esc(o.text)}</small><strong>${esc(r.openEnded?.[o.id] || '-')}</strong></div>`).join('')}
+            `;
+
+            document.getElementById('detail-modal').classList.remove('hidden');
+        }
+
+        function navModal(step) {
+            const list = getFilteredDbData();
+            const idx = list.findIndex(x => x.id === currentModalId);
+            if (idx !== -1 && list[idx + step]) openModal(list[idx + step].id);
+        }
+
+        function closeModal() {
+            document.getElementById('detail-modal').classList.add('hidden');
+        }
+
+        async function delRecord(id) {
+            responses = responses.filter(r => r.id !== id);
+            saveLocalData();
+            if (db && currentUser) {
+                try {
+                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'cuxmu_2026_responses', id));
+                } catch (e) {}
+            }
+            renderDatabase();
+            renderDashboard();
+            toast(`ลบข้อมูล ${id} แล้ว`);
+        }
+
+        async function clearDatabase() {
+            const old = [...responses];
+            responses = [];
+            saveLocalData();
+            if (db && currentUser && old.length) {
+                try {
+                    const batch = writeBatch(db);
+                    old.slice(0, 450).forEach(r => {
+                        batch.delete(doc(db, 'artifacts', appId, 'public', 'data', 'cuxmu_2026_responses', r.id));
+                    });
+                    await batch.commit();
+                } catch (e) {}
+            }
+            renderDatabase();
+            renderDashboard();
+            toast('ล้างข้อมูลทั้งหมดเรียบร้อยแล้ว');
+        }
+
+        async function addMockRows(n) {
+            const mocks = generateMock(n, responses.length);
+            responses = [...mocks, ...responses];
+            saveLocalData();
+            if (db && currentUser) {
+                try {
+                    const batch = writeBatch(db);
+                    mocks.forEach(m => {
+                        batch.set(doc(db, 'artifacts', appId, 'public', 'data', 'cuxmu_2026_responses', m.id), m);
+                    });
+                    await batch.commit();
+                } catch (e) {}
+            }
+            renderDatabase();
+            renderDashboard();
+            toast(`เพิ่มข้อมูลจำลอง ${n} คนแล้ว`);
+        }
+
+        // ---------------------------------------------------------------------
+        // SEPARATED 2-REPORT EXCEL (.xls) & CSV EXPORTS
+        // ---------------------------------------------------------------------
+        function exportActiveReportExcel() {
+            exportReportExcel(activeReportMode);
+        }
+
+        function exportActiveReportCSV() {
+            exportReportCSV(activeReportMode);
+        }
+
+        function exportReportCSV(mode) {
+            const data = getFilteredDashData();
+            if (!data.length) return toast('ไม่มีข้อมูลสำหรับส่งออก');
+            const cell = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+
+            if (mode === 'pdf') {
+                // Report 1: Original PDF Structure
+                const headers = [
+                    'รหัส', 'วันเวลาที่ส่ง', 'เพศ', 'สถาบันการศึกษา', 'ชั้นปี', 'สาขาวิชา', 'ประสบการณ์เดิม',
+                    ...schema.part2PrePost.flatMap(q => q.hasPre ? [`${q.id}_ก่อน`, `${q.id}_หลัง`] : [`${q.id}_หลัง`]),
+                    ...schema.eventItems.map(ev => ev.id),
+                    ...schema.openEndedItems.map((o, i) => `ข้อเสนอแนะ_${i + 1}`)
+                ];
+                const rows = data.map(r => [
+                    r.id, new Date(r.timestamp).toLocaleString('th-TH'), r.gender, r.university, r.year, r.major, r.experience,
+                    ...schema.part2PrePost.flatMap(q => q.hasPre ? [r.prePost[`${q.id}_pre`] ?? '', r.prePost[`${q.id}_post`] ?? ''] : [r.prePost[`${q.id}_post`] ?? '']),
+                    ...schema.eventItems.map(ev => r.eventScores?.[ev.id] ?? ''),
+                    ...schema.openEndedItems.map(o => r.openEnded?.[o.id] || '')
+                ].map(cell).join(','));
+                downloadFile('\uFEFF' + [headers.map(cell).join(','), ...rows].join('\r\n'), 'text/csv;charset=utf-8;', 'CUxMU_2026_Report1_PDF_Version.csv');
+                toast('ส่งออก CSV รายงานชุดที่ 1 (ฉบับเล่ม PDF) เรียบร้อยแล้ว');
+            } else {
+                // Report 2: Google Form & Competency/Logistics/CUDSON Structure
+                const allLog = [...schema.logisticsTravel, ...schema.logisticsFood, ...schema.logisticsVenue];
+                const headers = [
+                    'รหัส', 'วันเวลาที่ส่ง', 'ตำแหน่ง', 'สถาบันการศึกษา', 'ชั้นปี', 'เพศ', 'สาขาวิชา', 'ความสัมพันธ์อันดี',
+                    ...schema.compParticipant.map(q => q.id),
+                    ...schema.compStaff.map(q => q.id),
+                    ...allLog.map(x => x.id),
+                    ...schema.durationItems.map(d => `เวลา_${d.text}`),
+                    'ข้อเสนอแนะส่วนที่3',
+                    'ความพึงพอใจภาพรวม', 'ควรจัดต่อหรือไม่', 'เปลี่ยนแปลงรูปแบบหรือไม่', 'CUDSON_จุฬาฯ'
+                ];
+                const rows = data.map(r => {
+                    const isCU = r.university.includes('จุฬา');
+                    return [
+                        r.id, new Date(r.timestamp).toLocaleString('th-TH'), r.role, r.university, r.year, r.gender, r.major, r.relationship,
+                        ...schema.compParticipant.map(q => r.competency?.[q.id] ?? ''),
+                        ...schema.compStaff.map(q => r.competency?.[q.id] ?? ''),
+                        ...allLog.map(x => r.logistics?.[x.id] ?? ''),
+                        ...schema.durationItems.map(d => r.duration?.[d.id] ?? ''),
+                        r.part3Suggestion || '',
+                        r.overallSatisfaction, r.continueProject, r.changeFormat,
+                        !isCU ? 'ไม่ใช่นิสิตจุฬาฯ' : (r.cudsonCompleted ? 'ทำแล้ว' : 'ยังไม่ทำ')
+                    ].map(cell).join(',');
+                });
+                downloadFile('\uFEFF' + [headers.map(cell).join(','), ...rows].join('\r\n'), 'text/csv;charset=utf-8;', 'CUxMU_2026_Report2_GoogleForm_Version.csv');
+                toast('ส่งออก CSV รายงานชุดที่ 2 (ฉบับ Google Form) เรียบร้อยแล้ว');
+            }
+        }
+
+        function exportCSV() {
+            if (!responses.length) return toast('ไม่มีข้อมูลสำหรับส่งออก');
+            const allLog = [...schema.logisticsTravel, ...schema.logisticsFood, ...schema.logisticsVenue];
+            const headers = [
+                'รหัส', 'วันเวลาที่ส่ง', 'ตำแหน่ง', 'มหาวิทยาลัย', 'ชั้นปี', 'เพศ', 'สาขาวิชา', 'ประสบการณ์เดิม', 'ความสัมพันธ์อันดี',
+                ...schema.part2PrePost.flatMap(q => q.hasPre ? [`${q.id}_ก่อน`, `${q.id}_หลัง`] : [`${q.id}_หลัง`]),
+                ...schema.compParticipant.map(q => q.id),
+                ...schema.compStaff.map(q => q.id),
+                ...allLog.map(x => x.id),
+                ...schema.durationItems.map(d => `เวลา_${d.text}`),
+                'ข้อเสนอแนะส่วนที่3',
+                ...schema.eventItems.map(ev => ev.id),
+                'ภาพรวม', 'ควรจัดต่อ', 'เปลี่ยนรูปแบบ',
+                ...schema.openEndedItems.map((o, i) => `ปลายเปิด_${i + 1}`),
+                'CUDSON'
+            ];
+            const cell = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+            const rows = responses.map(r => {
+                const isCU = r.university.includes('จุฬา');
+                return [
+                    r.id, new Date(r.timestamp).toLocaleString('th-TH'), r.role, r.university, r.year, r.gender, r.major, r.experience, r.relationship,
+                    ...schema.part2PrePost.flatMap(q => q.hasPre ? [r.prePost[`${q.id}_pre`] ?? '', r.prePost[`${q.id}_post`] ?? ''] : [r.prePost[`${q.id}_post`] ?? '']),
+                    ...schema.compParticipant.map(q => r.competency?.[q.id] ?? ''),
+                    ...schema.compStaff.map(q => r.competency?.[q.id] ?? ''),
+                    ...allLog.map(x => r.logistics?.[x.id] ?? ''),
+                    ...schema.durationItems.map(d => r.duration?.[d.id] ?? ''),
+                    r.part3Suggestion || '',
+                    ...schema.eventItems.map(ev => r.eventScores?.[ev.id] ?? ''),
+                    r.overallSatisfaction, r.continueProject, r.changeFormat,
+                    ...schema.openEndedItems.map(o => r.openEnded?.[o.id] || ''),
+                    !isCU ? 'ไม่ใช่นิสิตจุฬาฯ' : (r.cudsonCompleted ? 'ทำแล้ว' : 'ยังไม่ทำ')
+                ].map(cell).join(',');
+            });
+            downloadFile('\uFEFF' + [headers.map(cell).join(','), ...rows].join('\r\n'), 'text/csv;charset=utf-8;', 'CUxMU_Camp_2026_All_Data.csv');
+            toast('ส่งออกไฟล์ CSV รวมทั้งหมดเรียบร้อยแล้ว');
+        }
+
+        function exportReportExcel(mode) {
+            const data = getFilteredDashData();
+            if (!data.length) return toast('ไม่มีข้อมูลสำหรับส่งออก');
+            const xmlEsc = v => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+            const rowXml = (arr, head = false) => '<Row>' + arr.map(c => `<Cell${head ? ' ss:StyleID="H"' : ''}><Data ss:Type="${typeof c === 'number' && !isNaN(c) ? 'Number' : 'String'}">${xmlEsc(c)}</Data></Cell>`).join('') + '</Row>';
+
+            if (mode === 'pdf') {
+                // Report 1: Original PDF Excel Multi-Sheet
+                const s1Head = ['รหัส', 'เวลาที่ส่ง', 'เพศ', 'สถาบัน', 'ชั้นปี', 'สาขาวิชา', 'ประสบการณ์เดิม', ...schema.part2PrePost.flatMap(q => q.hasPre ? [`${q.id}_ก่อน`, `${q.id}_หลัง`] : [`${q.id}_หลัง`]), ...schema.eventItems.map(ev => ev.id), ...schema.openEndedItems.map((o, i) => `ข้อเสนอแนะ_${i + 1}`)];
+                const s1Body = data.map(r => rowXml([r.id, new Date(r.timestamp).toLocaleString('th-TH'), r.gender, r.university, r.year, r.major, r.experience, ...schema.part2PrePost.flatMap(q => q.hasPre ? [r.prePost[`${q.id}_pre`] ?? '', r.prePost[`${q.id}_post`] ?? ''] : [r.prePost[`${q.id}_post`] ?? '']), ...schema.eventItems.map(ev => r.eventScores?.[ev.id] ?? ''), ...schema.openEndedItems.map(o => r.openEnded?.[o.id] || '')]));
+
+                const s2Head = ['ข้อ', 'รหัส', 'ประเด็นการประเมิน (ส่วนที่ 2)', 'ก่อน_Mean', 'ก่อน_SD', 'หลัง_Mean', 'หลัง_SD', 'Gain'];
+                const s2Body = schema.part2PrePost.map((q, i) => {
+                    const pre = q.hasPre ? stats(data.map(r => r.prePost[`${q.id}_pre`])) : null;
+                    const post = stats(data.map(r => r.prePost[`${q.id}_post`]));
+                    return rowXml([i + 1, q.id, q.text, pre && pre.n ? Number(pre.mean.toFixed(2)) : '', pre && pre.n ? Number(pre.sd.toFixed(2)) : '', post.n ? Number(post.mean.toFixed(2)) : '', post.n ? Number(post.sd.toFixed(2)) : '', pre && pre.n ? Number((post.mean - pre.mean).toFixed(2)) : '']);
+                });
+
+                const s3Head = ['ข้อ', 'รหัส', 'กิจกรรมการจัดงาน (ส่วนที่ 3.5)', 'Mean', 'SD'];
+                const s3Body = schema.eventItems.map((ev, i) => {
+                    const st = stats(data.map(r => r.eventScores?.[ev.id]));
+                    return rowXml([i + 1, ev.id, ev.text, Number(st.mean.toFixed(2)), Number(st.sd.toFixed(2))]);
+                });
+
+                const wb = `<?xml version="1.0" encoding="UTF-8"?><?mso-application progid="Excel.Sheet"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Styles><Style ss:ID="H"><Font ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#111111" ss:Pattern="Solid"/></Style></Styles><Worksheet ss:Name="1_ข้อมูลดิบ_ฉบับเล่มPDF"><Table>${rowXml(s1Head, true)}${s1Body.join('')}</Table></Worksheet><Worksheet ss:Name="2_สถิติส่วนที่2_ก่อนหลัง"><Table>${rowXml(s2Head, true)}${s2Body.join('')}</Table></Worksheet><Worksheet ss:Name="3_สถิติส่วนที่3_จัดงาน"><Table>${rowXml(s3Head, true)}${s3Body.join('')}</Table></Worksheet></Workbook>`;
+                downloadFile(wb, 'application/vnd.ms-excel;charset=utf-8;', 'CUxMU_2026_Report1_PDF_Version.xls');
+                toast('ส่งออก Excel รายงานชุดที่ 1 (ฉบับเล่ม PDF) เรียบร้อยแล้ว');
+            } else {
+                // Report 2: Google Form & Competency/Logistics/CUDSON Multi-Sheet
+                const allLog = [...schema.logisticsTravel, ...schema.logisticsFood, ...schema.logisticsVenue];
+                const s1Head = ['รหัส', 'เวลาที่ส่ง', 'ตำแหน่ง', 'สถาบัน', 'ชั้นปี', 'เพศ', 'สาขาวิชา', 'ความสัมพันธ์อันดี', 'ความพึงพอใจภาพรวม', 'ควรจัดต่อ', 'เปลี่ยนรูปแบบ', 'CUDSON_จุฬาฯ', 'ข้อเสนอแนะสถานที่อาหารเวลา'];
+                const s1Body = data.map(r => {
+                    const isCU = r.university.includes('จุฬา');
+                    return rowXml([r.id, new Date(r.timestamp).toLocaleString('th-TH'), r.role, r.university, r.year, r.gender, r.major, r.relationship, r.overallSatisfaction, r.continueProject, r.changeFormat, !isCU ? '-' : (r.cudsonCompleted ? 'ทำแล้ว' : 'ยังไม่ทำ'), r.part3Suggestion || '']);
+                });
+
+                const s2Head = ['กลุ่ม', 'ข้อ', 'รหัส', 'รายการพัฒนาศักยภาพ (Competency)', 'N', 'Mean', 'SD'];
+                const partSub = data.filter(r => r.role === 'ผู้เข้าร่วมงาน');
+                const staffSub = data.filter(r => r.role === 'ผู้ปฏิบัติงาน');
+                const s2Body = [
+                    ...schema.compParticipant.map((q, i) => { const st = stats(partSub.map(r => r.competency?.[q.id])); return rowXml(['ผู้เข้าร่วมงาน', i + 1, q.id, q.text, st.n, Number(st.mean.toFixed(2)), Number(st.sd.toFixed(2))]); }),
+                    ...schema.compStaff.map((q, i) => { const st = stats(staffSub.map(r => r.competency?.[q.id])); return rowXml(['ผู้ปฏิบัติงาน', i + 1, q.id, q.text, st.n, Number(st.mean.toFixed(2)), Number(st.sd.toFixed(2))]); })
+                ];
+
+                const s3Head = ['รหัส', 'รายการประเมินการเดินทาง/อาหาร/สถานที่', 'Mean', 'SD'];
+                const s3Body = allLog.map(x => { const st = stats(data.map(r => r.logistics?.[x.id])); return rowXml([x.id, x.text, Number(st.mean.toFixed(2)), Number(st.sd.toFixed(2))]); });
+
+                const wb = `<?xml version="1.0" encoding="UTF-8"?><?mso-application progid="Excel.Sheet"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Styles><Style ss:ID="H"><Font ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#111111" ss:Pattern="Solid"/></Style></Styles><Worksheet ss:Name="1_ข้อมูลดิบ_GoogleForm"><Table>${rowXml(s1Head, true)}${s1Body.join('')}</Table></Worksheet><Worksheet ss:Name="2_สถิติศักยภาพ_Competency"><Table>${rowXml(s2Head, true)}${s2Body.join('')}</Table></Worksheet><Worksheet ss:Name="3_สถิติเดินทางอาหารสถานที่"><Table>${rowXml(s3Head, true)}${s3Body.join('')}</Table></Worksheet></Workbook>`;
+                downloadFile(wb, 'application/vnd.ms-excel;charset=utf-8;', 'CUxMU_2026_Report2_GoogleForm_Version.xls');
+                toast('ส่งออก Excel รายงานชุดที่ 2 (ฉบับ Google Form) เรียบร้อยแล้ว');
+            }
+        }
+
+        function downloadFile(content, mime, filename) {
+            const blob = new Blob([content], { type: mime });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+
+        // ---------------------------------------------------------------------
+        // MOCK GENERATOR & TOAST
+        // ---------------------------------------------------------------------
+        function generateMock(count, offset = 0) {
+            const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+            const univs = ['คณะเภสัชศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย', 'คณะเภสัชศาสตร์ มหาวิทยาลัยมหิดล'];
+            const roles = ['ผู้เข้าร่วมงาน', 'ผู้เข้าร่วมงาน', 'ผู้ปฏิบัติงาน'];
+            const years = ['ปีที่ 1', 'ปีที่ 2', 'ปีที่ 3', 'ปีที่ 4', 'ปีที่ 5', 'ปีที่ 6'];
+            const out = [];
+            for (let i = 0; i < count; i++) {
+                const univ = univs[i % 2];
+                const isCU = univ.includes('จุฬา');
+                const role = roles[i % roles.length];
+                const year = years[i % years.length];
+                const major = (!isCU && ['ปีที่ 1', 'ปีที่ 2', 'ปีที่ 3', 'ปีที่ 4'].includes(year) && i % 3 === 0)
+                    ? 'ยังไม่เลือกสาขาวิชาชีพ (สำหรับ MU ปี 1-4)'
+                    : pick(['เภสัชกรรมอุตสาหการ (Pharmaceutical Sciences)', 'การบริบาลทางเภสัชกรรม (Pharmaceutical Care)']);
+                const prePost = {};
+                schema.part2PrePost.forEach(q => {
+                    if (q.hasPre) {
+                        const p = pick([2, 3, 3, 4]);
+                        prePost[`${q.id}_pre`] = p;
+                        prePost[`${q.id}_post`] = Math.min(5, p + pick([1, 2]));
+                    } else {
+                        prePost[`${q.id}_post`] = pick([4, 5]);
+                    }
+                });
+                const competency = {};
+                (role === 'ผู้ปฏิบัติงาน' ? schema.compStaff : schema.compParticipant).forEach(q => competency[q.id] = pick([3, 4, 4, 5, 5]));
+                const logistics = {};
+                [...schema.logisticsTravel, ...schema.logisticsFood, ...schema.logisticsVenue].forEach(x => logistics[x.id] = pick([4, 4, 5, 5]));
+                const duration = {};
+                schema.durationItems.forEach(d => duration[d.id] = pick(['เหมาะสม', 'เหมาะสม', 'เหมาะสม', 'เร่งให้เร็วขึ้นได้']));
+                const eventScores = {};
+                schema.eventItems.forEach(ev => eventScores[ev.id] = pick([4, 4, 5, 5]));
+                const openEnded = {};
+                schema.openEndedItems.forEach((o, k) => {
+                    openEnded[o.id] = k === 0
+                        ? 'ฐานการคัดแยกและกำจัดยาเหลือใช้ รวมถึงระบบบำบัดน้ำเสียในโรงงานยา เปิดมุมมองใหม่เกี่ยวกับวงจรชีวิตยาชัดเจนมาก'
+                        : (k === 1 ? 'ประทับใจมิตรภาพระหว่างนิสิตจุฬาฯ และนักศึกษามหิดล บรรยากาศอบอุ่นเป็นกันเอง' : 'อยากให้เพิ่มเวลาในแต่ละฐานกิจกรรมอีกเล็กน้อย');
+                });
+                const randTag = Math.random().toString(36).substring(2, 6).toUpperCase();
+                out.push({
+                    id: `SIM-${String(offset + count - i).padStart(3, '0')}-${randTag}`,
+                    timestamp: new Date(Date.now() - i * 60000).toISOString(),
+                    gender: pick(['ชาย', 'หญิง', 'หญิง']),
+                    university: univ,
+                    year,
+                    major,
+                    experience: pick(['ไม่เคยเรียนหรือเข้าร่วมกิจกรรมที่เกี่ยวข้องมาก่อน', 'เคยได้รับความรู้เบื้องต้นจากรายวิชาในหลักสูตร หรือสื่อออนไลน์ทั่วไป', 'เคยเข้าร่วมโครงการ/ค่ายวิชาการ หรือทำกิจกรรมที่เกี่ยวข้องโดยตรง']),
+                    role,
+                    relationship: pick([4, 5, 5]),
+                    prePost,
+                    competency,
+                    logistics,
+                    duration,
+                    part3Suggestion: i % 3 === 0 ? 'การเดินทางสะดวก สถานที่สะอาด อาหารเพียงพอ' : '',
+                    eventScores,
+                    overallSatisfaction: pick([4, 5, 5]),
+                    continueProject: pick(['ควรจัด', 'ควรจัด', 'จัดหรือไม่จัดก็ได้']),
+                    changeFormat: pick(['ไม่ต้องการเปลี่ยนแปลง', 'ต้องการเปลี่ยนแปลง']),
+                    openEnded,
+                    cudsonCompleted: isCU ? (i % 5 !== 0) : null
+                });
+            }
+            return out;
+        }
+
+        function toast(msg) {
+            const w = document.getElementById('toast-wrap');
+            const d = document.createElement('div');
+            d.className = 'toast-item';
+            d.textContent = msg;
+            w.appendChild(d);
+            setTimeout(() => d.remove(), 3200);
+        }
+
+        // Expose functions to global window for inline HTML handlers
+        Object.assign(window, {
+            copyParticipantLink, setParticipantMode, switchTab, demoFillForm, resetForm,
+            startNextResponse, handleFormSubmit, onRoleOrUnivChange, copyCudsonLink,
+            saveDraft, flushPendingQueue, editQuestion, togglePreRow, addQuestionItem,
+            removeQuestion, saveCudsonUrls, resetSchemaDefault, switchReportMode,
+            toggleYearPill, resetFilters, renderDashboard, renderDashComments,
+            switchDbMode, renderDatabase, openModal, navModal, closeModal,
+            delRecord, clearDatabase, addMockRows, exportActiveReportExcel,
+            exportActiveReportCSV, exportReportExcel, exportCSV
+        });
+
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
