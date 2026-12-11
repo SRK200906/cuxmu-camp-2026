@@ -907,8 +907,8 @@
     function applyViewportScale() {
       const wrapper = document.getElementById("app-wrapper");
       const viewport = document.getElementById("scale-viewport");
-      wrapper.style.transform = "none";
-      viewport.style.height = "auto";
+      if (wrapper) wrapper.style.transform = "none";
+      if (viewport) viewport.style.height = "auto";
     }
 
     window.addEventListener("resize", applyViewportScale);
@@ -1392,6 +1392,59 @@
       });
       html += `</tbody></table>`;
 
+      // Section 5: Open-Ended Responses grouped by each question
+      const openQuestions = [
+        {
+          key: "open1",
+          title: 'ข้อ 1: ประเด็นความรู้หรือกิจกรรมฐานใดในค่ายนี้ ที่ทำให้ท่านเกิด "มุมมองใหม่" หรือ "ความตระหนักรู้" เกี่ยวกับวงจรชีวิตของยามากที่สุด? เพราะเหตุใด?'
+        },
+        {
+          key: "open2",
+          title: "ข้อ 2: สิ่งที่ท่านประทับใจมากที่สุดในการเข้าร่วมโครงการค่ายสองเม็ดสัมพันธ์ครั้งนี้:"
+        },
+        {
+          key: "open3",
+          title: "ข้อ 3: ข้อเสนอแนะเพื่อการพัฒนาปรับปรุงการจัดโครงการ หรือประเด็นที่อยากให้เพิ่มเติมในครั้งถัดไป:"
+        }
+      ];
+
+      html += `<div class="sub-heading" style="margin-top:28px;">สรุปผลส่วนที่ 5: คำตอบปลายเปิดและข้อเสนอแนะ (แยกตามรายข้อคำถาม)</div>`;
+      openQuestions.forEach(oq => {
+        const answers = list.filter(r => (r[oq.key] || "").trim() !== "" && (r[oq.key] || "").trim() !== "-");
+        html += `
+          <div style="border:1.5px solid var(--border-dark); background:#ffffff; margin-bottom:16px;">
+            <div style="background:var(--accent-soft); border-bottom:1px solid var(--border-dark); padding:10px 14px; font-weight:700; font-size:14px; color:var(--ink-primary);">
+              ${oq.title} <span style="color:var(--accent); font-weight:700;">(${answers.length} คำตอบ)</span>
+            </div>
+            <div style="padding:10px 14px; max-height:360px; overflow-y:auto;">
+        `;
+        if (answers.length === 0) {
+          html += `<div style="color:var(--ink-muted); font-size:13px; padding:6px 0;">ยังไม่มีคำตอบในข้อนี้</div>`;
+        } else {
+          html += `<table class="eval-table" style="margin-bottom:0;"><thead><tr><th style="width:45px;">ที่</th><th style="width:230px;">ผู้ตอบ (รหัส / สถานะ / สถาบัน)</th><th class="col-question">คำตอบ</th></tr></thead><tbody>`;
+          answers.forEach((r, idx) => {
+            const uniShort = (r.university || "").includes("จุฬา") ? "จุฬาฯ" : "มหิดล";
+            const safeText = String(r[oq.key] || "")
+              .replace(/&/g, "&amp;")
+              .replace(/</g, "&lt;")
+              .replace(/>/g, "&gt;")
+              .replace(/\n/g, "<br/>");
+            html += `
+              <tr>
+                <td style="text-align:center; font-weight:600;">${idx + 1}</td>
+                <td style="font-size:12.5px;">
+                  <strong>${r.refCode || "-"}</strong><br/>
+                  <span style="color:var(--ink-secondary);">${r.role || "-"} • ${uniShort} (${r.year || "-"})</span>
+                </td>
+                <td style="line-height:1.55;">${safeText}</td>
+              </tr>
+            `;
+          });
+          html += `</tbody></table>`;
+        }
+        html += `</div></div>`;
+      });
+
       document.getElementById("dashboard-tables-area").innerHTML = html;
       applyViewportScale();
     };
@@ -1579,3 +1632,4 @@
   </script>
 </body>
 </html>
+No results found for 'เชื่อมต่อ Cloud Real-time แล้ว'
