@@ -881,7 +881,7 @@
               <th>สถานะ</th>
               <th>สถาบัน</th>
               <th>ชั้นปี</th>
-              <th style="width:120px;">จัดการ</th>
+              <th style="width:235px;">จัดการ</th>
             </tr>
           </thead>
           <tbody id="responses-tbody"></tbody>
@@ -923,7 +923,7 @@
   <!-- Firebase SDK & App Logic -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp, deleteDoc, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyABrZ3hNOouXrzQUz0JgnglBniOIWgt85I",
@@ -1810,18 +1810,97 @@
         tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:20px; color:#6b7280;">ยังไม่มีข้อมูลในระบบ</td></tr>`;
         return;
       }
-      tbody.innerHTML = allResponses.map((r, idx) => `
+      tbody.innerHTML = allResponses.map((r, idx) => {
+        const isStaff = r.role === "ผู้ปฏิบัติงาน";
+        const roleBadge = isStaff
+          ? `<span style="background:#0f766e;color:#fff;padding:2px 8px;font-size:12px;font-weight:600;">ผู้ปฏิบัติงาน</span>`
+          : `<span style="background:#e5e7eb;color:#111827;padding:2px 8px;font-size:12px;font-weight:600;">ผู้เข้าร่วมงาน</span>`;
+        const switchLabel = isStaff ? "เปลี่ยนเป็น ผู้เข้าร่วม" : "เปลี่ยนเป็น ผู้ปฏิบัติงาน";
+        return `
         <tr>
           <td style="text-align:center;">${idx + 1}</td>
           <td>${r.submittedAtISO ? new Date(r.submittedAtISO).toLocaleString("th-TH") : "-"}</td>
           <td style="font-weight:600;">${r.refCode || "-"}</td>
-          <td>${r.role || "-"}</td>
+          <td>${roleBadge}</td>
           <td>${(r.university || "").includes("จุฬา") ? "จุฬาฯ" : "มหิดล"}</td>
           <td style="text-align:center;">${r.year || "-"}</td>
-          <td style="text-align:center;"><button type="button" class="btn" style="padding:4px 10px; font-size:12.5px;" onclick="openDetailModal(${idx})">ดูรายละเอียด</button></td>
+          <td style="text-align:center; white-space:nowrap;">
+            <button type="button" class="btn" style="padding:4px 8px; font-size:12px; border-color:#0f766e; color:#0f766e;" onclick="toggleRespondentRole('${r.id}')">${switchLabel}</button>
+            <button type="button" class="btn" style="padding:4px 8px; font-size:12px;" onclick="openDetailModal(${idx})">ดูรายละเอียด</button>
+          </td>
         </tr>
-      `).join("");
+      `;}).join("");
     }
+
+    
+    window.toggleRespondentRole = async function (docId) {
+      if (!db || !isOnline) {
+        alert("กรุณารอให้เชื่อมต่อ Cloud Firestore ก่อนแก้ไขข้อมูล");
+        return;
+      }
+      const r = allResponses.find(item => item.id === docId);
+      if (!r) return;
+
+      const currentRole = r.role || "ผู้เข้าร่วมงาน";
+      const nextRole = currentRole === "ผู้ปฏิบัติงาน" ? "ผู้เข้าร่วมงาน" : "ผู้ปฏิบัติงาน";
+      const uniShort = (r.university || "").includes("จุฬา") ? "จุฬาฯ" : "มหิดล";
+
+      if (!confirm(`ยืนยันเปลี่ยนสถานะของ ${r.refCode || docId} (${uniShort} ${r.year || ""})\nจาก "${currentRole}" → "${nextRole}" ?`)) {
+        return;
+      }
+
+      const oldScores = { ...(r.scores || {}) };
+      const newScores = { ...oldScores };
+
+      if (nextRole === "ผู้ปฏิบัติงาน") {
+        // แปลงคะแนนทักษะ PT1-PT11 เดิมให้สอดคล้องกับ ST1-ST18 (ข้อที่ตรงกัน + ค่าเฉลี่ยทักษะเดิมสำหรับข้อเฉพาะสตาฟ)
+        const ptVals = PARTICIPANT_SKILLS.map(s => Number(oldScores[s.id])).filter(n => !isNaN(n) && n > 0);
+        const ptAvg = ptVals.length ? Math.round(ptVals.reduce((a, b) => a + b, 0) / ptVals.length) : null;
+        const ptToSt = {
+          ST4: oldScores.PT1,
+          ST5: oldScores.PT2,
+          ST13: oldScores.PT3,
+          ST16: oldScores.PT5,
+          ST17: oldScores.PT11,
+          ST18: oldScores.PT8
+        };
+        STAFF_SKILLS.forEach(st => {
+          if (!newScores[st.id]) {
+            if (ptToSt[st.id]) newScores[st.id] = ptToSt[st.id];
+            else if (ptAvg) newScores[st.id] = ptAvg;
+          }
+        });
+      } else {
+        // แปลงกลับจาก ST1-ST18 เป็น PT1-PT11
+        const stVals = STAFF_SKILLS.map(s => Number(oldScores[s.id])).filter(n => !isNaN(n) && n > 0);
+        const stAvg = stVals.length ? Math.round(stVals.reduce((a, b) => a + b, 0) / stVals.length) : null;
+        const stToPt = {
+          PT1: oldScores.ST4,
+          PT2: oldScores.ST5,
+          PT3: oldScores.ST13,
+          PT5: oldScores.ST16,
+          PT8: oldScores.ST18,
+          PT11: oldScores.ST17
+        };
+        PARTICIPANT_SKILLS.forEach(pt => {
+          if (!newScores[pt.id]) {
+            if (stToPt[pt.id]) newScores[pt.id] = stToPt[pt.id];
+            else if (stAvg) newScores[pt.id] = stAvg;
+          }
+        });
+      }
+
+      try {
+        await updateDoc(doc(db, COLLECTION_NAME, docId), {
+          role: nextRole,
+          scores: newScores,
+          roleCorrectedManually: true
+        });
+      } catch (err) {
+        console.error(err);
+        alert("เกิดข้อผิดพลาดในการอัปเดตสถานะ: " + err.message);
+      }
+    };
 
     window.openDetailModal = function (idx) {
       const r = allResponses[idx];
@@ -2192,4 +2271,3 @@
   </script>
 </body>
 </html>
-Processed and analyzed in code
