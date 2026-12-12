@@ -797,11 +797,11 @@
         <!-- Dual Report Export Box -->
         <div style="border:1.5px solid var(--accent); background:var(--accent-soft); padding:16px 20px; margin-bottom:22px;">
           <div style="font-weight:700; font-size:15px; color:var(--ink-primary); margin-bottom:10px;">ส่งออกรายงานผลประเมิน (แยกตามรูปแบบเอกสาร)</div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:14px;">
             <div style="background:#ffffff; border:1px solid var(--border-dark); padding:14px;">
               <div style="font-weight:700; font-size:14px;">1. รายงานสรุปผลฉบับเล่มโครงการ (PDF Style)</div>
               <p style="font-size:12.5px; color:var(--ink-secondary); margin:4px 0 10px 0;">เฉพาะหัวข้อหลักตามเล่มโครงการ (ข้อมูลทั่วไป, ส่วนที่ 2 K1–At4, ส่วนที่ 3.5 Act1–O1, ข้อเสนอแนะ)</p>
-              <div style="display:flex; gap:8px;">
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
                 <button type="button" class="btn btn-accent" onclick="exportExcel('pdf_report')">ดาวน์โหลด Excel (.xlsx)</button>
                 <button type="button" class="btn" onclick="exportCSV('pdf_report')">CSV</button>
               </div>
@@ -809,9 +809,17 @@
             <div style="background:#ffffff; border:1px solid var(--border-dark); padding:14px;">
               <div style="font-weight:700; font-size:14px;">2. รายงานข้อมูลฉบับเต็มทั้งหมด (Full Dataset)</div>
               <p style="font-size:12.5px; color:var(--ink-secondary); margin:4px 0 10px 0;">รวมทุกข้อคำถาม (ส่วนที่ 1–6, การเดินทาง 3.1, อาหาร 3.2, สถานที่ 3.3, เวลา 3.4, ภาพรวม 3.5, ทักษะ 18/11 ข้อ)</p>
-              <div style="display:flex; gap:8px;">
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
                 <button type="button" class="btn btn-dark" onclick="exportExcel('full_report')">ดาวน์โหลด Excel (.xlsx)</button>
                 <button type="button" class="btn" onclick="exportCSV('full_report')">CSV</button>
+              </div>
+            </div>
+            <div style="background:#ffffff; border:1.5px solid #15803d; padding:14px;">
+              <div style="font-weight:700; font-size:14px; color:#15803d;">3. รายงานสรุปผลวิเคราะห์สำเร็จรูป (Summary Report)</div>
+              <p style="font-size:12.5px; color:var(--ink-secondary); margin:4px 0 10px 0;">ตารางสรุปค่าเฉลี่ย (x̄), SD, ร้อยละ (%) และข้อเสนอแนะครบทุกส่วน พร้อมแนบเล่มโครงการ</p>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-accent" style="background:#15803d; border-color:#15803d;" onclick="exportSummaryPDF()">พิมพ์ / บันทึก PDF</button>
+                <button type="button" class="btn" onclick="exportSummaryExcel()">Excel สรุปผล (.xlsx)</button>
               </div>
             </div>
           </div>
@@ -854,10 +862,14 @@
 
       <!-- VIEW 3: INDIVIDUAL RESPONSES -->
       <section id="view-responses" class="paper-sheet hidden">
-        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid var(--border-dark); padding-bottom:14px; margin-bottom:18px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; border-bottom:2px solid var(--border-dark); padding-bottom:14px; margin-bottom:18px;">
           <div>
             <h2 style="font-size:19px; font-weight:700;">ฐานข้อมูลผู้ตอบแบบประเมินรายบุคคล</h2>
-            <p style="font-size:13px; color:var(--ink-secondary);">คลิก "ดูรายละเอียด" เพื่อตรวจสอบคำตอบรายข้อของแต่ละชุด</p>
+            <p style="font-size:13px; color:var(--ink-secondary);">คลิก "ดูรายละเอียด" เพื่อตรวจสอบคำตอบรายข้อของแต่ละชุด หรือนำเข้าไฟล์สำรองเพื่อกู้คืนข้อมูล</p>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <input type="file" id="restore-file-input" accept=".csv,.xlsx,.xls" class="hidden" onchange="handleRestoreFile(event)" />
+            <button type="button" class="btn btn-accent" id="restore-btn" onclick="document.getElementById('restore-file-input').click()">กู้คืนข้อมูลจากไฟล์สำรอง (.csv / .xlsx)</button>
           </div>
         </div>
         <table class="eval-table">
@@ -1102,7 +1114,7 @@
 
         if (role === "ผู้ปฏิบัติงาน") {
           titleEl.textContent = "แบบประเมินความพึงพอใจและการพัฒนาสมรรถนะ CUDSON Competency (ผู้ปฏิบัติงาน)";
-          const staffUrl = "https://cudson.chula.ac.th/#/activity/survey/3457?role=staff";
+          const staffUrl = "https://cudson.chula.ac.th/#/activity/survey/3457?role=operator";
           urlEl.href = staffUrl;
           urlEl.textContent = staffUrl;
           openBtn.href = staffUrl;
@@ -1395,6 +1407,104 @@
       } catch (err) {
         console.error(err);
         alert("เกิดข้อผิดพลาดในการลบข้อมูลซ้ำ: " + err.message);
+      }
+    };
+
+    window.handleRestoreFile = async function (e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      if (!db || !isOnline) {
+        alert("กรุณารอให้เชื่อมต่อ Cloud Firestore สำเร็จก่อนทำการกู้คืนข้อมูล");
+        e.target.value = "";
+        return;
+      }
+
+      const btn = document.getElementById("restore-btn");
+      btn.disabled = true;
+      btn.textContent = "กำลังอ่านไฟล์และกู้คืน...";
+
+      try {
+        const buf = await file.arrayBuffer();
+        const wb = XLSX.read(buf, { type: "array" });
+        const ws = wb.Sheets[wb.SheetNames[0]];
+        const rows = XLSX.utils.sheet_to_json(ws, { defval: "" });
+
+        if (!rows || rows.length === 0) {
+          alert("ไม่พบข้อมูลในไฟล์ที่อัปโหลด");
+          return;
+        }
+
+        const existingRefs = new Set(allResponses.map(r => (r.refCode || "").trim()).filter(Boolean));
+        const existingSigs = new Set(allResponses.map(r => buildSignature(r)));
+
+        const metaCols = new Set([
+          "ลำดับ", "รหัสอ้างอิง", "เวลาที่ส่ง", "สถานะ", "เพศ", "สถาบัน", "ชั้นปี", "สาขาวิชา",
+          "ประสบการณ์ก่อนเข้าร่วม", "ความพึงพอใจโดยภาพรวม", "ควรจัดกิจกรรมต่อไปหรือไม่",
+          "ต้องการเปลี่ยนแปลงรูปแบบหรือไม่", "ภาพรวม_ความพึงพอใจโดยภาพรวม",
+          "ภาพรวม_ควรจัดกิจกรรมต่อไปหรือไม่", "ภาพรวม_ต้องการเปลี่ยนแปลงรูปแบบหรือไม่",
+          "ข้อเสนอแนะ1", "ข้อเสนอแนะ2", "ข้อเสนอแนะ3",
+          "ข้อคิดเห็น_1_มุมมองใหม่", "ข้อคิดเห็น_2_ความประทับใจ", "ข้อคิดเห็น_3_ข้อเสนอแนะ",
+          "ยืนยัน_CUDSON"
+        ]);
+
+        let restoredCount = 0;
+        let skippedCount = 0;
+
+        for (let i = 0; i < rows.length; i++) {
+          const row = rows[i];
+          const refCode = String(row["รหัสอ้างอิง"] || `CUxMU-RESTORE-${i + 1}`).trim();
+          const scores = {};
+
+          Object.entries(row).forEach(([col, val]) => {
+            if (metaCols.has(col)) return;
+            if (val === "" || val === null || val === undefined || String(val) === "NaN") return;
+            const codeKey = col.split(" ")[0].replace(/^\[.*?\]\s*/, "");
+            const numVal = Number(val);
+            if (!isNaN(numVal) && numVal >= 1 && numVal <= 5) {
+              scores[codeKey] = numVal;
+            }
+          });
+
+          const payload = {
+            refCode,
+            submittedAtISO: row["เวลาที่ส่ง"] ? String(row["เวลาที่ส่ง"]) : new Date(Date.now() - (rows.length - i) * 1000).toISOString(),
+            role: String(row["สถานะ"] || "ผู้เข้าร่วมงาน").trim(),
+            gender: String(row["เพศ"] || "-").trim(),
+            university: String(row["สถาบัน"] || "").trim(),
+            year: String(row["ชั้นปี"] || "").trim(),
+            major: String(row["สาขาวิชา"] || "-").trim(),
+            experience: String(row["ประสบการณ์ก่อนเข้าร่วม"] || "-").trim(),
+            overallSatisfaction: String(row["ความพึงพอใจโดยภาพรวม"] || row["ภาพรวม_ความพึงพอใจโดยภาพรวม"] || "").trim(),
+            shouldContinue: String(row["ควรจัดกิจกรรมต่อไปหรือไม่"] || row["ภาพรวม_ควรจัดกิจกรรมต่อไปหรือไม่"] || "").trim(),
+            wantChange: String(row["ต้องการเปลี่ยนแปลงรูปแบบหรือไม่"] || row["ภาพรวม_ต้องการเปลี่ยนแปลงรูปแบบหรือไม่"] || "").trim(),
+            scores,
+            open1: String(row["ข้อเสนอแนะ1"] || row["ข้อคิดเห็น_1_มุมมองใหม่"] || "").trim(),
+            open2: String(row["ข้อเสนอแนะ2"] || row["ข้อคิดเห็น_2_ความประทับใจ"] || "").trim(),
+            open3: String(row["ข้อเสนอแนะ3"] || row["ข้อคิดเห็น_3_ข้อเสนอแนะ"] || "").trim(),
+            cudsonConfirmed: String(row["ยืนยัน_CUDSON"] || "-").trim(),
+            createdAt: serverTimestamp()
+          };
+
+          const sig = buildSignature(payload);
+          if (existingRefs.has(refCode) || existingSigs.has(sig)) {
+            skippedCount++;
+            continue;
+          }
+
+          await addDoc(collection(db, COLLECTION_NAME), payload);
+          existingRefs.add(refCode);
+          existingSigs.add(sig);
+          restoredCount++;
+        }
+
+        alert(`กู้คืนข้อมูลสำเร็จ ${restoredCount} รายการ! (ข้ามรายการที่มีอยู่แล้ว ${skippedCount} รายการ)`);
+      } catch (err) {
+        console.error(err);
+        alert("เกิดข้อผิดพลาดในการกู้คืนข้อมูล: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "กู้คืนข้อมูลจากไฟล์สำรอง (.csv / .xlsx)";
+        e.target.value = "";
       }
     };
 
@@ -1808,9 +1918,278 @@
       }
     }
 
+
+    function calcStats(arr) {
+      const nums = arr.map(Number).filter(n => !isNaN(n) && n > 0);
+      if (!nums.length) return { mean: "-", sd: "-", n: 0 };
+      const mean = nums.reduce((a, b) => a + b, 0) / nums.length;
+      const sd = nums.length > 1
+        ? Math.sqrt(nums.reduce((s, v) => s + Math.pow(v - mean, 2), 0) / (nums.length - 1))
+        : 0;
+      return { mean: mean.toFixed(2), sd: sd.toFixed(2), n: nums.length };
+    }
+
+    window.exportSummaryPDF = function () {
+      const list = getFilteredResponses();
+      if (!list.length) return alert("ยังไม่มีข้อมูลสำหรับสรุปผล");
+
+      const roleVal = document.getElementById("filter-role")?.value || "ALL";
+      const uniVal = document.getElementById("filter-uni")?.value || "ALL";
+      const filterLabel = (roleVal === "ALL" && uniVal === "ALL")
+        ? "ข้อมูลทั้งหมด (ทุกสถานะ / ทุกสถาบัน)"
+        : `ตัวกรอง: ${roleVal === "ALL" ? "ทุกสถานะ" : roleVal} | ${uniVal === "ALL" ? "ทุกสถาบัน" : uniVal}`;
+
+      const countBy = (fn) => {
+        const map = {};
+        list.forEach(r => { const k = fn(r) || "ไม่ระบุ"; map[k] = (map[k] || 0) + 1; });
+        return Object.entries(map)
+          .sort((a, b) => b[1] - a[1])
+          .map(([k, v]) => `${k}: <strong>${v} คน</strong> (${((v / list.length) * 100).toFixed(2)}%)`)
+          .join(" &nbsp;|&nbsp; ");
+      };
+
+      let s2BeforeAll = [], s2AfterAll = [];
+      const sec2Rows = SEC2_ITEMS.map(it => {
+        const bVals = it.hasBefore ? list.map(r => r.scores?.[`${it.id}_before`]).map(Number).filter(n => !isNaN(n) && n > 0) : [];
+        const aVals = list.map(r => r.scores?.[`${it.id}_after`]).map(Number).filter(n => !isNaN(n) && n > 0);
+        s2BeforeAll.push(...bVals);
+        s2AfterAll.push(...aVals);
+        const b = calcStats(bVals);
+        const a = calcStats(aVals);
+        const diff = (it.hasBefore && b.mean !== "-" && a.mean !== "-") ? `+${(Number(a.mean) - Number(b.mean)).toFixed(2)}` : "-";
+        return `<tr>
+          <td style="text-align:center;font-weight:700;">${it.id}</td>
+          <td>${it.text}</td>
+          <td style="text-align:center;">${it.hasBefore ? `${b.mean} ± ${b.sd}` : "-"}</td>
+          <td style="text-align:center;font-weight:700;">${a.mean} ± ${a.sd}</td>
+          <td style="text-align:center;font-weight:700;color:#15803d;">${diff}</td>
+        </tr>`;
+      }).join("");
+      const s2BTotal = calcStats(s2BeforeAll);
+      const s2ATotal = calcStats(s2AfterAll);
+      const s2DiffTotal = (s2BTotal.mean !== "-" && s2ATotal.mean !== "-") ? `+${(Number(s2ATotal.mean) - Number(s2BTotal.mean)).toFixed(2)}` : "-";
+
+      const sec3Groups = [
+        { title: "3.1 การเดินทางไปยังสถานที่จัดกิจกรรม", items: SEC3_1_ITEMS },
+        { title: "3.2 อาหารและเครื่องดื่ม", items: SEC3_2_ITEMS },
+        { title: "3.3 สถานที่จัดกิจกรรม", items: SEC3_3_ITEMS },
+        { title: "3.4 ระยะเวลาในการจัดกิจกรรมแต่ละช่วง", items: SEC3_4_ITEMS },
+        { title: "3.5 ภาพรวมเนื้อหาและกิจกรรมการจัดงาน", items: SEC3_5_ITEMS }
+      ];
+
+      const sec3Rows = sec3Groups.map(g => {
+        const gVals = [];
+        const rows = g.items.map(it => {
+          const vals = list.map(r => r.scores?.[it.id]).map(Number).filter(n => !isNaN(n) && n > 0);
+          gVals.push(...vals);
+          const st = calcStats(vals);
+          return `<tr><td style="text-align:center;">${it.id}</td><td>${it.text}</td><td style="text-align:center;font-weight:700;">${st.mean} ± ${st.sd}</td></tr>`;
+        }).join("");
+        const gSt = calcStats(gVals);
+        const header = `<tr style="background:#f3f4f6;"><td colspan="2" style="font-weight:700;">${g.title}</td><td style="text-align:center;font-weight:700;">เฉลี่ย ${gSt.mean} ± ${gSt.sd}</td></tr>`;
+        return header + rows;
+      }).join("");
+
+      const overallDefs = [
+        { key: "overallSatisfaction", label: "ความพึงพอใจโดยภาพรวม", opts: ["พึงพอใจมากที่สุด", "พึงพอใจมาก", "พึงพอใจปานกลาง", "ไม่ค่อยพึงพอใจ", "ไม่พึงพอใจเลย"] },
+        { key: "shouldContinue", label: "ควรจัดกิจกรรมต่อไปหรือไม่", opts: ["ควรจัด", "จัดหรือไม่จัดก็ได้", "ไม่ควรจัด"] },
+        { key: "wantChange", label: "ต้องการเปลี่ยนแปลงรูปแบบหรือไม่", opts: ["ไม่ต้องการเปลี่ยนแปลง", "ต้องการเปลี่ยนแปลง (หากมีโปรดระบุในข้อเสนอแนะ)"] }
+      ];
+      const overallHtml = overallDefs.map(od => {
+        const valid = list.filter(r => (r[od.key] || "").trim() !== "");
+        const summary = od.opts.map(opt => {
+          const cnt = valid.filter(r => r[od.key] === opt).length;
+          const pct = valid.length ? ((cnt / valid.length) * 100).toFixed(2) : "0.00";
+          return `${opt}: <strong>${cnt} คน</strong> (${pct}%)`;
+        }).join(" &nbsp;|&nbsp; ");
+        return `<p style="margin:4px 0;"><strong>${od.label} (n=${valid.length}):</strong> ${summary}</p>`;
+      }).join("");
+
+      const staffList = list.filter(r => r.role === "ผู้ปฏิบัติงาน");
+      const partList = list.filter(r => r.role === "ผู้เข้าร่วมงาน");
+      const staffAllVals = [];
+      const staffRows = STAFF_SKILLS.map(it => {
+        const vals = staffList.map(r => r.scores?.[it.id]).map(Number).filter(n => !isNaN(n) && n > 0);
+        staffAllVals.push(...vals);
+        const st = calcStats(vals);
+        return `<tr><td style="text-align:center;font-weight:700;">${it.id}</td><td>${it.text}</td><td style="text-align:center;">${st.n}</td><td style="text-align:center;font-weight:700;">${st.mean} ± ${st.sd}</td></tr>`;
+      }).join("");
+      const staffTotal = calcStats(staffAllVals);
+
+      const partAllVals = [];
+      const partRows = PARTICIPANT_SKILLS.map(it => {
+        const vals = partList.map(r => r.scores?.[it.id]).map(Number).filter(n => !isNaN(n) && n > 0);
+        partAllVals.push(...vals);
+        const st = calcStats(vals);
+        return `<tr><td style="text-align:center;font-weight:700;">${it.id}</td><td>${it.text}</td><td style="text-align:center;">${st.n}</td><td style="text-align:center;font-weight:700;">${st.mean} ± ${st.sd}</td></tr>`;
+      }).join("");
+      const partTotal = calcStats(partAllVals);
+
+      const openList = (key) => list
+        .map(r => (r[key] || "").trim())
+        .filter(t => t && t !== "-")
+        .map((t, i) => `<li>${i + 1}. ${t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</li>`)
+        .join("") || "<li>ไม่มีข้อมูล</li>";
+
+      const win = window.open("", "_blank");
+      win.document.write(`<!DOCTYPE html><html lang="th"><head><meta charset="utf-8">
+        <title>รายงานสรุปผลการประเมิน CUxMU Camp 2026</title>
+        <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+        <style>
+          body { font-family: 'Sarabun', sans-serif; font-size: 13px; color: #111; margin: 22px 30px; line-height: 1.5; }
+          h1 { font-size: 17px; margin: 0 0 2px; text-align: center; }
+          .subtitle { text-align: center; margin: 0 0 14px; font-size: 13px; color: #374151; }
+          h2 { font-size: 14.5px; margin: 18px 0 6px; border-bottom: 1.5px solid #111; padding-bottom: 3px; page-break-after: avoid; }
+          table { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 12px; }
+          th, td { border: 1px solid #444; padding: 5px 8px; vertical-align: top; }
+          th { background: #e5e7eb; font-weight: 700; }
+          tr { page-break-inside: avoid; }
+          ul { margin: 4px 0 12px 16px; padding: 0; list-style: none; }
+          li { margin-bottom: 2px; }
+          @media print { body { margin: 10mm; } }
+        </style></head><body>
+        <h1>รายงานสรุปผลการประเมินโครงการค่ายสองเม็ดสัมพันธ์ ปีการศึกษา 2569 (CUxMU Camp 2026)</h1>
+        <p class="subtitle">จำนวนผู้ตอบแบบประเมินทั้งสิ้น <strong>${list.length} คน</strong> (${filterLabel})</p>
+
+        <h2>ส่วนที่ 1 ข้อมูลทั่วไปของผู้ตอบแบบประเมิน</h2>
+        <p style="margin:4px 0;">
+          <strong>สถานะ:</strong> ${countBy(r => r.role)}<br>
+          <strong>สถาบัน:</strong> ${countBy(r => r.university)}<br>
+          <strong>ชั้นปี:</strong> ${countBy(r => r.year)}<br>
+          <strong>เพศ:</strong> ${countBy(r => r.gender)}<br>
+          <strong>สาขาวิชา:</strong> ${countBy(r => r.major)}<br>
+          <strong>ประสบการณ์ก่อนเข้าร่วม:</strong> ${countBy(r => r.experience)}
+        </p>
+
+        <h2>ส่วนที่ 2 ผลการเรียนรู้ เจตคติ และความตระหนักรู้ (เปรียบเทียบก่อน – หลัง)</h2>
+        <table>
+          <thead><tr><th style="width:52px;">รหัส</th><th>ประเด็นการประเมิน</th><th style="width:95px;">ก่อน (x̄ ± SD)</th><th style="width:95px;">หลัง (x̄ ± SD)</th><th style="width:65px;">ผลต่าง</th></tr></thead>
+          <tbody>
+            ${sec2Rows}
+            <tr style="background:#f3f4f6;font-weight:700;">
+              <td colspan="2" style="text-align:right;">คะแนนเฉลี่ยรวมทุกประเด็น</td>
+              <td style="text-align:center;">${s2BTotal.mean} ± ${s2BTotal.sd}</td>
+              <td style="text-align:center;">${s2ATotal.mean} ± ${s2ATotal.sd}</td>
+              <td style="text-align:center;color:#15803d;">${s2DiffTotal}</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>ส่วนที่ 3 ความพึงพอใจและความเหมาะสมของการจัดกิจกรรม</h2>
+        <table>
+          <thead><tr><th style="width:52px;">รหัส</th><th>รายการประเมิน</th><th style="width:115px;">ค่าเฉลี่ย (x̄ ± SD)</th></tr></thead>
+          <tbody>${sec3Rows}</tbody>
+        </table>
+        <div style="border:1px solid #444;padding:8px 12px;margin-bottom:12px;background:#fafafa;">
+          <div style="font-weight:700;margin-bottom:4px;">3.6 ความคิดเห็นโดยภาพรวมของกิจกรรม</div>
+          ${overallHtml}
+        </div>
+
+        <h2>ส่วนที่ 4 การประเมินทักษะตนเอง (แยกตามสถานะ)</h2>
+        ${staffList.length ? `
+        <p style="font-weight:700;margin:6px 0 4px;">4.1 กลุ่มผู้ปฏิบัติงาน / ทีมงานค่าย (n = ${staffList.length}) — เฉลี่ยรวม ${staffTotal.mean} ± ${staffTotal.sd}</p>
+        <table>
+          <thead><tr><th style="width:52px;">รหัส</th><th>ทักษะที่ประเมิน</th><th style="width:55px;">n</th><th style="width:105px;">ค่าเฉลี่ย (x̄ ± SD)</th></tr></thead>
+          <tbody>${staffRows}</tbody>
+        </table>` : ""}
+        ${partList.length ? `
+        <p style="font-weight:700;margin:8px 0 4px;">4.2 กลุ่มผู้เข้าร่วมงาน (n = ${partList.length}) — เฉลี่ยรวม ${partTotal.mean} ± ${partTotal.sd}</p>
+        <table>
+          <thead><tr><th style="width:52px;">รหัส</th><th>ทักษะที่ประเมิน</th><th style="width:55px;">n</th><th style="width:105px;">ค่าเฉลี่ย (x̄ ± SD)</th></tr></thead>
+          <tbody>${partRows}</tbody>
+        </table>` : ""}
+
+        <h2>ส่วนที่ 5 สรุปข้อคิดเห็นและข้อเสนอแนะเพิ่มเติม</h2>
+        <strong>1. ประเด็นความรู้หรือฐานกิจกรรมที่ทำให้เกิดมุมมองใหม่ / ความตระหนักรู้:</strong><ul>${openList("open1")}</ul>
+        <strong>2. สิ่งที่ประทับใจมากที่สุดในการเข้าร่วมโครงการ:</strong><ul>${openList("open2")}</ul>
+        <strong>3. ข้อเสนอแนะเพื่อการพัฒนาปรับปรุงโครงการ:</strong><ul>${openList("open3")}</ul>
+
+        <script>window.onload = () => setTimeout(() => window.print(), 450);<\/script>
+      </body></html>`);
+      win.document.close();
+    };
+
+    window.exportSummaryExcel = function () {
+      const list = getFilteredResponses();
+      if (!list.length) return alert("ยังไม่มีข้อมูลสำหรับสรุปผล");
+
+      const wb = XLSX.utils.book_new();
+
+      // ชีต 1: ส่วนที่ 1 ข้อมูลทั่วไป
+      const addFreqRows = (label, fn, out) => {
+        const map = {};
+        list.forEach(r => { const k = fn(r) || "ไม่ระบุ"; map[k] = (map[k] || 0) + 1; });
+        Object.entries(map).sort((a, b) => b[1] - a[1]).forEach(([k, v]) => {
+          out.push({ "หมวดข้อมูล": label, "รายการ": k, "จำนวน (คน)": v, "ร้อยละ (%)": Number(((v / list.length) * 100).toFixed(2)) });
+        });
+      };
+      const s1Data = [];
+      addFreqRows("สถานะ", r => r.role, s1Data);
+      addFreqRows("สถาบัน", r => r.university, s1Data);
+      addFreqRows("เพศ", r => r.gender, s1Data);
+      addFreqRows("ชั้นปี", r => r.year, s1Data);
+      addFreqRows("สาขาวิชา", r => r.major, s1Data);
+      addFreqRows("ประสบการณ์ก่อนเข้าร่วม", r => r.experience, s1Data);
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(s1Data), "ส่วนที่1_ข้อมูลทั่วไป");
+
+      // ชีต 2: ส่วนที่ 2 เปรียบเทียบก่อน-หลัง
+      const s2Data = SEC2_ITEMS.map(it => {
+        const b = it.hasBefore ? calcStats(list.map(r => r.scores?.[`${it.id}_before`])) : { mean: "-", sd: "-" };
+        const a = calcStats(list.map(r => r.scores?.[`${it.id}_after`]));
+        return {
+          "รหัส": it.id,
+          "ประเด็นการประเมิน": it.text,
+          "ก่อน_ค่าเฉลี่ย": b.mean,
+          "ก่อน_SD": b.sd,
+          "หลัง_ค่าเฉลี่ย": a.mean,
+          "หลัง_SD": a.sd,
+          "ผลต่าง (หลัง-ก่อน)": (it.hasBefore && b.mean !== "-" && a.mean !== "-") ? (Number(a.mean) - Number(b.mean)).toFixed(2) : "-"
+        };
+      });
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(s2Data), "ส่วนที่2_เรียนรู้และเจตคติ");
+
+      // ชีต 3: ส่วนที่ 3 ความพึงพอใจ
+      const allS3 = [...SEC3_1_ITEMS, ...SEC3_2_ITEMS, ...SEC3_3_ITEMS, ...SEC3_4_ITEMS, ...SEC3_5_ITEMS];
+      const s3Data = allS3.map(it => {
+        const st = calcStats(list.map(r => r.scores?.[it.id]));
+        return { "รหัส": it.id, "รายการประเมิน": it.text, "จำนวนผู้ตอบ": st.n, "ค่าเฉลี่ย": st.mean, "SD": st.sd };
+      });
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(s3Data), "ส่วนที่3_ความพึงพอใจ");
+
+      // ชีต 4: ส่วนที่ 4 ทักษะ
+      const staffList = list.filter(r => r.role === "ผู้ปฏิบัติงาน");
+      const partList = list.filter(r => r.role === "ผู้เข้าร่วมงาน");
+      const s4Data = [
+        ...STAFF_SKILLS.map(it => {
+          const st = calcStats(staffList.map(r => r.scores?.[it.id]));
+          return { "กลุ่ม": "ผู้ปฏิบัติงาน", "รหัส": it.id, "ทักษะ": it.text, "จำนวนผู้ตอบ": st.n, "ค่าเฉลี่ย": st.mean, "SD": st.sd };
+        }),
+        ...PARTICIPANT_SKILLS.map(it => {
+          const st = calcStats(partList.map(r => r.scores?.[it.id]));
+          return { "กลุ่ม": "ผู้เข้าร่วมงาน", "รหัส": it.id, "ทักษะ": it.text, "จำนวนผู้ตอบ": st.n, "ค่าเฉลี่ย": st.mean, "SD": st.sd };
+        })
+      ];
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(s4Data), "ส่วนที่4_ประเมินทักษะ");
+
+      // ชีต 5: ส่วนที่ 5 ข้อเสนอแนะ
+      const s5Data = list
+        .filter(r => (r.open1 || r.open2 || r.open3))
+        .map((r, i) => ({
+          "ที่": i + 1,
+          "รหัสอ้างอิง": r.refCode || "",
+          "สถานะ": r.role || "",
+          "สถาบัน": r.university || "",
+          "ข้อ1_มุมมองใหม่": r.open1 || "",
+          "ข้อ2_ความประทับใจ": r.open2 || "",
+          "ข้อ3_ข้อเสนอแนะ": r.open3 || ""
+        }));
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(s5Data), "ส่วนที่5_ข้อเสนอแนะ");
+
+      XLSX.writeFile(wb, "CUxMU_Camp_2026_Summary_Report.xlsx");
+    };
+
     initApp();
   </script>
 </body>
 </html>
-Analyzing
-No results found for 'เชื่อมต่อ Cloud Real-time แล้ว'
+Processed and analyzed in code
